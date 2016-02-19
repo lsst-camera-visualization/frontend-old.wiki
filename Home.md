@@ -28,7 +28,7 @@ and `<param>` as parameters. It will also use the following quotation style for 
 
 ## box viewing
 
-#### `create_box <box-id>`
+###### `create_box <box-id>`
    + Usage:
 
    > create a new box with the box-id, the box will append to the box list on the right handside of the screen. The title of the box will be the same as the box id
@@ -41,7 +41,7 @@ and `<param>` as parameters. It will also use the following quotation style for 
 
    > since the parameter is seperated by space, the box-id shall not contains whitespace.
 
-#### `delete_box <box-id>`
+###### `delete_box <box-id>`
    + Usage:
 
    > delete the box with the <box-id>
@@ -54,7 +54,7 @@ and `<param>` as parameters. It will also use the following quotation style for 
 
    > this command is different from hide box, where this commands totally destroy every infomation contained inside the box and the operation is not recoverable.
 
-#### `hide_box <box-id>`
+###### `hide_box <box-id>`
    + Usage:
 
    > hide the box with the <box-id>
@@ -67,7 +67,7 @@ and `<param>` as parameters. It will also use the following quotation style for 
 
    > this command is different from the delete box. You could show this box by `show_box` command, if you do not need the box anymore, use `delete_box` command.
 
-#### `show_box <box-id>`
+###### `show_box <box-id>`
    + Usage:
 
    > show the box with `<box-id>`
@@ -126,7 +126,7 @@ Since a lot of the computation will be done in the backend, here are some propos
 ### sub-command
 
 
-#### `rect <view-id> <top> <bottom> <left> <right>`
+###### `rect <view-id> <top> <bottom> <left> <right>`
    + Usage:
 
    > specifies the region by four parameters.
@@ -145,7 +145,7 @@ Since a lot of the computation will be done in the backend, here are some propos
 
    > This methods right now does not do any out-of-bound check at the moment. Use carefully.
 
-#### `rect <view-id> select`
+###### `rect <view-id> select`
    + Usage
 
    > specifies the rectangle region by dragging the mouse and select region.
@@ -156,7 +156,7 @@ Since a lot of the computation will be done in the backend, here are some propos
 
    > The methods will then ask you to use mouse to drag an rectangle area of the region. It will then process the area after that.
 
-#### `circle <view-id> <center-x> <center-y> <radius>`
+###### `circle <view-id> <center-x> <center-y> <radius>`
    + Usage:
 
    > specifies the region by three parameters.
@@ -171,7 +171,7 @@ Since a lot of the computation will be done in the backend, here are some propos
 
    > This methods right now does not do any out-of-bound check at the moment. Use carefully.
 
-#### `circle <view-id> select`
+###### `circle <view-id> select`
    + Usage
 
    > specifies the rectangle region by dragging the mouse and select region.
