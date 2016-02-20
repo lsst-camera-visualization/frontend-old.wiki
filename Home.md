@@ -7,39 +7,39 @@ We here propose the following structure for the commands of LSST Hardware Diagno
 
 ## Introduction
 
-Currently the system is comprised of the following part.
+### Currently the system contains the following parts:
 
-+ box → viewing system
-+ selection → viewing
-+ utilities → functions that we implemented
++ Box       → A window on the user's display for viewing images, results of calculations, and other information.
++ Selection → A region of an image that has been selected for analysis or processing.
++ Utilities → Functions that the user can invoke.
 
-General notation used
+### Notation and syntax:
 
-+ the specification will use code block style `command` indicates the command
-and `<param>` as parameters. It will also use the following quotation style for further explanation
++ Command specification will use code style: `Command` indicates the command and `<param>` its parameter(s). Parameters are separated by spaces, so parameter names may not contain spaces.  Purpose, function, and other description will use blockquote style.  A command specification will therefore look something like this:
 
-   > quatation
-+ for a `command`, each parameter is separated by space. This has not been settled yet. However, it worth further discussion.
-+ inside the commands, we use `<parameter>` indicates the parameter for this commands. For commands that has specific type requirement, `<param: number>` will specify the commands.
+###### `Command` `<param1>` `<param2>` …
+> This wonderful command solves all our problems.
++ `param1`: What the first parameter means.
++ `param2`: What the second parameter means.
+
+> More discussion.
++ Command syntax may require further discussion.
++ If a parameter has a specific type requirement, use this notation: `<param:number>`.
+
 
 --------
 
 
+## Box manipulation
 
-## box viewing
+###### `create_box <box-id:text>`
+> Creates a new box.  The box will be appended to the box list on the right side of the display. 
 
-###### `create_box <box-id>`
-   + Usage:
+> `<box-id:text>` : The name of the box (no spaces).  The name may be used, where appropriate, as a command parameter.  
+The name of the box will also be displayed at the top of its window.
 
-   > create a new box with the box-id, the box will append to the box list on the right handside of the screen. The title of the box will be the same as the box id
-   + parameters:
+> If the box with the specified name already exists, the new box will not be created, and **an error message should be displayed.**
 
-   > `<box-id>` : used as a refecrence to the box, other commands might take parameter with `<box-id>`
-   + noting
-
-   > if the box of the same name already exists, the new box will not be created
-
-   > since the parameter is seperated by space, the box-id shall not contains whitespace.
 
 ###### `delete_box <box-id>`
    + Usage:
