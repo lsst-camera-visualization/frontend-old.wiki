@@ -192,3 +192,23 @@ Since a lot of the computation will be done in the backend, here are some propos
 The following section will specifies the commands that is needed for communication.
 
 Since the commands will also go through backend, each command will also contains a proposed communication scheme based on json example.
+
+### hot_pixel
+
+**Command syntax:** `hot_pixel ffview <threshold> rect <xmin ymin xmax ymax>`
+
+> `ffview` is intended to specify the Firefly image window.  For now, it is a placeholder.
+
+> `<threshold>` is the threshold for a pixel to be counted as "hot".
+
+> `rect` denotes that what follows is a rectangular region of interest, specified by the x-y pixel coordinates of diagonally opposite corners.
+
+**Behavior:**
+
+> The back end code calls a numpy function that returns a list of pixels that equal or exceed `threshold`.
+
+> At this time, (3/24/15) `threshold` is ignored, and the criterion is set to the maximum pixel value, because we are looking at an image with no noise (no "hot" pixels).
+
+> At this time, (3/24/15) only 500 pixel locations are returned to the front end.  Display of thousands of hot pixels maked debugging difficult.
+
+> The front end code draws a DS9 "point" (actually a small circle) at each hot pixel location.  Performance (but not visual clarity) is OK when there are thousands of hot pixels.
