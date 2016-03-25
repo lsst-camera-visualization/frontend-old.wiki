@@ -221,7 +221,7 @@ Since the commands will also go through backend, each command will also contains
 
 > `ffview` is intended to specify the Firefly image identifier.  For now, it is a placeholder.
 
-> <xmin ymin xmax ymax>` specifies diagonally opposite corners of a rectangular region.  this command syntax will be updated to be the same as other commands.
+> `<xmin ymin xmax ymax>` specifies diagonally opposite corners of a rectangular region.  **This command syntax will be updated to be the same as other commands.**
 
 **Behavior:**
 
