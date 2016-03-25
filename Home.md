@@ -201,7 +201,7 @@ Since the commands will also go through backend, each command will also contains
 
 > `<threshold>` is the threshold for a pixel to be counted as "hot".
 
-> `rect` denotes that what follows is a rectangular region of interest, specified by the x-y pixel coordinates of diagonally opposite corners.
+> `rect` denotes that what follows is a rectangular region of interest, specified by the x-y pixel coordinates of diagonally opposite corners.  if `rect` is omitted (and the `x-y` coordinates), the entire image is processed.
 
 **Behavior:**
 
