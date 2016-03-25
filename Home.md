@@ -212,3 +212,19 @@ Since the commands will also go through backend, each command will also contains
 > At this time, (3/24/15) only 500 pixel locations are returned to the front end.  Display of thousands of hot pixels maked debugging difficult.
 
 > The front end code draws a DS9 "point" (actually a small circle) at each hot pixel location.  Performance (but not visual clarity) is OK when there are thousands of hot pixels.
+
+### average_pixel
+
+**Command syntax:** `average_pixel <box_name> ffview <xmin ymin xmax ymax>`
+
+> `<box_name>` directs the command output to the specified display box, which must have already been created with the `create_box` command.
+
+> `ffview` is intended to specify the Firefly image identifier.  For now, it is a placeholder.
+
+> <xmin ymin xmax ymax>` specifies diagonally opposite corners of a rectangular region.  this command syntax will be updated to be the same as other commands.
+
+**Behavior:**
+
+> The back end code calculates the average pixel value in the region of interest and returns it to the client.
+
+> The front end code displays the return value in `<box_name>`.
