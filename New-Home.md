@@ -28,7 +28,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 
 --------
 
-## User Input
+# User Input
 The primary method of user input will be through a terminal window. All commands will use the following syntax:  
 
 `Command param1 param2 param3`  
@@ -37,7 +37,7 @@ Where every parameter is separated by one or more spaces. If the parameter requi
 
 --------
 
-## Information Boxes
+# Information Boxes
 We will use boxes as the main method to display information from various commands to the user. Following are all of the box manipulation commands.
 
 ### clear_box
@@ -110,7 +110,7 @@ _box\_id_
 
 --------
 
-## Area Selection
+# Area Selection
 Several operations depend on a region to do their calculations, as such, there are two ways to specify an area.
 
 ### Circles
@@ -134,7 +134,7 @@ _Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
 
 --------
 
-## Utility Functions
+# Utility Functions
 For analysis purposes, we provide several utility functions.
 
 ### average_pixel
