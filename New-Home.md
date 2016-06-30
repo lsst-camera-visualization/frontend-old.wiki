@@ -141,7 +141,9 @@ For analysis purposes, we provide several utility functions.
 Calculates the average pixel value for the region.  
 
 ##### Syntax:
-`average_pixel box_id viewer_id region`
+`average_pixel box_id viewer_id region`  
+
+_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
 
 ##### Parameters:
 _box\_id_  
@@ -168,7 +170,9 @@ None.
 Calculates the hot pixels within the threshold for the region.  
 
 ##### Syntax:
-`hot_pixel viewer_id threshold region`
+`hot_pixel viewer_id threshold region`  
+
+_Example Usage:_ `hot_pixel ffview 1 (rect 1000 100 50 1000)`
 
 ##### Parameters:
 _viewer\_id_  
@@ -201,7 +205,9 @@ A group of functions handling the retrieval of images from the Rest Server.
 ### pause
 Pauses the automatic retrieval of images from the Rest Server.
 
-`pause viewer_id`
+`pause viewer_id`  
+
+_Example Usage:_ `pause ffview`
 
 ##### Parameters:
 _viewer\_id_  
@@ -217,7 +223,9 @@ This command also has a button associated with it, which is displayed underneath
 ### resume
 Resumes the automatic retrieval of images from the Rest Server.
 
-`resume viewer_id`
+`resume viewer_id`  
+
+_Example Usage:_ `resume ffview`
 
 ##### Parameters:
 _viewer\_id_  
@@ -234,7 +242,9 @@ This command also has a button associated with it, which is displayed underneath
 Updates the viewer immediately, bypassing the update_viewer_freq interval.
 
 ##### Syntax:
-`update_viewer viewer_id`
+`update_viewer viewer_id`  
+
+_Example Usage:_ `update_viewer ffview`
 
 ##### Parameters:
 _viewer\_id_  
@@ -250,7 +260,9 @@ Using this command will not interrupt the timer interval.
 ### update_viewer_freq
 Changes the frequency of checking for new images from the Rest Server.
 
-`update_viewer_freq viewer_id time_in_millis`
+`update_viewer_freq viewer_id time_in_millis`  
+
+_Example Usage:_ `update_viewer_freq 10000`
 
 ##### Parameters:
 _viewer\_id_  
@@ -271,7 +283,9 @@ None.
 ### update_viewer_now
 If the viewer is currently in a paused state, but there is a new image to display, this command will display it.
 
-`update_viewer_now viewer_id`
+`update_viewer_now viewer_id`  
+
+_Example Usage:_ `update_viewer_now ffview`
 
 ##### Parameters:
 _viewer\_id_  
