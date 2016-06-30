@@ -19,6 +19,12 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 + [Utility Functions](New-Home#utility-functions)  
   + [average_pixel](New-Home#average_pixel)  
   + [hot_pixel](New-Home#hot_pixel)  
+  + [update_viewer commands](New-Home#update_viewer-commands)
+    + [pause](New-Home#pause)
+    + [resume](New-Home#resume)
+    + [update_viewer](New-Home#update_viewer)
+    + [update_viewer_freq](New-Home#update_viewer_freq)
+    + [update_viewer_now](New-Home#update_viewer_now)
 
 --------
 
@@ -184,3 +190,96 @@ _region_
 At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
 
 The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is OK when there are thousands of hot pixels.
+
+========
+
+### update_viewer commands
+A group of functions handling the retrieval of images from the Rest Server.  
+
+--------
+
+### pause
+Pauses the automatic retrieval of images from the Rest Server.
+
+`pause viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Remarks:
+This command also has a button associated with it, which is displayed underneath the viewer.  
+
+========
+
+### resume
+Resumes the automatic retrieval of images from the Rest Server.
+
+`resume viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Remarks:
+This command also has a button associated with it, which is displayed underneath the viewer.
+
+========
+
+### update_viewer
+Updates the viewer immediately, bypassing the update_viewer_freq interval.
+
+##### Syntax:
+`update_viewer viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Remarks:
+Using this command will not interrupt the timer interval.  
+
+========
+
+### update_viewer_freq
+Changes the frequency of checking for new images from the Rest Server.
+
+`update_viewer_freq viewer_id time_in_millis`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+_time\_in\_millis_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The interval between checking for new images.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** This value must be in milliseconds.
+
+##### Remarks:
+None.  
+
+========
+
+### update_viewer_now
+If the viewer is currently in a paused state, but there is a new image to display, this command will display it.
+
+`update_viewer_now viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Remarks:
+This command also has a button associated with it, which is displayed underneath the viewer.  
+
+If there is no new image to retrieve, or the viewer is currently in a resumed state, calling this command will do nothing.
