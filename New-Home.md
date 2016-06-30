@@ -6,10 +6,10 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 
 # Table Of Contents
 
-* [User Input](New-Home/user-input)
-* [Information Boxes](New-Home/#information-boxes)
-* [Area Selection](New-Home/#area-selection)
-* [Utility Functions](New-Home/#utility-functions)
+* [User Input](New-Home#user-input)
+* [Information Boxes](New-Home#information-boxes)
+* [Area Selection](New-Home#area-selection)
+* [Utility Functions](New-Home#utility-functions)
 
 --------
 
