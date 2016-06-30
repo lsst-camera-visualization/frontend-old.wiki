@@ -7,6 +7,11 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 # Table Of Contents
 
 + [User Input](New-Home#user-input)
+  + [create_box](New-Home#create_box)
+  + [delete_box](New-Home#delete_box)
+  + [show_box](New-Home#show_box)
+  + [hide_box](New-Home#hide_box)
+  + [clear_box](New-Home#clear_box)
 + [Information Boxes](New-Home#information-boxes)  
 + [Area Selection](New-Home#area-selection)  
 + [Utility Functions](New-Home#utility-functions)  
@@ -71,8 +76,30 @@ _box\_id_
 ========
 
 ### hide_box
+Hides an information box.  
+
+##### Syntax:
+`hide_box box_id`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to hide.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box is already hidden, this command will do nothing.
+
+========
 
 ### clear_box
+Clears all information from a box.  
+
+##### Syntax:
+`clear_box box_id`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.
 
 --------
 
