@@ -111,7 +111,7 @@ _box\_id_
 --------
 
 # Area Selection
-Several operations depend on a region to do their calculations, as such, there are two ways to specify an area.
+Several operations depend on a region to do their calculations, as such, there are two ways to specify an area, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
 
 ### Circles
 !!! NOT YET IMPLEMENTED !!!
