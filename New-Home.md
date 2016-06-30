@@ -38,7 +38,7 @@ Where every parameter is separated by one or more spaces. If the parameter requi
 --------
 
 # Information Boxes
-We will use boxes as the main method to display information from various commands to the user. Following are all of the box manipulation commands.
+We will use boxes as the main method to display information from the various commands to the user. Following are all of the box manipulation commands.
 
 ### clear_box
 Clears all information from a box.  
