@@ -6,11 +6,23 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 
 # Table Of Contents
 
-* [User Input](User-Input)
-* Information Boxes
-* Area Selection
-* Utility Functions
+* [User Input](https://github.com/lsst-camera-visualization/frontend/wiki/New-Home/_edit#user-input)
+* [Information Boxes](https://github.com/lsst-camera-visualization/frontend/wiki/New-Home/_edit#)
+* [Area Selection](https://github.com/lsst-camera-visualization/frontend/wiki/New-Home/_edit#user-input)
+* [Utility Functions](https://github.com/lsst-camera-visualization/frontend/wiki/New-Home/_edit#user-input)
 
 --------
 
 ## User Input
+
+--------
+
+## Information Boxes
+
+--------
+
+## Area Selection
+
+--------
+
+## Utility Functions
