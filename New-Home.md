@@ -7,13 +7,15 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 # Table Of Contents
 
 + [User Input](New-Home#user-input)
++ [Information Boxes](New-Home#information-boxes)  
   + [create_box](New-Home#create_box)
   + [delete_box](New-Home#delete_box)
   + [show_box](New-Home#show_box)
   + [hide_box](New-Home#hide_box)
   + [clear_box](New-Home#clear_box)
-+ [Information Boxes](New-Home#information-boxes)  
 + [Area Selection](New-Home#area-selection)  
+  + [Rectangles](New-Home#rectangles)
+  + [Circles](New-Home#circles)
 + [Utility Functions](New-Home#utility-functions)  
 
 --------
@@ -23,10 +25,7 @@ The primary method of user input will be through a terminal window. All commands
 
 `Command param1 param2 param3`  
 
-Where every parameter is separated by one or more spaces. As a result no parameters, names or otherwise, can contain spaces.
-
-_Example Usage:_
-`average_pixel box1 ffview rect 200 250 1000 1300`
+Where every parameter is separated by one or more spaces. If the parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](New-Home#rectangles) for example usage).
 
 --------
 
@@ -43,7 +42,7 @@ Creates a new box for displaying information.
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new box. This will be used as a handle to the box for other commands.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a box already exists with this name, this command will do nothing.
 
 ========
 
@@ -104,6 +103,26 @@ _box\_id_
 --------
 
 ## Area Selection
+Several operations depend on a region to do their calculations, as such, there are two ways to specify an area.
+
+### Rectangles
+Rectangles will be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
+
+##### Syntax:
+`rect top left bottom right`  
+
+_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
+
+========
+
+### Circles
+!!! NOT YET IMPLEMENTED !!!
+Circles will be specified with an origin coordinate and a radius, all in units of image pixels. The origin (0,0) is the lower left pixel of the image.
+
+##### Syntax:
+`circ originX originY radius`  
+
+_Example Usage:_ `average_pixel box1 ffview (circ 500 550 350)`
 
 --------
 
