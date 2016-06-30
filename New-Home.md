@@ -141,9 +141,7 @@ For analysis purposes, we provide several utility functions.
 Calculates the average pixel value for the region.  
 
 ##### Syntax:
-`average_pixel box_id viewer_id region`  
-
-_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
+`average_pixel box_id viewer_id region`
 
 ##### Parameters:
 _box\_id_  
@@ -161,6 +159,9 @@ _region_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**
 
+##### Example Usage:
+`average_pixel box1 ffview (rect 1000 100 50 1000)`
+
 ##### Remarks:
 None.
 
@@ -170,9 +171,7 @@ None.
 Calculates the hot pixels within the threshold for the region.  
 
 ##### Syntax:
-`hot_pixel viewer_id threshold region`  
-
-_Example Usage:_ `hot_pixel ffview 1 (rect 1000 100 50 1000)`
+`hot_pixel viewer_id threshold region`
 
 ##### Parameters:
 _viewer\_id_  
@@ -190,6 +189,9 @@ _region_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**  
 
+##### Example Usage:
+`hot_pixel ffview 1 (rect 1000 100 50 1000)`
+
 ##### Remarks:
 At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
 
@@ -205,15 +207,17 @@ A group of functions handling the retrieval of images from the Rest Server.
 ### pause
 Pauses the automatic retrieval of images from the Rest Server.
 
+##### Syntax:
 `pause viewer_id`  
-
-_Example Usage:_ `pause ffview`
 
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Example Usage:
+`pause ffview`
 
 ##### Remarks:
 This command also has a button associated with it, which is displayed underneath the viewer.  
@@ -223,15 +227,17 @@ This command also has a button associated with it, which is displayed underneath
 ### resume
 Resumes the automatic retrieval of images from the Rest Server.
 
+##### Syntax:
 `resume viewer_id`  
-
-_Example Usage:_ `resume ffview`
 
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Example Usage:
+`resume ffview`
 
 ##### Remarks:
 This command also has a button associated with it, which is displayed underneath the viewer.
@@ -244,13 +250,14 @@ Updates the viewer immediately, bypassing the update_viewer_freq interval.
 ##### Syntax:
 `update_viewer viewer_id`  
 
-_Example Usage:_ `update_viewer ffview`
-
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Example Usage:
+`update_viewer ffview`
 
 ##### Remarks:
 Using this command will not interrupt the timer interval.  
@@ -260,9 +267,8 @@ Using this command will not interrupt the timer interval.
 ### update_viewer_freq
 Changes the frequency of checking for new images from the Rest Server.
 
+##### Syntax:
 `update_viewer_freq viewer_id time_in_millis`  
-
-_Example Usage:_ `update_viewer_freq 10000`
 
 ##### Parameters:
 _viewer\_id_  
@@ -275,6 +281,9 @@ _time\_in\_millis_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The interval between checking for new images.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** This value must be in milliseconds.
 
+##### Example Usage:
+`update_viewer_freq 10000`
+
 ##### Remarks:
 None.  
 
@@ -283,15 +292,17 @@ None.
 ### update_viewer_now
 If the viewer is currently in a paused state, but there is a new image to display, this command will display it.
 
+##### Syntax:
 `update_viewer_now viewer_id`  
-
-_Example Usage:_ `update_viewer_now ffview`
 
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Example Usage:
+`update_viewer_now ffview`
 
 ##### Remarks:
 This command also has a button associated with it, which is displayed underneath the viewer.  
