@@ -8,15 +8,17 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 
 + [User Input](New-Home#user-input)
 + [Information Boxes](New-Home#information-boxes)  
+  + [clear_box](New-Home#clear_box)
   + [create_box](New-Home#create_box)
   + [delete_box](New-Home#delete_box)
-  + [show_box](New-Home#show_box)
   + [hide_box](New-Home#hide_box)
-  + [clear_box](New-Home#clear_box)
+  + [show_box](New-Home#show_box)
 + [Area Selection](New-Home#area-selection)  
-  + [Rectangles](New-Home#rectangles)
   + [Circles](New-Home#circles)
+  + [Rectangles](New-Home#rectangles)
 + [Utility Functions](New-Home#utility-functions)  
+  + [average_pixel](New-Home#average_pixel)  
+  + [hot_pixel](New-Home#hot_pixel)  
 
 --------
 
@@ -31,6 +33,20 @@ Where every parameter is separated by one or more spaces. If the parameter requi
 
 ## Information Boxes
 We will use boxes as the main method to display information from various commands to the user. Following are all of the box manipulation commands.
+
+### clear_box
+Clears all information from a box.  
+
+##### Syntax:
+`clear_box box_id`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.
+
+========
 
 ### create_box
 Creates a new box for displaying information.  
@@ -60,20 +76,6 @@ _box\_id_
 
 ========
 
-### show_box
-Shows a hidden information box.  
-
-##### Syntax:
-`show_box box_id`
-
-##### Parameters:
-_box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to unhide.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box is not hidden, this command will do nothing.
-
-========
-
 ### hide_box
 Hides an information box.  
 
@@ -88,32 +90,22 @@ _box\_id_
 
 ========
 
-### clear_box
-Clears all information from a box.  
+### show_box
+Shows a hidden information box.  
 
 ##### Syntax:
-`clear_box box_id`
+`show_box box_id`
 
 ##### Parameters:
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to unhide.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box is not hidden, this command will do nothing.
 
 --------
 
 ## Area Selection
 Several operations depend on a region to do their calculations, as such, there are two ways to specify an area.
-
-### Rectangles
-Rectangles will be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
-
-##### Syntax:
-`rect top left bottom right`  
-
-_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
-
-========
 
 ### Circles
 !!! NOT YET IMPLEMENTED !!!
@@ -124,6 +116,71 @@ Circles will be specified with an origin coordinate and a radius, all in units o
 
 _Example Usage:_ `average_pixel box1 ffview (circ 500 550 350)`
 
+========
+
+### Rectangles
+Rectangles will be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
+
+##### Syntax:
+`rect top left bottom right`  
+
+_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
+
 --------
 
 ## Utility Functions
+For analysis purposes, we provide several utility functions.
+
+### average_pixel
+Calculates the average pixel value for the region.  
+
+##### Syntax:
+`average_pixel box_id viewer_id region`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates in which box to display the result.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.  
+
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](New-Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**
+
+##### Remarks:
+None.
+
+========
+
+### hot_pixel
+Calculates the hot pixels within the threshold for the region.  
+
+##### Syntax:
+`hot_pixel viewer_id threshold region`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".    
+
+_threshold_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the threshold for the pixel to be considered 'hot'.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** For now the value of this parameter is ignored.  
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](New-Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**  
+
+##### Remarks:
+At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
+
+The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is OK when there are thousands of hot pixels.
