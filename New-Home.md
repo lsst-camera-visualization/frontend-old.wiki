@@ -200,7 +200,12 @@ The viewer draws a DS9 "point" (actually a small circle) at each hot pixel locat
 ========
 
 ### update_viewer commands
-A group of functions handling the retrieval of images from the Rest Server.  
+The following commands can be used to modify the retrieval of images from the Rest Server.  
++ [pause](New-Home#pause)
++ [resume](New-Home#resume)
++ [update_viewer](New-Home#update_viewer)
++ [update_viewer_freq](New-Home#update_viewer_freq)
++ [update_viewer_now](New-Home#update_viewer_now)
 
 --------
 
