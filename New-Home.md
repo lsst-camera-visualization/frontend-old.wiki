@@ -169,6 +169,14 @@ _region_
 None.
 
 ========
+
+### boundary commands
+The following commands can be used to interact with the CCD amplifiers.  
++ [hide_boundary](New-Home#hide_boundary)  
++ [show_boundary](New-Home#show_boundary)  
+
+--------
+
 ### hide_boundary
 Hide the amplifiers boundaries of the CCD currently displaying.  
 
@@ -188,6 +196,27 @@ _viewer\_id_
 None.
 
 ========
+
+### show_boundary
+Show the amplifiers boundaries of the CCD currently displaying.  
+
+##### Syntax:
+`show_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Example Usage:
+`show_boundary ffview`
+
+##### Remarks:
+You can use `hide_boundary` to hide the existing boundaries in the viewer.
+
+========
+
 ### hot_pixel
 Calculates the hot pixels within the threshold for the region.  
 
@@ -217,25 +246,6 @@ _region_
 At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
 
 The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is OK when there are thousands of hot pixels.
-
-========
-### show_boundary
-Show the amplifiers boundaries of the CCD currently displaying.  
-
-##### Syntax:
-`show_boundary viewer_id`
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
-
-##### Example Usage:
-`show_boundary ffview`
-
-##### Remarks:
-You can use `hide_boundary` to hide the existing boundaries in the viewer.
 
 ========
 
