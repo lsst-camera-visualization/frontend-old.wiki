@@ -198,6 +198,25 @@ At this time, only 500 pixel locations are displayed. Displaying thousands of ho
 The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is OK when there are thousands of hot pixels.
 
 ========
+### show_boundary
+Show the amplifiers boundaries of the CCD currently displaying.  
+
+##### Syntax:
+`show_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Example Usage:
+`show_boundary ffview`
+
+##### Remarks:
+You can use `hide_boundary` to hide the existing boundaries in the viewer.
+
+========
 
 ### update_viewer commands
 The following commands can be used to modify the retrieval of images from the Rest Server.  
