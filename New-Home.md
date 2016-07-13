@@ -166,7 +166,25 @@ _region_
 None.
 
 ========
+### hide_boundary
+Hide the amplifiers boundaries of the CCD currently displaying.  
 
+##### Syntax:
+`hide_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+
+##### Example Usage:
+`hide_boundary ffview`
+
+##### Remarks:
+None.
+
+========
 ### hot_pixel
 Calculates the hot pixels within the threshold for the region.  
 
