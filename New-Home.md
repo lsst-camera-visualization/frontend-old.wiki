@@ -16,6 +16,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 + [Area Selection](New-Home#area-selection)  
   + [Circles](New-Home#circles)
   + [Rectangles](New-Home#rectangles)
+  + [Selection Through Firefly](New-Home#selection-through-firefly)
 + [Utility Functions](New-Home#utility-functions)  
   + [average_pixel](New-Home#average_pixel)  
   + [boundary commands](New-Home#boundary-commands)  
@@ -135,6 +136,18 @@ Rectangles will be specified with the top, left, bottom, and right coordinates, 
 
 _Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
 
+========
+
+### Selection Through Firefly
+Instead of manually typing in the coordinates, we allow for a region to be selected through the Firefly viewer.  
+
+Steps:
+  1. Open the toolbar in the viewer.
+  2. Enable the area selection tool.
+  3. Select the region directly on the image and resize (if necessary).
+  4. Once the area is selected, you can reference it by using the keyword 'selected' directly in the terminal.
+
+_Example Usage:_  `average_pixel box1 ffview selected`
 --------
 
 # Utility Functions
