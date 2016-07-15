@@ -142,10 +142,11 @@ _Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
 Instead of manually typing in the coordinates, we allow for a region to be selected through the Firefly viewer.  
 
 Steps:
-  1. Open the toolbar in the viewer.
-  2. Enable the area selection tool.
+  1. Open the extended toolbar in the viewer.
+  2. Enable the area selection tool in the extended toolbar.
   3. Select the region directly on the image, and resize (if necessary).
-  4. Once the area is selected, you can reference it by using the keyword 'selected' directly in the terminal.  
+  4. Click the 'Select Region' button in the viewer toolbar.
+  5. Once the area is selected, you can reference it by using the keyword 'selected' directly in the terminal.  
 
 _Example Usage:_  `average_pixel box1 ffview selected`  
 
