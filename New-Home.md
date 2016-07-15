@@ -145,9 +145,10 @@ Steps:
   1. Open the toolbar in the viewer.
   2. Enable the area selection tool.
   3. Select the region directly on the image and resize (if necessary).
-  4. Once the area is selected, you can reference it by using the keyword 'selected' directly in the terminal.
+  4. Once the area is selected, you can reference it by using the keyword 'selected' directly in the terminal.  
 
-_Example Usage:_  `average_pixel box1 ffview selected`
+_Example Usage:_  `average_pixel box1 ffview selected`  
+
 --------
 
 # Utility Functions
