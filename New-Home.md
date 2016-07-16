@@ -13,15 +13,17 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
   + [delete_box](New-Home#delete_box)
   + [hide_box](New-Home#hide_box)
   + [show_box](New-Home#show_box)
++ [Viewers](New-Home#viewers)
+  + [create_viewer](New-Home#create_viewer)
+  + [boundary commands](New-Home#boundary-commands)  
+    + [hide_boundary](New-Home#hide_boundary)  
+    + [show_boundary](New-Home#show_boundary)  
 + [Area Selection](New-Home#area-selection)  
   + [Circles](New-Home#circles)
   + [Rectangles](New-Home#rectangles)
   + [Selection Through Firefly](New-Home#selection-through-firefly)
 + [Utility Functions](New-Home#utility-functions)  
   + [average_pixel](New-Home#average_pixel)  
-  + [boundary commands](New-Home#boundary-commands)  
-    + [hide_boundary](New-Home#hide_boundary)  
-    + [show_boundary](New-Home#show_boundary)  
   + [hot_pixel](New-Home#hot_pixel)  
   + [update_viewer commands](New-Home#update_viewer-commands)
     + [pause](New-Home#pause)
@@ -114,6 +116,72 @@ _box\_id_
 
 --------
 
+# Viewers
+Information about viewers...
+
+========
+
+### create_viewer
+Creates a new box for displaying information.  
+
+##### Syntax:
+`create_viewer viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new viewer. This will be used as a handle to the viewer for other commands.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer already exists with this name, this command will do nothing.
+
+========
+
+### boundary commands
+The following commands can be used to interact with the CCD amplifiers.  
++ [hide_boundary](New-Home#hide_boundary)  
++ [show_boundary](New-Home#show_boundary)  
+
+--------
+
+### hide_boundary
+Hide the amplifiers boundaries of the CCD currently displaying.  
+
+##### Syntax:
+`hide_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`hide_boundary ffview`
+
+##### Remarks:
+None.
+
+========
+
+### show_boundary
+Show the amplifiers boundaries of the CCD currently displaying.  
+
+##### Syntax:
+`show_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`show_boundary ffview`
+
+##### Remarks:
+You can use `hide_boundary` to hide the existing boundaries in the viewer.
+
+--------
+
 # Area Selection
 Several operations depend on a region to do their calculations, as such, there are two ways to specify an area, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
 
@@ -170,7 +238,7 @@ _box\_id_
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 _region_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](New-Home#area-selection)  
@@ -185,53 +253,6 @@ None.
 
 ========
 
-### boundary commands
-The following commands can be used to interact with the CCD amplifiers.  
-+ [hide_boundary](New-Home#hide_boundary)  
-+ [show_boundary](New-Home#show_boundary)  
-
---------
-
-### hide_boundary
-Hide the amplifiers boundaries of the CCD currently displaying.  
-
-##### Syntax:
-`hide_boundary viewer_id`
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
-
-##### Example Usage:
-`hide_boundary ffview`
-
-##### Remarks:
-None.
-
-========
-
-### show_boundary
-Show the amplifiers boundaries of the CCD currently displaying.  
-
-##### Syntax:
-`show_boundary viewer_id`
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
-
-##### Example Usage:
-`show_boundary ffview`
-
-##### Remarks:
-You can use `hide_boundary` to hide the existing boundaries in the viewer.
-
-========
-
 ### hot_pixel
 Calculates the hot pixels within the threshold for the region.  
 
@@ -242,7 +263,7 @@ Calculates the hot pixels within the threshold for the region.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 _threshold_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
@@ -284,7 +305,7 @@ Pauses the automatic retrieval of images from the Rest Server.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 ##### Example Usage:
 `pause ffview`
@@ -304,7 +325,7 @@ Resumes the automatic retrieval of images from the Rest Server.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 ##### Example Usage:
 `resume ffview`
@@ -324,7 +345,7 @@ Updates the viewer immediately, bypassing the update_viewer_freq interval.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 ##### Example Usage:
 `update_viewer ffview`
@@ -344,7 +365,7 @@ Changes the frequency of checking for new images from the Rest Server.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 _time\_in\_millis_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
@@ -369,7 +390,7 @@ If the viewer is currently in a paused state, but there is a new image to displa
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. For now the only acceptable viewer id is "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 ##### Example Usage:
 `update_viewer_now ffview`
