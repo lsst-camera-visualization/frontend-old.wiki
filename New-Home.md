@@ -26,11 +26,11 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
   + [average_pixel](New-Home#average_pixel)  
   + [hot_pixel](New-Home#hot_pixel)  
   + [update_viewer commands](New-Home#update_viewer-commands)
-    + [pause](New-Home#pause)
-    + [resume](New-Home#resume)
-    + [update_viewer](New-Home#update_viewer)
-    + [update_viewer_freq](New-Home#update_viewer_freq)
-    + [update_viewer_now](New-Home#update_viewer_now)
+    + [uv_freq](New-Home#uv_freq)
+    + [uv_load_new](New-Home#uv_load_new)
+    + [uv_pause](New-Home#uv_pause)
+    + [uv_resume](New-Home#uv_resume)
+    + [uv_update](New-Home#uv_update)
 
 --------
 
@@ -295,71 +295,11 @@ The following commands can be used to modify the retrieval of images from the Re
 
 --------
 
-### pause
-Pauses the automatic retrieval of images from the Rest Server.
-
-##### Syntax:
-`pause viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
-
-##### Example Usage:
-`pause ffview`
-
-##### Remarks:
-This command also has a button associated with it, which is displayed underneath the viewer.  
-
-========
-
-### resume
-Resumes the automatic retrieval of images from the Rest Server.
-
-##### Syntax:
-`resume viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
-
-##### Example Usage:
-`resume ffview`
-
-##### Remarks:
-This command also has a button associated with it, which is displayed underneath the viewer.
-
-========
-
-### update_viewer
-Updates the viewer immediately, bypassing the update_viewer_freq interval.
-
-##### Syntax:
-`update_viewer viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
-
-##### Example Usage:
-`update_viewer ffview`
-
-##### Remarks:
-Using this command will not interrupt the timer interval.  
-
-========
-
-### update_viewer_freq
+### uv_freq
 Changes the frequency of checking for new images from the Rest Server.
 
 ##### Syntax:
-`update_viewer_freq viewer_id time_in_millis`  
+`uv_freq viewer_id time_in_millis`  
 
 ##### Parameters:
 _viewer\_id_  
@@ -373,18 +313,18 @@ _time\_in\_millis_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** This value must be in milliseconds.
 
 ##### Example Usage:
-`update_viewer_freq 10000`
+`uv_freq 10000`
 
 ##### Remarks:
 None.  
 
 ========
 
-### update_viewer_now
+### uv_load_new
 If the viewer is currently in a paused state, but there is a new image to display, this command will display it.
 
 ##### Syntax:
-`update_viewer_now viewer_id`  
+`uv_load_new viewer_id`  
 
 ##### Parameters:
 _viewer\_id_  
@@ -393,9 +333,69 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 ##### Example Usage:
-`update_viewer_now ffview`
+`uv_load_new ffview`
 
 ##### Remarks:
 This command also has a button associated with it, which is displayed underneath the viewer.  
 
 If there is no new image to retrieve, or the viewer is currently in a resumed state, calling this command will do nothing.
+
+========
+
+### uv_pause
+Pauses the automatic retrieval of images from the Rest Server.
+
+##### Syntax:
+`uv_pause viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`uv_pause ffview`
+
+##### Remarks:
+This command also has a button associated with it, which is displayed underneath the viewer.  
+
+========
+
+### uv_resume
+Resumes the automatic retrieval of images from the Rest Server.
+
+##### Syntax:
+`uv_resume viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`uv_resume ffview`
+
+##### Remarks:
+This command also has a button associated with it, which is displayed underneath the viewer.
+
+========
+
+### uv_update
+Updates the viewer immediately, bypassing the uv_freq interval.
+
+##### Syntax:
+`uv_update viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`uv_update ffview`
+
+##### Remarks:
+Using this command will not interrupt the timer interval.  
