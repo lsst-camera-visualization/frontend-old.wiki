@@ -14,10 +14,11 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
   + [hide_box](New-Home#hide_box)
   + [show_box](New-Home#show_box)
 + [Viewers](New-Home#viewers)
-  + [create_viewer](New-Home#create_viewer)
   + [boundary commands](New-Home#boundary-commands)  
     + [hide_boundary](New-Home#hide_boundary)  
     + [show_boundary](New-Home#show_boundary)  
+  + [create_viewer](New-Home#create_viewer)
+  + [delete_viewer](New-Home#delete_viewer)
 + [Area Selection](New-Home#area-selection)  
   + [Circles](New-Home#circles)
   + [Rectangles](New-Home#rectangles)
@@ -121,20 +122,6 @@ Information about viewers...
 
 ========
 
-### create_viewer
-Creates a new box for displaying information.  
-
-##### Syntax:
-`create_viewer viewer_id`
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new viewer. This will be used as a handle to the viewer for other commands.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer already exists with this name, this command will do nothing.
-
-========
-
 ### boundary commands
 The following commands can be used to interact with the CCD amplifiers.  
 + [hide_boundary](New-Home#hide_boundary)  
@@ -179,6 +166,34 @@ _viewer\_id_
 
 ##### Remarks:
 You can use `hide_boundary` to hide the existing boundaries in the viewer.
+
+========
+
+### create_viewer
+Creates a new viewer for displaying images.  
+
+##### Syntax:
+`create_viewer viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new viewer. This will be used as a handle to the viewer for other commands.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer already exists with this name, this command will do nothing.
+
+========
+
+### delete_viewer
+Deletes an existing viewer.  
+
+##### Syntax:
+`delete_viewer viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to delete.    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer with this name does not exist, this command will do nothing.  
 
 --------
 
