@@ -90,7 +90,7 @@ _box\_id_
 ========
 
 ### hide_box
-Hides an information box.  
+Minimizes an existing information box.  
 
 ##### Syntax:
 `hide_box box_id`
