@@ -104,7 +104,7 @@ _box\_id_
 ========
 
 ### show_box
-Maximizes a minimized information box (minimized from [hide_box](New-Home#hide_box), or pulls a box to the front of the window (if it's hidden by other elements).
+Maximizes a minimized information box (minimized from [hide_box](New-Home#hide_box)), or pulls a box to the front of the window (if it's hidden by other elements).
 
 ##### Syntax:
 `show_box box_id`
