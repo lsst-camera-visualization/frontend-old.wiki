@@ -6,32 +6,32 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 
 # Table Of Contents
 
-+ [User Input](New-Home#user-input)
-+ [Information Boxes](New-Home#information-boxes)  
-  + [clear_box](New-Home#clear_box)
-  + [create_box](New-Home#create_box)
-  + [delete_box](New-Home#delete_box)
-  + [hide_box](New-Home#hide_box)
-  + [show_box](New-Home#show_box)
-+ [Viewers](New-Home#viewers)
-  + [boundary commands](New-Home#boundary-commands)  
-    + [hide_boundary](New-Home#hide_boundary)  
-    + [show_boundary](New-Home#show_boundary)  
-  + [create_viewer](New-Home#create_viewer)
-  + [delete_viewer](New-Home#delete_viewer)
-+ [Area Selection](New-Home#area-selection)  
-  + [Circles](New-Home#circles)
-  + [Rectangles](New-Home#rectangles)
-  + [Selection Through Firefly](New-Home#selection-through-firefly)
-+ [Utility Functions](New-Home#utility-functions)  
-  + [average_pixel](New-Home#average_pixel)  
-  + [hot_pixel](New-Home#hot_pixel)  
-  + [update_viewer commands](New-Home#update_viewer-commands)
-    + [uv_freq](New-Home#uv_freq)
-    + [uv_load_new](New-Home#uv_load_new)
-    + [uv_pause](New-Home#uv_pause)
-    + [uv_resume](New-Home#uv_resume)
-    + [uv_update](New-Home#uv_update)
++ [User Input](Home#user-input)
++ [Information Boxes](Home#information-boxes)  
+  + [clear_box](Home#clear_box)
+  + [create_box](Home#create_box)
+  + [delete_box](Home#delete_box)
+  + [hide_box](Home#hide_box)
+  + [show_box](Home#show_box)
++ [Viewers](Home#viewers)
+  + [boundary commands](Home#boundary-commands)  
+    + [hide_boundary](Home#hide_boundary)  
+    + [show_boundary](Home#show_boundary)  
+  + [create_viewer](Home#create_viewer)
+  + [delete_viewer](Home#delete_viewer)
++ [Area Selection](Home#area-selection)  
+  + [Circles](Home#circles)
+  + [Rectangles](Home#rectangles)
+  + [Selection Through Firefly](Home#selection-through-firefly)
++ [Utility Functions](Home#utility-functions)  
+  + [average_pixel](Home#average_pixel)  
+  + [hot_pixel](Home#hot_pixel)  
+  + [update_viewer commands](Home#update_viewer-commands)
+    + [uv_freq](Home#uv_freq)
+    + [uv_load_new](Home#uv_load_new)
+    + [uv_pause](Home#uv_pause)
+    + [uv_resume](Home#uv_resume)
+    + [uv_update](Home#uv_update)
 
 --------
 
@@ -40,7 +40,7 @@ The primary method of user input will be through a terminal window. All commands
 
 `Command param1 param2 param3`  
 
-Where every parameter is separated by one or more spaces. If the parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](New-Home#rectangles) for example usage).
+Where every parameter is separated by one or more spaces. If the parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
 
 --------
 
@@ -104,7 +104,7 @@ _box\_id_
 ========
 
 ### show_box
-Maximizes a minimized information box (minimized from [hide_box](New-Home#hide_box)), or pulls a box to the front of the window (if it's hidden by other elements).
+Maximizes a minimized information box (minimized from [hide_box](Home#hide_box)), or pulls a box to the front of the window (if it's hidden by other elements).
 
 ##### Syntax:
 `show_box box_id`
@@ -124,8 +124,8 @@ Information about viewers...
 
 ### boundary commands
 The following commands can be used to interact with the CCD amplifiers.  
-+ [hide_boundary](New-Home#hide_boundary)  
-+ [show_boundary](New-Home#show_boundary)  
++ [hide_boundary](Home#hide_boundary)  
++ [show_boundary](Home#show_boundary)  
 
 --------
 
@@ -256,7 +256,7 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](New-Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**
 
@@ -286,7 +286,7 @@ _threshold_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** For now the value of this parameter is ignored.  
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](New-Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**  
 
@@ -302,11 +302,11 @@ The viewer draws a DS9 "point" (actually a small circle) at each hot pixel locat
 
 ### update_viewer commands
 The following commands can be used to modify the retrieval of images from the Rest Server.  
-+ [pause](New-Home#pause)
-+ [resume](New-Home#resume)
-+ [update_viewer](New-Home#update_viewer)
-+ [update_viewer_freq](New-Home#update_viewer_freq)
-+ [update_viewer_now](New-Home#update_viewer_now)
++ [pause](Home#pause)
++ [resume](Home#resume)
++ [update_viewer](Home#update_viewer)
++ [update_viewer_freq](Home#update_viewer_freq)
++ [update_viewer_now](Home#update_viewer_now)
 
 --------
 
