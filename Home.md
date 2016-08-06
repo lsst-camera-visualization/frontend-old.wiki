@@ -1,230 +1,416 @@
-lsst-commands
+LSST Camera Visualization commands
 
-
-We here propose the following structure for the commands of LSST Hardware Diagnostic commands. The commands are separated by the following section.
-
---------
-
-## Introduction
-
-### Currently the system contains the following parts:
-
-+ Box       → A window on the user's display for viewing images, results of calculations, and other information.
-+ Selection → A region of an image that has been selected for analysis or processing.
-+ Utilities → Functions that the user can invoke.
-
-### Notation and syntax:
-
-+ Command specification will use code style: `Command` indicates the command and `<param>` its parameter(s). Parameters are separated by spaces, so parameter names may not contain spaces.  Purpose, function, and other description will use blockquote style.  A command specification will therefore look something like this:
-
-###### `Command` `<param1>` `<param2>` …
-> This wonderful command solves all our problems.
-+ `param1`: What the first parameter means.
-+ `param2`: What the second parameter means.
-
-> More discussion.
-+ Command syntax may require further discussion.
-+ If a parameter has a specific type requirement, use this notation: `<param:number>`.
-
+We propose the following structure for the commands of LSST Hardware Diagnostic commands. The commands are separated by the following sections.
 
 --------
 
+# Table Of Contents
 
-## Box manipulation
-
-###### `create_box <box-id:text>`
-> Creates a new box.  The box will be appended to the box list on the right side of the display. 
-
-> `<box-id:text>` : The name of the box (no spaces).  The name may be used, where appropriate, as a command parameter.  
-The name of the box will also be displayed at the top of its window.
-
-> If the box with the specified name already exists, the new box will not be created, and **an error message should be displayed.**
-
-
-###### `delete_box <box-id>`
-   + Usage:
-
-   > delete the box with the <box-id>
-   + parameters:
-
-   > `<box-id>` : reference box to be deleted.
-   + noting:
-
-   > if the box does not exists, it will do nothing
-
-   > this command is different from hide box, where this commands totally destroy every infomation contained inside the box and the operation is not recoverable.
-
-###### `hide_box <box-id>`
-   + Usage:
-
-   > hide the box with the <box-id>
-   + parameters:
-
-   > `<box-id>` the referenced box to be deleted.
-   + noting:
-
-   > if the box does not exists, it will do nothing
-
-   > this command is different from the delete box. You could show this box by `show_box` command, if you do not need the box anymore, use `delete_box` command.
-
-###### `show_box <box-id>`
-   + Usage:
-
-   > show the box with `<box-id>`
-   + parameters:
-
-   > <box-id> the referenced box to be visiable again.
-   + noting:
-
-   > if the box does not exists, it will do nothing.
-
-   > the commands is the inverse operation of `hide_box`
++ [User Input](New-Home#user-input)
++ [Information Boxes](New-Home#information-boxes)  
+  + [clear_box](New-Home#clear_box)
+  + [create_box](New-Home#create_box)
+  + [delete_box](New-Home#delete_box)
+  + [hide_box](New-Home#hide_box)
+  + [show_box](New-Home#show_box)
++ [Viewers](New-Home#viewers)
+  + [boundary commands](New-Home#boundary-commands)  
+    + [hide_boundary](New-Home#hide_boundary)  
+    + [show_boundary](New-Home#show_boundary)  
+  + [create_viewer](New-Home#create_viewer)
+  + [delete_viewer](New-Home#delete_viewer)
++ [Area Selection](New-Home#area-selection)  
+  + [Circles](New-Home#circles)
+  + [Rectangles](New-Home#rectangles)
+  + [Selection Through Firefly](New-Home#selection-through-firefly)
++ [Utility Functions](New-Home#utility-functions)  
+  + [average_pixel](New-Home#average_pixel)  
+  + [hot_pixel](New-Home#hot_pixel)  
+  + [update_viewer commands](New-Home#update_viewer-commands)
+    + [uv_freq](New-Home#uv_freq)
+    + [uv_load_new](New-Home#uv_load_new)
+    + [uv_pause](New-Home#uv_pause)
+    + [uv_resume](New-Home#uv_resume)
+    + [uv_update](New-Home#uv_update)
 
 --------
 
-## selection
+# User Input
+The primary method of user input will be through a terminal window. All commands will use the following syntax:  
 
-### brief
+`Command param1 param2 param3`  
 
-*selection* itself is not command. However, since a lot of analysis involves region specification (for example, compute the `average_value` of a certain region or `second_moment` of certain region), it could be beneficial to standardise how we are going to specify regions.
-
-Thus, if some commands has the parameter `<region>`, it means a series of operation or commands as described below or specified otherwise.
-
-Currently the following regions are what we want to support.
-
-+ rectangle
-+ circle
-
-### communication back and forth
-
-Since a lot of the computation will be done in the backend, here are some proposed example of communication scheme. We will use one attribute “region” as an indication.
-
-+ rectangle
-```json
-{"region": {
-   "type": "rectangle",
-   "top": 10,
-   "bottom": 100,
-   "left": 10,
-   "right": 100
-   }
-}
-```
-
-+ circle
-
-```json
-{"region":{
-   "type": "circle",
-   "rx": 100,
-   "ry": 100,
-   "r": 10
-   }
-}
-```
-
-### sub-command
-
-
-###### `rect <view-id> <top> <bottom> <left> <right>`
-   + Usage:
-
-   > specifies the region by four parameters.
-   + Parameters:
-
-   > <view-id> : the reference id for firefly view, the default view is called *ffview*
-
-   > <top> : integer, the top boundary in pixel coordinates
-
-   > <bottom> : integer, the bottom boundary in pixel coordinates
-
-   > <left> : integer, the left boundary in pixel coordinates
-
-   > <right> : integer, the right boundary in pixel coordinates
-   + noting:
-
-   > This methods right now does not do any out-of-bound check at the moment. Use carefully.
-
-###### `rect <view-id> select`
-   + Usage
-
-   > specifies the rectangle region by dragging the mouse and select region.
-   + parameters:
-
-   > <view-id> : the reference id for firefly view, the default view is called *ffview*
-   + noting
-
-   > The methods will then ask you to use mouse to drag an rectangle area of the region. It will then process the area after that.
-
-###### `circle <view-id> <center-x> <center-y> <radius>`
-   + Usage:
-
-   > specifies the region by three parameters.
-   + parameters:
-
-   > <view-id> : the reference id for firefly view, the default view is called *ffview*
-
-   > <center-x> : integer, the center x-coordiantes in pixel coordinates.
-
-   > <center-y> : integer, the center y-coordiantes in pixel coordinates.
-   + noting:
-
-   > This methods right now does not do any out-of-bound check at the moment. Use carefully.
-
-###### `circle <view-id> select`
-   + Usage
-
-   > specifies the rectangle region by dragging the mouse and select region.
-   + parameters:
-
-   > <view-id> : the reference id for firefly view, the default view is called *ffview*
-   + noting
-
-   > The methods will then ask you to use mouse to drag an circle area of the region. It will then process the area after that.
-
-
-
+Where every parameter is separated by one or more spaces. If the parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](New-Home#rectangles) for example usage).
 
 --------
 
-## utilities
+# Information Boxes
+We will use boxes as the main method to display information from the various commands to the user. Following are all of the box manipulation commands.
 
-The following section will specifies the commands that is needed for communication.
+### clear_box
+Clears all information from a box.  
 
-Since the commands will also go through backend, each command will also contains a proposed communication scheme based on json example.
+##### Syntax:
+`clear_box box_id`
 
-### hot_pixel
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.
 
-**Command syntax:** `hot_pixel ffview <threshold> rect <xmin ymin xmax ymax>`
+========
 
-> `ffview` is intended to specify the Firefly image window.  For now, it is a placeholder.
+### create_box
+Creates a new box for displaying information.  
 
-> `<threshold>` is the threshold for a pixel to be counted as "hot".
+##### Syntax:
+`create_box box_id`
 
-> `rect` denotes that what follows is a rectangular region of interest, specified by the x-y pixel coordinates of diagonally opposite corners.  if `rect` is omitted (and the `x-y` coordinates), the entire image is processed.
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new box. This will be used as a handle to the box for other commands.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a box already exists with this name, this command will do nothing.
 
-**Behavior:**
+========
 
-> The back end code calls a numpy function that returns a list of pixels that equal or exceed `threshold`.
+### delete_box
+Deletes an existing information box.  
 
-> At this time, (3/24/15) `threshold` is ignored, and the criterion is set to the maximum pixel value, because we are looking at an image with no noise (no "hot" pixels).
+##### Syntax:
+`delete_box box_id`
 
-> At this time, (3/24/15) only 500 pixel locations are returned to the front end.  Display of thousands of hot pixels maked debugging difficult.
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to delete.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.
 
-> The front end code draws a DS9 "point" (actually a small circle) at each hot pixel location.  Performance (but not visual clarity) is OK when there are thousands of hot pixels.
+========
+
+### hide_box
+Minimizes an existing information box.  
+
+##### Syntax:
+`hide_box box_id`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to hide.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box is already hidden, this command will do nothing.
+
+========
+
+### show_box
+Maximizes a minimized information box (minimized from [hide_box](New-Home#hide_box)), or pulls a box to the front of the window (if it's hidden by other elements).
+
+##### Syntax:
+`show_box box_id`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to unhide.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box is not hidden, this command will do nothing.
+
+--------
+
+# Viewers
+Information about viewers...
+
+========
+
+### boundary commands
+The following commands can be used to interact with the CCD amplifiers.  
++ [hide_boundary](New-Home#hide_boundary)  
++ [show_boundary](New-Home#show_boundary)  
+
+--------
+
+### hide_boundary
+Hide the amplifiers boundaries of the CCD currently displaying.  
+
+##### Syntax:
+`hide_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`hide_boundary ffview`
+
+##### Remarks:
+None.
+
+========
+
+### show_boundary
+Show the amplifiers boundaries of the CCD currently displaying.  
+
+##### Syntax:
+`show_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`show_boundary ffview`
+
+##### Remarks:
+You can use `hide_boundary` to hide the existing boundaries in the viewer.
+
+========
+
+### create_viewer
+Creates a new viewer for displaying images.  
+
+##### Syntax:
+`create_viewer viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new viewer. This will be used as a handle to the viewer for other commands.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer already exists with this name, this command will do nothing.
+
+========
+
+### delete_viewer
+Deletes an existing viewer.  
+
+##### Syntax:
+`delete_viewer viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to delete.    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer with this name does not exist, this command will do nothing.  
+
+--------
+
+# Area Selection
+Several operations depend on a region to do their calculations, as such, there are two ways to specify an area, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
+
+### Circles
+!!! NOT YET IMPLEMENTED !!!
+Circles will be specified with an origin coordinate and a radius, all in units of image pixels. The origin (0,0) is the lower left pixel of the image.
+
+##### Syntax:
+`circ originX originY radius`  
+
+_Example Usage:_ `average_pixel box1 ffview (circ 500 550 350)`
+
+========
+
+### Rectangles
+Rectangles will be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
+
+##### Syntax:
+`rect top left bottom right`  
+
+_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
+
+========
+
+### Selection Through Firefly
+Instead of manually typing in the coordinates, we allow for a region to be selected through the Firefly viewer.  
+
+Steps:
+  1. Open the extended toolbar in the viewer.
+  2. Enable the area selection tool in the extended toolbar.
+  3. Select the region directly on the image, and resize (if necessary).
+  4. Click the 'Select Region' button in the viewer toolbar.
+  5. Once the area is selected, you can reference it by using the keyword 'selected' directly in the terminal.  
+
+_Example Usage:_  `average_pixel box1 ffview selected`  
+
+--------
+
+# Utility Functions
+For analysis purposes, we provide several utility functions.
 
 ### average_pixel
+Calculates the average pixel value for the region.  
 
-**Command syntax:** `average_pixel <box_name> ffview <region>`
+##### Syntax:
+`average_pixel box_id viewer_id region`
 
-> `<box_name>` directs the command output to the specified display box, which must have already been created with the `create_box` command.
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates in which box to display the result.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.  
 
-> `ffview` is intended to specify the Firefly image identifier.  For now, it is a placeholder.
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
-> `<region>` specifies the region operation is on.  **This command syntax currently only support rectangle region right now. example `rect 200 200 300 300`**
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](New-Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**
 
-**Behavior:**
+##### Example Usage:
+`average_pixel box1 ffview (rect 1000 100 50 1000)`
 
-> The back end code calculates the average pixel value in the region of interest and returns it to the client.
+##### Remarks:
+None.
 
-> The front end code displays the return value in `<box_name>`.
+========
+
+### hot_pixel
+Calculates the hot pixels within the threshold for the region.  
+
+##### Syntax:
+`hot_pixel viewer_id threshold region`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+_threshold_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the threshold for the pixel to be considered 'hot'.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** For now the value of this parameter is ignored.  
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](New-Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**  
+
+##### Example Usage:
+`hot_pixel ffview 1 (rect 1000 100 50 1000)`
+
+##### Remarks:
+At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
+
+The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is OK when there are thousands of hot pixels.
+
+========
+
+### update_viewer commands
+The following commands can be used to modify the retrieval of images from the Rest Server.  
++ [pause](New-Home#pause)
++ [resume](New-Home#resume)
++ [update_viewer](New-Home#update_viewer)
++ [update_viewer_freq](New-Home#update_viewer_freq)
++ [update_viewer_now](New-Home#update_viewer_now)
+
+--------
+
+### uv_freq
+Changes the frequency of checking for new images from the Rest Server.
+
+##### Syntax:
+`uv_freq viewer_id time_in_millis`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+_time\_in\_millis_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The interval between checking for new images.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** This value must be in milliseconds.
+
+##### Example Usage:
+`uv_freq 10000`
+
+##### Remarks:
+None.  
+
+========
+
+### uv_load_new
+If the viewer is currently in a paused state, but there is a new image to display, this command will display it.
+
+##### Syntax:
+`uv_load_new viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`uv_load_new ffview`
+
+##### Remarks:
+This command also has a button associated with it, which is displayed underneath the viewer.  
+
+If there is no new image to retrieve, or the viewer is currently in a resumed state, calling this command will do nothing.
+
+========
+
+### uv_pause
+Pauses the automatic retrieval of images from the Rest Server.
+
+##### Syntax:
+`uv_pause viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`uv_pause ffview`
+
+##### Remarks:
+This command also has a button associated with it, which is displayed underneath the viewer.  
+
+========
+
+### uv_resume
+Resumes the automatic retrieval of images from the Rest Server.
+
+##### Syntax:
+`uv_resume viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`uv_resume ffview`
+
+##### Remarks:
+This command also has a button associated with it, which is displayed underneath the viewer.
+
+========
+
+### uv_update
+Updates the viewer immediately, bypassing the uv_freq interval.
+
+##### Syntax:
+`uv_update viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`uv_update ffview`
+
+##### Remarks:
+Using this command will not interrupt the timer interval.  
