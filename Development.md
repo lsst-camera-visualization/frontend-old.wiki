@@ -5,4 +5,7 @@ These are the guidelines for code development in the lsst_visualization/frontend
 This is our main development branch. All finished issues and hotfixes will merged with this branch. This code will be visible on [this web address](http://lsst.cs.illinois.edu:8080/static/index.html).  
 
 **THIS IS NOT A STABLE BRANCH.**
-This is however the most updated branch, and will have all current features. The main use for this branch will be to test the new features and find bugs. All bugs, feature requests, ideas for design changes, or anything else should be reported [here](https://github.com/lsst-camera-visualization/frontend/issues).
+This is however the most updated branch, and will have all current features. The main use for this branch will be to test the new features and find bugs. All bugs, feature requests, ideas for design changes, or anything else should be reported [here](https://github.com/lsst-camera-visualization/frontend/issues/new).
+
+## Stable
+This branch is our most stable branch. This code will be visible on [this web address](http://lsst.cs.illinois.edu/static/index.html). Being the stable branch does not mean it is bug free, or can't be changed. Any bugs or changes should be reported [here](https://github.com/lsst-camera-visualization/frontend/issues/new).
