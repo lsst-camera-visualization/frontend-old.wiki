@@ -14,4 +14,4 @@ This branch is our most stable branch. This code will be visible on [this web ad
 Any branches directly related to an issue should be branched off from the production branch. 
 These branches should be created with the following name scheme:  
 &nbsp;&nbsp;&nbsp;&nbsp;i/Issue#_SmallDescription  
-&nbsp;&nbsp;&nbsp;&nbsp;(ie i/79_DefFontSize).
+&nbsp;&nbsp;&nbsp;&nbsp;(ie i/79_DefFontSize)
