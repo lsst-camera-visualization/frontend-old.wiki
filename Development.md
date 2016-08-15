@@ -11,4 +11,6 @@ This is however the most updated branch, and will have all current features. The
 This branch is our most stable branch. This code will be visible on [this web address](http://lsst.cs.illinois.edu/static/index.html). Being the stable branch does not mean it is bug free, or can't be changed. Any bugs or changes should be reported [here](https://github.com/lsst-camera-visualization/frontend/issues/new).
 
 ## Issues
-Any branches directly related to an issue should be branched off from the production branch. These branches should be created with the following name scheme: i/Issue#_SmallDescription (ie i/79_DefFontSize).
+Any branches directly related to an issue should be branched off from the production branch. 
+These branches should be created with the following name scheme:  
+  i/Issue#_SmallDescription (ie i/79_DefFontSize).
