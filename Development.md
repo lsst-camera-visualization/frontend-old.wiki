@@ -1,7 +1,7 @@
 These are the guidelines for code development in the lsst_visualization/frontend repository.
 
 # Branches
-## Production (default branch) 
+## Development (default branch) 
 This is our main development branch. All finished issues and hotfixes will merged with this branch. This code will be visible on [this web address](http://lsst.cs.illinois.edu:8080/static/index.html).  
 
 **THIS IS NOT A STABLE BRANCH.**
