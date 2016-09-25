@@ -6,7 +6,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 
 # Table Of Contents
 
-+ [User Input](Home#user-input)
++ [User Input](#user-input)
 + [Information Boxes](Home#information-boxes)  
   + [clear_box](Home#clear_box)
   + [create_box](Home#create_box)
