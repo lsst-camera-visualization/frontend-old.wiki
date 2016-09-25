@@ -303,7 +303,7 @@ The viewer draws a DS9 "point" (actually a small circle) at each hot pixel locat
 ### update_viewer commands
 The following commands can be used to modify the retrieval of images from the Rest Server.  
 + [uv_freq](#uv_freq)
-+ [uv_load_now](#uv_load_now)
++ [uv_load_new](#uv_load_new)
 + [uv_pause](#uv_pause)
 + [uv_resume](#uv_resume)
 + [uv_update](#uv_update)
