@@ -31,6 +31,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
     + [uv_load_new](#uv_load_new)
     + [uv_pause](#uv_pause)
     + [uv_resume](#uv_resume)
+    + [uv_start](#uv_start)
     + [uv_update](#uv_update)
 
 --------
@@ -306,6 +307,7 @@ The following commands can be used to modify the retrieval of images from the Re
 + [uv_load_new](#uv_load_new)
 + [uv_pause](#uv_pause)
 + [uv_resume](#uv_resume)
++ [uv_start](#uv_start)
 + [uv_update](#uv_update)
 
 --------
@@ -394,6 +396,26 @@ _viewer\_id_
 
 ##### Remarks:
 This command also has a button associated with it, which is displayed underneath the viewer.
+
+========
+
+### uv_start
+Begins the update viewer cycle for a viewer.
+
+##### Syntax:
+`uv_start viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to begin.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+##### Example Usage:
+`uv_resume ffview`
+
+##### Remarks:
+This command is an alias for uv_resume.
 
 ========
 
