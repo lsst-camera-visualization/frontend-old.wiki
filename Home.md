@@ -412,7 +412,7 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 ##### Example Usage:
-`uv_resume ffview`
+`uv_start ffview`
 
 ##### Remarks:
 This command is an alias for uv_resume.
