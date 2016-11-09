@@ -33,6 +33,8 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
     + [uv_resume](#uv_resume)
     + [uv_start](#uv_start)
     + [uv_update](#uv_update)
++ [data_display commands](#data_display-commands) 
+    + [graph](#graph) 
 
 --------
 
@@ -436,3 +438,48 @@ _viewer\_id_
 
 ##### Remarks:
 Using this command will not interrupt the timer interval.  
+
+========
+
+### data_display commands
+Graphical display of data (histograms, scatterplots, _etc._).
++ [graph](#graph) 
+
+### graph
+**This command should be renamed to "hist" or "histogram"**
+Make a histogram of pixel value frequency within a specified region.  
+It is implemented as a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+
+##### Syntax:
+`graph viewer_id region nbins min max`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**  
+
+_nbins_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The number of histogram bins.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Not yet implemented - fixed at 10.
+
+_min_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The minimum pixel value to be included in the plot.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Not yet implemented - fixed to be the minimum actual pixel value.
+
+_max_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The maximum pixel value to be included in the plot.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Not yet implemented - fixed to be the maximum actual pixel value.
+
+##### Example Usage:
+`graph ffview (rect 100 100 200 250) 50 0 65535`
+
+
