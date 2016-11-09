@@ -445,8 +445,10 @@ Using this command will not interrupt the timer interval.
 Graphical display of data (histograms, scatterplots, _etc._).
 + [graph](#graph) 
 
+========
+
 ### graph
-**This command should be renamed to "hist" or "histogram"**
+**This command should be renamed to "hist" or "histogram".** 
 Make a histogram of pixel value frequency within a specified region.  
 It is implemented as a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
@@ -481,5 +483,3 @@ _max_
 
 ##### Example Usage:
 `graph ffview (rect 100 100 200 250) 50 0 65535`
-
-
