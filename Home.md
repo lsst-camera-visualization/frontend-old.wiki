@@ -120,7 +120,7 @@ _box\_id_
 
 --------
 
-# Viewers
+# Viewers and Image Display
 Information about viewers...
 
 ========
