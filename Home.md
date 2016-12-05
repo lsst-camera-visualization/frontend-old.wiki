@@ -13,7 +13,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
   + [delete_box](#delete_box)
   + [hide_box](#hide_box)
   + [show_box](#show_box)
-+ [Viewers and image display](#viewers-and-image-iisplay)
++ [Viewers and image display](#viewers-and-image-display)
   + [boundary commands](#boundary-commands)  
     + [hide_boundary](#hide_boundary)  
     + [show_boundary](#show_boundary)  
