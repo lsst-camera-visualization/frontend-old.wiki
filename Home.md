@@ -19,6 +19,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
     + [show_boundary](#show_boundary)  
   + [create_viewer](#create_viewer)
   + [delete_viewer](#delete_viewer)
+  + [load_image](#load_image)
 + [Area Selection](#area-selection)  
   + [Circles](#circles)
   + [Rectangles](#rectangles)
@@ -196,6 +197,25 @@ Deletes an existing viewer.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to delete.    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer with this name does not exist, this command will do nothing.  
+
+========
+
+### load_image
+displays an image in the specified viewer.  
+
+##### Syntax:
+`load_image viewer_id Image_URI`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to to use.    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer with this name does not exist, this command will do nothing.  
+
+_image\_URI_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** At this time, only URLs are accepted..    
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer with this name does not exist, this command will do nothing.  
 
 --------
