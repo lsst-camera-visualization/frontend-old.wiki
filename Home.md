@@ -36,6 +36,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
     + [uv_update](#uv_update)
 + [data_display commands](#data_display-commands) 
     + [graph](#graph) 
+    + [read_mouse](#read_mouse)
 
 --------
 
@@ -462,11 +463,9 @@ Using this command will not interrupt the timer interval.
 ========
 
 ### data_display commands
-Graphical display of data (histograms, scatterplots, _etc._).
-+ [graph](#graph) 
+Graphical and other displays of data (histograms, scatterplots, _etc._).
 
 ========
-
 ### graph
 **This command should be renamed to "hist" or "histogram".**
 
@@ -504,3 +503,29 @@ _max_
 
 ##### Example Usage:
 `graph ffview (rect 100 100 200 250) 50 0 65535`
+
+========
+### read_mouse
+
+Display the (x,y) coordinates of the cursor as it moves in the the image.  
+Display the name of the amplifier segment the cursor is in.
+Planned enhancements: 
+* Display (if appropriate) the data/overscan region.
+* Display the CCD number (within the raft).
+
+##### Syntax:
+`read_mouse viewer_id box_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.
+
+##### Example Usage:
+`read_mouse ffview box1`
