@@ -4,6 +4,16 @@ These are the guidelines for code development in the lsst_visualization/frontend
 + [Branches](#branches)
 + [LSST Frontend](#lsst-frontend)
 + [Terminal](#terminal)
+  + [box.js](#boxjs)
+  + [chart.js](#chartjs)
+  + [cmd.js](#cmdjs)
+  + [lsst.js](#lsstjs)
+  + [region.js](#regionjs)
+  + [settings.js](#settingsjs)
+  + [state.js](#statejs)
+  + [ui.js](#uijs)
+  + [utility.js](#utilityjs)
+  + [viewer.js](#viewerjs)
 + [Toolbar](#toolbar)
 
 ***
