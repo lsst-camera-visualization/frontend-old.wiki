@@ -70,52 +70,52 @@ This section describes each files' purpose in the LSST frontend.
 ### box.js
 This file contains code related to our UI boxes.  
 
-The various classes are:
-  - LSST.UI.BoxText: Helper class to easily display (label, value) data.
-  - LSST.UI.BoxUI: Helper class that controls the HTML/CSS UI of each box.
-  - LSST.UI.Box: The main interface to a box. Inherits from LSST.UI.UIElement.
+The classes defined in this file are:
+  - **LSST.UI.BoxText**: Helper class to easily display (label, value) data.
+  - **LSST.UI.BoxUI**: Helper class that controls the HTML/CSS UI of each box.
+  - **LSST.UI.Box**: The main interface to a box. Inherits from `LSST.UI.UIElement`.
 
 Box API:
-  - LSST.UI.Box():
+  - **LSST.UI.Box()**
     - Description: Creates a box and adds it to the main display.
     - Parameters:
       - options [Object]: Describes the box to create.
         - name [String]: The name of this box.
     - Return: The newly created box.
-  - LSST.UI.Box.clear():
+  - **LSST.UI.Box.clear()**
     - Description: Clears the text from this box, and calls the onClear callbacks.
     - Parameters: None.
     - Return: None.
-  - LSST.UI.Box.destroy():
+  - **LSST.UI.Box.destroy()**
     - Description: Destroys this box and removes it from the web page.
     - Parameters: None.
     - Return: None.
-  - LSST.UI.Box.onClear():
+  - **LSST.UI.Box.onClear()**
     - Description: Adds a one-time callback function to be called when the box is cleared.
     - Parameters:
       - f (Function): The callback function.
     - Return: None.
-  - LSST.UI.Box.maximize():
+  - **LSST.UI.Box.maximize()**
     - Description: Maximizes this box.
     - Parameters: None.
     - Return: None.
-  - LSST.UI.Box.minimize():
+  - **LSST.UI.Box.minimize()**
     - Description: Minimizes this box.
     - Parameters: None.
     - Return: None.
-  - LSST.UI.Box.setText():
+  - **LSST.UI.Box.setText()**
     - Description: Sets the text of this box.
     - Parameters:
       - textArray [Array]: An array of text entries to display. Each element is displayed on a new line, and can be of type LSST.UI.BoxText, String, or Number.  
 There are also special strings, surrounded with colons (':'). The possible special strings are: 
           - line-_type_ (ie :line-solid:)
     - Return: None.
-  - **Static** LSST.UI.Box.Deserialize():
+  - **LSST.UI.Box.Deserialize()** (*Static*)
     - Description: Deserializes a byte stream (returned from LSST.UI.Box.Serialize) into a new box.
     - Parameters:
       - s [String]: The byte stream to deserialize.
     - Return: The newly created box.
-  - **Static** LSST.UI.Box.Serialize():
+  - **LSST.UI.Box.Serialize()** (*Static*)
     - Description: Serializes a box to a byte stream.
     - Parameters:
       - box [LSST.UI.Box]: The box to serialize.
@@ -124,6 +124,34 @@ There are also special strings, surrounded with colons (':'). The possible speci
 ***
 
 ### chart.js
+This file contains code related to our UI charts. The supported charts are: histograms.
+
+The classes defined in this file are:
+  - **LSST.UI.Histogram**: The main interface to a histogram. Inherits from `LSST.UI.UIElement`.
+
+Histogram API:
+  - **LSST.UI.Histogram.destroy()**
+    - Description: Destroys this histogram and removes it from the web page.
+    - Parameters: None.
+    - Returns: None.
+  - **LSST.UI.Histogram.FromJSONFile()**
+    - Description: Creates a histogram from a JSON file description.
+    - Parameters:
+      - file [String]: The filename of the JSON description.
+    - Returns: The newly created histogram.
+  - **LSST.UI.Histogram.FromJSONString()**
+    - Description: Creates a histogram from a JSON formatted string.
+    - Parameters:
+      - data [String]: The JSON formatted string describing this histogram.
+    - Returns: The newly created histogram.
+  - **LSST.UI.Histogram.FromObject()**
+    - Description: Creates a histogram from a object descriptor.
+    - Parameters:
+      - desc [Object]: An object describing the histogram.
+        - title [String]: The title of the histogram (not required).
+        - data [Object]: The data to display in the histogram. See [this firefly histogram example](view-source:http://lsst-camera.slac.stanford.edu/firefly/demo/ffapi-highlevel-charttest.html) on how to format this
+    - Returns: The newly created histogram.
+  
 
 ***
 
