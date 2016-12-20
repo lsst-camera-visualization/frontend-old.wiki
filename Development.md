@@ -52,7 +52,7 @@ This section describes the code structure of our frontend code.
 ### chart.js
 
 ### cmd.js
-This file contains all of the command callback functions, as well as terminal initialization. 
+This file contains all of the command callback functions, as well as terminal initialization.  
 All of the possible commands loaded by the terminal are defined in command.json. Each command's callback function must have the same name as the command name. Each command callback is a part of the `cmds` object, which maps command names to callback functions (for instance, cmds['average_pixel'] corresponds to the command 'average_pixel'.
 
 ### lsst.js
