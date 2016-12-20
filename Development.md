@@ -323,7 +323,7 @@ UI API:
 ### viewer.js
 The classes defined in this file are:
   - **LSST.UI.Viewer**: The main interface for a viewer. Inherits from LSST.UI.UIElement.
-  - **LSST.UI.UVControl**: Provides a utility to update a viewer with images retrieved by a remote server.
+  - **LSST.UI.UV_Control**: Provides a utility to update a viewer with images retrieved by a remote server.
 
 Viewer API:
   - **LSST.UI.Viewer()**
