@@ -29,3 +29,15 @@ Any branches not directly related to an issue should be branched off from the de
 These branches should be created with the following name scheme:  
 &nbsp;&nbsp;&nbsp;&nbsp;h/Description  
 &nbsp;&nbsp;&nbsp;&nbsp;(ie h/TerminalSyntaxError)
+
+***
+
+# LSST Frontend
+
+***
+
+# Terminal
+
+***
+
+# Toolbar
