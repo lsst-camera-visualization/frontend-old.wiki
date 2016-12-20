@@ -9,7 +9,7 @@ These are the guidelines for code development in the lsst_visualization/frontend
 ***
 
 # Branches
-This section provides a description of the structure of our GitHub branch system.
+This section describes the structure of our GitHub branch system.
 
 ## Development (default branch) 
 This is our main development branch. All finished issues and hotfixes will merged with this branch. This code will be visible on [this web address](http://lsst.cs.illinois.edu:8080/static/index.html).  
@@ -35,11 +35,14 @@ These branches should be created with the following name scheme:
 ***
 
 # LSST Frontend
+This section describes the code structure of our frontend code.
 
 ***
 
 # Terminal
+This section describes the code structure for our terminal (jQuery) plugin.
 
 ***
 
 # Toolbar
+This section describes the code structure for our toolbar plugin.
