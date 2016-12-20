@@ -37,6 +37,27 @@ These branches should be created with the following name scheme:
 # LSST Frontend
 This section describes the code structure of our frontend code.
 
+### box.js
+
+### chart.js
+
+### cmd.js
+
+### lsst.js
+
+### region.js
+
+### settings.js
+
+### state.js
+
+### ui.js
+
+### utility.js
+
+### viewer.js
+
+
 ***
 
 # Terminal
