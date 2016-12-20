@@ -6,7 +6,6 @@ These are the guidelines for code development in the lsst_visualization/frontend
 + [Terminal](#terminal)
 + [Toolbar](#toolbar)
 
------
 ***
 
 # Branches
