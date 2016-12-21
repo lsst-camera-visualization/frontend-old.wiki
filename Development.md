@@ -160,6 +160,15 @@ This file handles terminal initialization, and contains all command and viewer c
 All of the possible commands loaded by the terminal are defined in command.json. Each command's callback function must have the same name as the command name. Each command callback is a part of the `cmds` object, which maps command names to callback functions (for instance, cmds['average_pixel'] corresponds to the command 'average_pixel').  
 
 The viewer commands are commands that can be executed through the firefly viewer interface (namely those with region parameters). The variable `viewerCommandParameterForms` maps viewer command id's to the HTML form to display.
+
+### Communicating with the backend
+To invoke a backend function, one must call `executeBackendFunction`:
+  - Parameters:
+    - nameOfTask [String]: The name of the backend task to execute.
+    - viewer [LSST.UI.Viewer]: A reference to the target viewer.
+    - params [Anything]: The parameters to send to the backend task. Can either be a single value, or an object containing multiple properties, depends on the format of the backend task.
+    - onFulfilled [Function]: A callback function to execute when the backend task is properly executed.
+    - onRejected [Function]: A callback function to execute when the backend task failed to execute. 
 ***
 
 ### lsst.js
