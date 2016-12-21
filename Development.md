@@ -148,7 +148,8 @@ Histogram API:
     - Description: Creates a histogram from a object descriptor.
     - Parameters:
       - desc [Object]: An object describing the histogram.
-        - title [String]: The title of the histogram (not required).
+        - title [String]: The title of the histogram (not required, defaults to "Histogram").
+        - xAxis [String]: A label for the x-axis.
         - data [Object]: The data to display in the histogram. See [this firefly histogram example](http://lsst-camera.slac.stanford.edu/firefly/demo/ffapi-highlevel-charttest.html) on how to format.
     - Returns: The newly created histogram.
   
