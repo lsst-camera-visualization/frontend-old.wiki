@@ -396,7 +396,237 @@ UV Control API:
 ***
 
 # Terminal
-This section describes the code structure for our terminal (jQuery) plugin.
+This section describes the code structure for our terminal (jQuery) plugin, defined in terminal/terminal.js.
+
+The namespace of the utility classes and functions for the terminal are defined in LSST_TERMINAL.
+
+LSST_TERMINAL API:
+  - **LSST_TERMINAL.AutoCompleteArray()**
+    - Description: Creates an auto completeable array.
+    - Parameters:
+      - strings [Array]: An array of the possible auto completeable strings.
+      - allowEmptyMatch [Boolean]: Does an empty string auto complete to something? (Defaults to false).
+    - Returns: The newly created auto completable array.
+  - **LSST_TERMINAL.AutoCompleteArray.autoComplete()**
+    - Description: Checks for matches from the input string.
+    - Parameters:
+      - input [String]: The string to check against our array.
+    - Returns: An object defining the auto completed string.
+      - auto [String]: The string to auto complete to. If the input matches more than one string, this is the farthest it the string auto completes to. Empty string if nothing found.
+      - match [String]: The first auto complete match. Empty string if nothing found.
+      - bWhole: Was there only one match? (ie auto == match)
+  - **LSST_TERMINAL.AutoCompleteArray.insert()**
+    - Description: Inserts a new string into our array.
+    - Parameters:
+      - key [String]: The string to add.
+    - Returns: None.
+  - **LSST_TERMINAL.Command()**
+    - Description: Represents an executable command.
+    - Parameters:
+      - cmd [String]: The format of this command (ie "cmdName param1 param2").
+      - callback [Function]: The function to call when this command is executed.
+      - description [String]: A user friendly description of this command, not required.
+      - helpLink [String]: A link to documentation for this command, not required.
+    - Returns: The newly created command.
+  - **LSST_TERMINAL.Command.execute()**
+    - Description: Executes this command.
+    - Parameters:
+      - input [String]: The input from the user (to parse and pass to the callback).
+      - multiStart [String]: The start character for a subcommand.
+      - multiEnd [String]: The end character for a subcommand.
+    - Returns: None.
+  - **LSST_TERMINAL.CommandHistory()**
+    - Description: Represents a buffer for a command history.
+    - Parameters:
+      - maxEntries [Number]: The maximum number of entries to store.
+    - Returns: The newly created command history object.
+  - **LSST_TERMINAL.CommandHistory.saveHistory()**
+    - Description: Saves our history to the local storage.
+    - Parameters: None.
+    - Returns: None.
+  - **LSST_TERMINAL.CommandHistory.addCommand()**
+    - Description: Adds a command to our history.
+    - Parameters:
+      - cmd [String]: The user input for this command.
+      - helpText [String]: The help text displayed to the user when the command was executed.
+    - Returns: None.
+  - **LSST_TERMINAL.CommandHistory.get()**
+    - Description: Gets a command from our history, at the current index.
+    - Parameters: None.
+    - Returns: An object of the command and help text.
+      - cmd [String]: The user input. null if out of bounds.
+      - help [String]: The help text. null if out of bounds.
+  - **LSST_TERMINAL.CommandHistory.up()**
+    - Description: Moves the current index up (towards the beginning of our history).
+    - Parameters: None.
+    - Returns: None.
+  - **LSST_TERMINAL.CommandHistory.down()**
+    - Description: Moves the current index up (towards the end of our history).
+    - Parameters: None.
+    - Returns: None.
+  - **LSST_TERMINAL.CommandHistory.clear()**
+    - Description: Clears our history.
+    - Parameters: None.
+    - Returns: None.
+  - **LSST_TERMINAL.InputElem()**
+    - Description: A interface for an input buffer.
+    - Parameters:
+      - dom [HTML DOM]: The HTML of this input.
+      - clearString [String]: The string to set when the input is cleared (defaults to "").
+    - Returns: The newly created input element.
+  - **LSST_TERMINAL.InputElem.clear()**
+    - Description: Clears this input element.
+    - Parameters: None.
+    - Returns: None.
+  - **LSST_TERMINAL.InputElem.set()**
+    - Description: Sets the text of this input element.
+    - Parameters:
+      - text [String]: A string representing the text of this input element.
+    - Returns: None.
+  - **LSST_TERMINAL.InputElem.append()**
+    - Description: Appends a string into this input element.
+    - Parameters:
+      - text [String]: A string to append to the text of this input element.
+    - Returns: None.
+  - **LSST_TERMINAL.InputElem.text()**
+    - Parameters: None.
+    - Returns: The current text of this input element.
+  - **LSST_TERMINAL.TextContainer()**
+    - Description: An interface for a container for multiple text elements.
+    - Parameters:
+      - text [HTML DOM]: The DOM for this container.
+    - Returns: The newly created text container.
+  - **LSST_TERMINAL.TextContainer.clear()**
+    - Description: Removes all of the text elements in this container.
+    - Parameters: None.
+    - Returns: None.
+  - **LSST_TERMINAL.TextContainer.append()**
+    - Description: Removes all of the text elements in this container.
+    - Parameters:
+      - app [String]: The text to add to this container.
+      - htmlClass [String]: The HTML class of this text element, not required.
+    - Returns: None.
+  - **LSST_TERMINAL.TextElem()**
+    - Description: An interface for a single text element.
+    - Parameters:
+      - dom [HTML DOM]: The DOM of this text element.
+      - clearString [String]: The string to set when the input is cleared (defaults to "").
+    - Returns: The newly created text element.
+  - **LSST_TERMINAL.TextElem.clear()**
+    - Description: Clears the text of this text element.
+    - Parameters: None.
+    - Returns: None.
+  - **LSST_TERMINAL.TextElem.set()**
+    - Description: Sets the text of this text element.
+    - Parameters:
+      - text [String]: The text to set inside this text element.
+    - Returns: None.
+  - **LSST_TERMINAL.TextElem.append()**
+    - Description: Appends text to this text element.
+    - Parameters:
+      - app [String]: The text to append to this text element.
+    - Returns: None.
+  - **LSST_TERMINAL.TextElem.text()**
+    - Parameters: None.
+    - Returns: The text of this text element.
+  - **LSST_TERMINAL.Utility.Alphabetize()**
+    - Parameters:
+      - array [Array]: The input array.
+    - Returns: Returns an alphabetized version of the input array.
+  - **LSST_TERMINAL.Utility.ArrayToString()**
+    - Parameters:
+      - array [Array]: The input array.
+    - Returns: The stringified version of the input array, with spaces in between each element.
+  - **LSST_TERMINAL.Utility.GetValue()**
+    - Parameters:
+      - value [Object]: The input value.
+      - def [Object]: The default value.
+    - Returns: The default if the input is null or undefined, the input otherwise.
+  - **LSST_TERMINAL.Utility.HighlightString()**
+    - Parameters:
+      - string [String]: The string to highlight.
+    - Returns: A span containing the highlighted string.
+  - **LSST_TERMINAL.Utility.HighlightStringAtIndex()**
+    - Parameters:
+      - string [String]: The string to highlight.
+      - index [Number]: The index of the word to highlight within the string.
+    - Returns: A span containing the partially highlighted string.
+  - **LSST_TERMINAL.Utility.ReplaceStringWithVariables()**
+    - Parameters:
+      - string [String]: The input string.
+      - variables [Object]: A dictionary mapping variable names to their values.
+    - Returns: The modified string with variables replaced with their values.
+  - **LSST_TERMINAL.Utility.SplitStringByWS()**
+    - Parameters:
+      - str [String]: The string to split.
+    - Returns: An array containing each word in the input string.
+  - **LSST_TERMINAL.Utility.SplitStringByParameter()**
+    - Parameters:
+      - str [String]: The string to split.
+      - multiStart [String]: The start character for a subcommand.
+      - multiEnd [String]: The end character for a subcommand.
+    - Returns: An array containing each parameter in the input string.
+  - **LSST_TERMINAL.Utility.StringSimilarity()**
+    - Parameters:
+      - str1 [String]: The first string.
+      - str2 [String]: The second string.
+    - Returns: Returns the similarity between the strings.
+
+### Terminal Creation:
+To create a terminal, call `lsst_term` and a valid jQuery object and pass in an object containing the description of the terminal. The description can contain the following properties:
+  - commands: A dictionary describing the commands.
+    - Key [String]: The format of the command.
+    - Value [Object]:
+      - description [String]: A user friendly description of the command.
+      - doc_link [String]: A link to documentation for this command.
+  - subCommands [Array]: The format of parameters that require more than a single word. Not required.
+  - autoCompleteParams [Dictionary]: Parameters that can be auto completed. Not required.
+    - Key [String]: The parameter name.
+    - Value [Array]: Default strings that this parameter can auto complete too. Can be updated through terminal API.
+  - paramsWithHint [Dictionary]: Hints for certain parameters to be displayed to the user. Not required.
+    - Key [String]: The parameter name.
+    - Value [String]: The hint string.
+  - properties [Object]: Properties of the terminal. Not required.
+    - width [String]: The width of the terminal.
+    - height [String]: The height of the terminal.
+    - helpLink [String]: A link to documentation.
+    - prefix [String]: The prefix string displayed in the terminal.
+    - fontSize [String]: The base font size for the terminal.
+  - defaults [Dictionary]: Default parameters will be auto completed from a blank string.
+    - Key [String]: The parameter name.
+    - Value [String]: The default value.
+
+### Public Terminal Commands:
+To execute a command, call lsst_term on a created terminal, passing in the function name and necessary parameters.
+
+Public Functions:
+  - **echo**
+    - Description: Echos a string to the user.
+    - Parameter [String]: A string to echo on the terminal.
+  - **setVariable**
+    - Description: Sets a terminal variable.
+    - Parameter [Object]:
+      - name [String]: The name of the variable.
+      - value [String]: The variable's value.
+  - **deleteParameterAuto**
+    - Description: Deletes an auto complete value for a parameter.
+    - Parameter [Object]:
+      - param [String]: The name of the parameter.
+      - value [String]: The value to remove.
+  - **minimze**
+    - Description: Minimizes the terminal.
+    - Parameter: None.
+  - **maximize**
+    - Description: Maximizes the terminal.
+    - Parameter: None.
+  - **setDefault**
+    - Description: Sets the default value for a parameter.
+    - Parameter [Object]:
+      - param [String]: The name of the parameter.
+      - value [String]: The new default value.
+
+
+
 
 ***
 
