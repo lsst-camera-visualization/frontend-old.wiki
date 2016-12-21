@@ -169,6 +169,7 @@ To invoke a backend function, one must call `executeBackendFunction`:
     - params [Anything]: The parameters to send to the backend task. Can either be a single value, or an object containing multiple properties, depends on the format of the backend task.
     - onFulfilled [Function]: A callback function to execute when the backend task is properly executed.
     - onRejected [Function]: A callback function to execute when the backend task failed to execute. 
+
 ***
 
 ### lsst.js
