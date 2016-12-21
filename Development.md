@@ -161,7 +161,7 @@ All of the possible commands loaded by the terminal are defined in command.json.
 
 The viewer commands are commands that can be executed through the firefly viewer interface (namely those with region parameters). The variable `viewerCommandParameterForms` maps viewer command id's to the HTML form to display.
 
-### Communicating with the backend
+#### Communicating with the backend
 To invoke a backend function, one must call `executeBackendFunction`:
   - Parameters:
     - nameOfTask [String]: The name of the backend task to execute.
