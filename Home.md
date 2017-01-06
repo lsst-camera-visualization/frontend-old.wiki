@@ -27,7 +27,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 + [Utility Functions](#utility-functions)  
   + [average_pixel](#average_pixel)  
   + [hot_pixel](#hot_pixel)  
-  + [noise](#niose)  
+  + [noise](#noise)  
   + [update_viewer commands](#update_viewer-commands)
     + [uv_freq](#uv_freq)
     + [uv_load_new](#uv_load_new)
