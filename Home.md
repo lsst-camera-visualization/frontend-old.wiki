@@ -27,6 +27,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 + [Utility Functions](#utility-functions)  
   + [average_pixel](#average_pixel)  
   + [hot_pixel](#hot_pixel)  
+  + [noise](#niose)  
   + [update_viewer commands](#update_viewer-commands)
     + [uv_freq](#uv_freq)
     + [uv_load_new](#uv_load_new)
@@ -286,6 +287,36 @@ _region_
 
 ##### Example Usage:
 `average_pixel box1 ffview (rect 1000 100 50 1000)`
+
+##### Remarks:
+None.
+
+========
+
+### noise
+Calculates the pixel noise (square root of the second moment) for the region.  
+
+##### Syntax:
+`noise box_id viewer_id region`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates in which box to display the result.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.  
+
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**
+
+##### Example Usage:
+`noise box1 ffview (rect 1000 100 50 1000)`
 
 ##### Remarks:
 None.
