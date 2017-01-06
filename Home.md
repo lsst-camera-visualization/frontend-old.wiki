@@ -108,12 +108,13 @@ Sets an existing information box to be the default
 ##### Parameters:
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of an existing box.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of an existing box.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will return an error message.
 
 ========
 
 ### hide_box
+
 Minimizes an existing information box.  
 
 ##### Syntax:
@@ -128,6 +129,7 @@ _box\_id_
 ========
 
 ### show_box
+
 Maximizes a minimized information box (minimized from [hide_box](Home#hide_box)), or pulls a box to the front of the window (if it's hidden by other elements).
 
 ##### Syntax:
@@ -147,6 +149,7 @@ Information about viewers...
 ========
 
 ### boundary commands
+
 The following commands can be used to interact with the CCD amplifiers.  
 + [hide_boundary](Home#hide_boundary)  
 + [show_boundary](Home#show_boundary)  
@@ -154,6 +157,7 @@ The following commands can be used to interact with the CCD amplifiers.
 --------
 
 ### hide_boundary
+
 Hide the amplifiers boundaries of the CCD currently displaying.  
 
 ##### Syntax:
@@ -163,7 +167,7 @@ Hide the amplifiers boundaries of the CCD currently displaying.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing.  
 
 ##### Example Usage:
 `hide_boundary ffview`
@@ -174,6 +178,7 @@ None.
 ========
 
 ### show_boundary
+
 Show the amplifiers boundaries of the CCD currently displaying.  
 
 ##### Syntax:
@@ -186,6 +191,7 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the viewer does not exist, this command will do nothing. The default viewer is named 'ffview'.  
 
 ##### Example Usage:
+
 `show_boundary ffview`
 
 ##### Remarks:
@@ -222,6 +228,7 @@ _viewer\_id_
 ========
 
 ### default_viewer
+
 Set the named viewer as the default.  
 
 ##### Syntax:
@@ -231,7 +238,8 @@ Set the named viewer as the default.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the default viewer.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer with this name does not exist, this command will return an error message.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** The name is case insensitive. Names cannot contain spaces, but may contain letters or numbers.    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If a viewer with this name does not exist, this command will return an error message.
 
 ========
 
