@@ -11,6 +11,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
   + [clear_box](#clear_box)
   + [create_box](#create_box)
   + [delete_box](#delete_box)
+  + [default_box](#default_box)
   + [hide_box](#hide_box)
   + [show_box](#show_box)
 + [Viewers and image display](#viewers-and-image-display)
@@ -19,6 +20,7 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
     + [show_boundary](#show_boundary)  
   + [create_viewer](#create_viewer)
   + [delete_viewer](#delete_viewer)
+  + [default_viewer](#default_viewer)
   + [load_image](#load_image)
 + [Area Selection](#area-selection)  
   + [Circles](#circles)
@@ -82,6 +84,7 @@ _box\_id_
 ========
 
 ### delete_box
+
 Deletes an existing information box.  
 
 ##### Syntax:
@@ -92,6 +95,21 @@ _box\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to delete.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will do nothing.
+
+========
+
+### default_box
+
+Sets an existing information box to be the default
+
+##### Syntax:
+`default_box box_id`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of an existing box.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** If the box does not exist, this command will return an error message.
 
 ========
 
@@ -200,6 +218,20 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to delete.    
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer with this name does not exist, this command will do nothing.  
+
+========
+
+### default_viewer
+Set the named viewer as the default.  
+
+##### Syntax:
+`default_viewer viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the default viewer.    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive. If a viewer with this name does not exist, this command will return an error message.
 
 ========
 
@@ -516,23 +548,23 @@ _viewer\_id_
 
 _region_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the image region of interest.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**  
 
 _nbins_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The number of histogram bins.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Not yet implemented - fixed at 10.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**
 
 _min_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The minimum pixel value to be included in the plot.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Not yet implemented - fixed to be the minimum actual pixel value.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**
 
 _max_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The maximum pixel value to be included in the plot.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:** Not yet implemented - fixed to be the maximum actual pixel value.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remarks:**
 
 ##### Example Usage:
 `graph ffview (rect 100 100 200 250) 50 0 65535`
