@@ -498,10 +498,12 @@ Graphical and other displays of data (histograms, scatterplots, _etc._).
 
 ========
 ### graph
+
 **This command should be renamed to "hist" or "histogram".**
 
-Make a histogram of pixel value frequency within a specified region.  
-It is implemented as a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+Make a histogram of pixel value frequency (for pixel values between `min` and `max`) within a specified region. 
+Pixel values outside the `min/max` range are displayed in underflow and overflow bins.
+`graph` is implemented as a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:
 `graph viewer_id region nbins min max`  
