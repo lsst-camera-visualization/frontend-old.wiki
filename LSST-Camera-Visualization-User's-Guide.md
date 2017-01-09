@@ -1,4 +1,4 @@
-LSST Camera Visualization Uer Guide
+# LSST Camera Visualization User's Guide
 
 Help for developers is [here](https://github.com/lsst-camera-visualization/frontend/wiki/Development).
 
