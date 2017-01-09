@@ -1,5 +1,3 @@
-# LSST Camera Visualization User's Guide
-
 Help for developers is [here](https://github.com/lsst-camera-visualization/frontend/wiki/Development).
 
 --------
@@ -59,7 +57,7 @@ All terminal commands use the following syntax:
 
 `Command param1 param2 param3`  
 
-Where every parameter is separated by one or more spaces. If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
+Where parameters are separated by one or more spaces. If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
 
 Terminal settings ("anchor", "draggable", "always on top", and "Font size") are accessible by clicking the gear icon above the top-right corner of the terminal.  These settings are saved and will persist across sessions.
 
