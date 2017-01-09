@@ -7,6 +7,8 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 # Table Of Contents
 
 + [User Input](#user-input)
+  + [terminal window](#terminal_window)
+  + [Firefly toolbar](#firefly_toolbar)
 + [Information Boxes](#information-boxes)  
   + [clear_box](#clear_box)
   + [create_box](#create_box)
@@ -44,11 +46,28 @@ We propose the following structure for the commands of LSST Hardware Diagnostic 
 --------
 
 # User Input
-The primary method of user input will be through a terminal window. All commands will use the following syntax:  
+There are two ways to enter visualization commands: 
+* Via the terminal window command line
+* Via the Firefly tool bar.
+All commands that act on image regions can be entered either way.  Other commands are accessible only via the terminal.
+
+--------
+
+### terminal_window
+
+All terminal commands use the following syntax:  
 
 `Command param1 param2 param3`  
 
-Where every parameter is separated by one or more spaces. If the parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
+Where every parameter is separated by one or more spaces. If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
+
+Terminal settings ("anchor", "draggable", "always on top", and "Font size") are accessible by clicking the gear icon above the top-right corner of the terminal.  These settings are saved and will persist across sessions.
+
+--------
+
+### firefly_toolbar
+
+If one selects an image region using the Firefly toolbar, a secondary toolbar appears.  It contains some Firefly commands (*e.g.*, zoom to selection) and a "Choose command ..." button.
 
 --------
 
