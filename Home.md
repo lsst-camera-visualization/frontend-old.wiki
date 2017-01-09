@@ -1,6 +1,6 @@
-LSST Camera Visualization commands
+LSST Camera Visualization Uer Guide
 
-We propose the following structure for the commands of LSST Hardware Diagnostic commands. The commands are separated by the following sections.
+Help for developers is [here](https://github.com/lsst-camera-visualization/frontend/wiki/Development).
 
 --------
 
@@ -67,7 +67,9 @@ Terminal settings ("anchor", "draggable", "always on top", and "Font size") are 
 
 ### firefly_toolbar
 
-If one selects an image region using the Firefly toolbar, a secondary toolbar appears.  It contains some Firefly commands (*e.g.*, zoom to selection) and a "Choose command ..." button.
+If one selects an image region using the Firefly toolbar, a secondary toolbar appears.  It contains some Firefly commands (*e.g.*, zoom to selection) and a "Choose command ..." button. Clicking this button pops up visualization command and parameter entry boxes.  The executed command is identical to one entered on the command line.  
+
+One can also send the selected region to the terminal window, where one can specify the desired region on the command line by entering "selected" as the region parameter.
 
 --------
 
