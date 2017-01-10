@@ -57,19 +57,24 @@ All commands that act on image regions can be entered either way.  Other command
 
 All terminal commands use the following syntax:  
 
-`Command param1 param2 param3`  
+`Command parameter1 parameter2 parameter3`  
 
-Where parameters are separated by one or more spaces. If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
+* Parameters are separated by one or more spaces. 
+* Parameters may not contain spaces, except as described below.  Parameters may contain numbers or letters, and are case sensitive (*e.g.*, "Box" is equivalent to "box").
+* If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
+* During command entry, the user may tab through a parameter entry field, and the default value will be used.
+ * Unless changed by the `default_viewer` command, the default viewer is `ffview`.
+ * Unless changed by the `default_box` command, the default box is `ffbox`.
 
-Terminal settings ("anchor", "draggable", "always on top", and "Font size") are accessible by clicking the gear icon above the top-right corner of the terminal.  These settings are saved and will persist across sessions.
+Terminal window settings ("anchor", "draggable", "always on top", and "Font size") are accessible by clicking the gear icon above the top-right corner of the terminal.  These settings are saved and will persist across sessions.
 
 --------
 
 ### firefly_toolbar
 
-If one selects an image region using the Firefly toolbar, a secondary toolbar appears.  It contains some Firefly commands (*e.g.*, zoom to selection) and a "Choose command ..." button. Clicking this button pops up visualization command and parameter entry boxes.  The executed command is identical to one entered on the command line.  
-
-One can also send the selected region to the terminal window, where one can specify the desired region on the command line by entering "selected" as the region parameter.
+If one selects an image region using the Firefly toolbar, a secondary toolbar appears.  It contains some Firefly commands (*e.g.*, zoom to selection) and a "Choose command ..." button. Clicking this button pops up a list of visualization commands.  
+* Choosing a command produces a parameter entry window.  The executed command is identical to one entered on the command line.  
+* If the user chooses `selected` from the command list, the selected region is passed to the terminal window, where one can specify the desired region on the command line by entering `selected` as the region parameter.
 
 --------
 
@@ -78,6 +83,7 @@ We will use boxes as the main method to display information from the various com
 
 ### clear_box
 Clears all information from a box.  
+If the box does not exist, the command will issue an error message.
 
 ##### Syntax:
 `clear_box box_id`
@@ -86,12 +92,12 @@ Clears all information from a box.
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the box does not exist, this command will issue an error message.
 
 ========
 
 ### create_box
 Creates a new box for displaying information.  
+If a box with this name already exists, the command will issue an error message.
 
 ##### Syntax:
 `create_box box_id`
@@ -99,15 +105,13 @@ Creates a new box for displaying information.
 ##### Parameters:
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new box. This will be used as a handle to the box for other commands.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If a box already exists with this name, this command will issue an error message.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new box.  
 
 ========
 
-### delete_box
-
-Deletes an existing information box.   
+### delete_box  
+Deletes an existing information box.  
+If the box does not exist, the command will issue an error message.   
 This command can also be executed by clicking on the `X` icon above the box's top-right corner. 
 
 ##### Syntax:
@@ -117,12 +121,12 @@ This command can also be executed by clicking on the `X` icon above the box's to
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to delete.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the box does not exist, this command will issue an error message.
+
 ========
 
-### default_box
-
-Sets an existing information box to be the default
+### default_box 
+Sets an existing information box to be the default.  
+If the box does not exist, the command will return an error message.
 
 ##### Syntax:
 `default_box box_id`
@@ -130,14 +134,14 @@ Sets an existing information box to be the default
 ##### Parameters:
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of an existing box.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the box does not exist, this command will return an error message.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to make the default.  
 
 ========
 
 ### hide_box
 
-Minimizes an existing information box.   
+Minimizes (hides) an existing box.  
+If the box is already hidden, the command will do nothing.    
 This command can also be executed by clicking on the `minimize` icon above the box's top-right corner.
 
 ##### Syntax:
@@ -146,15 +150,14 @@ This command can also be executed by clicking on the `minimize` icon above the b
 ##### Parameters:
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to hide.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the box is already hidden, this command will do nothing. 
-
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to hide.
 
 ========
 
 ### show_box
-
-Maximizes a minimized information box (minimized from [hide_box](Home#hide_box)), or pulls a box to the front of the window (if it's hidden by other elements).   
+Maximizes a hidden box (*i.e.*, one that was minimized from [hide_box](Home#hide_box)), or pulls a box to the front of the window (if it's behind other elements).  
+If the box is not hidden, the command will do nothing.    
+If the box does not exist, the command will do issue an error message.
 This command can also be executed by clicking on the `maximize` icon above the box's top-right corner.
 
 ##### Syntax:
@@ -163,27 +166,45 @@ This command can also be executed by clicking on the `maximize` icon above the b
 ##### Parameters:
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to unhide.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the box is not hidden, this command will do nothing.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to unhide.
 
---------
+========
 
 # Viewers and Image Display
-Information about viewers...
 
 ========
 
 ### boundary commands
 
-The following commands can be used to interact with the CCD amplifiers.  
+The following commands can be used to display hardware boundaries.  
 + [hide_boundary](Home#hide_boundary)  
 + [show_boundary](Home#show_boundary)  
+
+----------
+
+### show_boundary
+
+Show the amplifiers boundaries of the CCD currently displaying.  See also, `hide_boundary`.  
+If the viewer does not exist, the command will issue an error message.
+
+##### Syntax:
+`show_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.    
+
+##### Example Usage:
+
+`show_boundary ffview`
 
 --------
 
 ### hide_boundary
 
 Hide the amplifiers boundaries of the CCD currently displaying.  
+If the viewer does not exist, this command will issue an error message.  
 
 ##### Syntax:
 `hide_boundary viewer_id`
@@ -192,30 +213,9 @@ Hide the amplifiers boundaries of the CCD currently displaying.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.  
 
 ##### Example Usage:
 `hide_boundary ffview`
-
-========
-
-### show_boundary
-
-Show the amplifiers boundaries of the CCD currently displaying.  See also, `hide_boundary`.
-
-##### Syntax:
-`show_boundary viewer_id`
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".
-
-##### Example Usage:
-
-`show_boundary ffview`
 
 ========
 
@@ -228,14 +228,14 @@ Creates a new viewer for displaying images.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new viewer. This will be used as a handle to the viewer for other commands.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new viewer.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If a viewer already exists with this name, this command will issue an error message.
 
 ========
 
 ### delete_viewer
-Deletes an existing viewer.  
+Deletes an existing viewer.    
+If the viewer does not exist, this command will issue an error message.  
 
 ##### Syntax:
 `delete_viewer viewer_id`
@@ -243,15 +243,13 @@ Deletes an existing viewer.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to delete.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If a viewer with this name does not exist, this command will issue an error message.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to delete.  
 
 ========
 
 ### default_viewer
-
-Set the named viewer as the default.  
+Set the named viewer as the default.    
+If the viewer does not exist, this command will return an error message.  
 
 ##### Syntax:
 `default_viewer viewer_id`
@@ -259,14 +257,14 @@ Set the named viewer as the default.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the default viewer.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** The name is case insensitive. Names cannot contain spaces, but may contain letters or numbers.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If a viewer with this name does not exist, this command will return an error message.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the default viewer.
 
 ========
 
 ### load_image
-displays an image in the specified viewer.  
+displays an image in the specified viewer.    
+If the viewer does not exist, the command will issue an error message.    
+If the image does not exist, the command will issue an error message.  
 
 ##### Syntax:
 `load_image viewer_id Image_URI`
@@ -274,15 +272,11 @@ displays an image in the specified viewer.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to to use.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If a viewer with this name does not exist, this command will issue an error message.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to to use.  
 
 _image\_URI_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** At this time, only URLs are accepted.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Names cannot contain spaces, but may contain letters or numbers. The name is case insensitive.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If an image with this URI does not exist, this command will issue an error message.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** At this time, only URLs are accepted.  
 
 --------
 
@@ -318,7 +312,7 @@ Steps:
   2. Enable the area selection tool in the extended toolbar.
   3. Select the region directly on the image, and resize (if necessary).
   4. Click the 'Select Region' button in the viewer toolbar.
-  5. Once the area is selected, you can reference it by using the keyword 'selected' directly in the terminal.  
+  5. You can reference the region by using the keyword `selected` as the region parameter on the command line.  
 
 _Example Usage:_  `average_pixel box1 ffview selected`  
 
@@ -329,6 +323,8 @@ For analysis purposes, we provide several utility functions.
 
 ### average_pixel
 Calculates the average pixel value for the region.  
+If the viewer does not exist, the command will issue an error message.  
+If the box does not exist, the command will issue an error message.  
 
 ##### Syntax:
 `average_pixel box_id viewer_id region`
@@ -337,13 +333,10 @@ Calculates the average pixel value for the region.
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates in which box to display the result.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the box does not exist, this command will issue an error message.  
 
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.     
 
 _region_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
@@ -355,7 +348,9 @@ _region_
 ========
 
 ### noise
-Calculates the pixel noise (square root of the second moment) for the region.  
+Display the pixel noise (square root of the second moment) for the region.  
+If the viewer does not exist, the command will issue an error message.  
+If the box does not exist, the command will issue an error message.  
 
 ##### Syntax:
 `noise box_id viewer_id region`
@@ -363,14 +358,11 @@ Calculates the pixel noise (square root of the second moment) for the region.
 ##### Parameters:
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates in which box to display the result.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the box does not exist, this command will issue an error message.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
 
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
 
 _region_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
@@ -382,7 +374,8 @@ _region_
 ========
 
 ### hot_pixel
-Calculates the hot pixels within the threshold for the region.  
+Marks the pixels above the specified threshold within the specified region.  
+If the viewer does not exist, the command will issue an error message.  
 
 ##### Syntax:
 `hot_pixel viewer_id threshold region`
@@ -390,9 +383,7 @@ Calculates the hot pixels within the threshold for the region.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.      
 
 _threshold_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
@@ -401,14 +392,14 @@ _threshold_
 
 _region_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region to analyze.  
 
 ##### Example Usage:
-`hot_pixel ffview 1 (rect 1000 100 50 1000)`
+`hot_pixel ffview 150 (rect 1000 100 50 1000)`
 
 ##### Remarks:
 * At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
-* The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is OK when there are thousands of hot pixels.
+* The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is acceptable when there are thousands of hot pixels.
 
 ========
 
@@ -424,7 +415,8 @@ The following commands can be used to modify the retrieval of images from the Re
 --------
 
 ### uv_freq
-Changes the frequency of checking for new images from the Rest Server.
+Changes the frequency of checking for new images from the Rest Server.  
+If the viewer does not exist, the command will issue an error message.
 
 ##### Syntax:
 `uv_freq viewer_id time_in_millis`  
@@ -432,14 +424,11 @@ Changes the frequency of checking for new images from the Rest Server.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.      
 
 _time\_in\_millis_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The interval between checking for new images.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** This value must be in milliseconds.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The interval (in milliseconds) between checking for new images.
 
 ##### Example Usage:
 `uv_freq 10000`
@@ -447,7 +436,9 @@ _time\_in\_millis_
 ========
 
 ### uv_load_new
-If the viewer is currently in a paused state, but there is a new image to display, this command will display it.
+If there is a new image to display, the specified viewer will display it.
+This will happen even if the viewer is currently in a paused state.  
+If the viewer does not exist, the command will issue an error message.
 
 ##### Syntax:
 `uv_load_new viewer_id`  
@@ -455,9 +446,7 @@ If the viewer is currently in a paused state, but there is a new image to displa
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.  
 
 ##### Example Usage:
 `uv_load_new ffview`
