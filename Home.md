@@ -76,7 +76,7 @@ If one selects an image region using the Firefly toolbar, a secondary toolbar ap
 * Choosing a command produces a parameter entry window.  The executed command is identical to one entered on the command line.  
 * If the user chooses `selected` from the command list, the selected region is passed to the terminal window, where one can specify the desired region on the command line by entering `selected` as the region parameter.
 
---------
+===========
 
 # Information Boxes
 We will use boxes as the main method to display information from the various commands to the user. Following are all of the box manipulation commands.
@@ -168,11 +168,9 @@ _box\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to unhide.
 
-========
+==========
 
 # Viewers and Image Display
-
-=========
 
 ### create_viewer
 Creates a new viewer for displaying images.  
