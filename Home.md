@@ -60,7 +60,7 @@ All terminal commands use the following syntax:
 `Command parameter1 parameter2 parameter3`  
 
 * Parameters are separated by one or more spaces. 
-* Parameters may not contain spaces, except as described below.  Parameters may contain numbers or letters, and are case sensitive (*e.g.*, "Box" is equivalent to "box").
+* Parameters may not contain spaces, except as described below.  Parameters may contain numbers or letters, and are not case sensitive (*e.g.*, "Box" is equivalent to "box").
 * If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
 * During command entry, the user may tab through a parameter entry field, and the default value will be used.
  * Unless changed by the `default_viewer` command, the default viewer is `ffview`.
@@ -403,14 +403,14 @@ _region_
 
 ========
 
-### update_viewer commands
-The following commands can be used to modify the retrieval of images from the Rest Server.  
+## update_viewer (uv) commands
+The following commands can be used to control the automatic retrieval of images from the Rest Server.  
 + [uv_freq](#uv_freq)
-+ [uv_load_new](#uv_load_new)
++ [uv_start](#uv_start)
 + [uv_pause](#uv_pause)
 + [uv_resume](#uv_resume)
-+ [uv_start](#uv_start)
 + [uv_update](#uv_update)
++ [uv_load_new](#uv_load_new)
 
 --------
 
@@ -424,7 +424,7 @@ If the viewer does not exist, the command will issue an error message.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.      
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer use.      
 
 _time\_in\_millis_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
@@ -435,10 +435,85 @@ _time\_in\_millis_
 
 ========
 
-### uv_load_new
-If there is a new image to display, the specified viewer will display it.
-This will happen even if the viewer is currently in a paused state.  
+### uv_start
+Begins the update viewer cycle for a viewer.  This command is an alias for [uv_resume](#uv_resume).  
 If the viewer does not exist, the command will issue an error message.
+
+##### Syntax:
+`uv_start viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to start.  
+
+##### Example Usage:
+`uv_start ffview`
+
+========
+
+### uv_pause
+Pauses the automatic retrieval of images from the Rest Server.  
+If the viewer does not exist, the command will issue an error message.
+
+This command can also be issued using the `pause` button displayed at the bottom of the viewer window when the viewer is in the `resume` state.
+
+##### Syntax:
+`uv_pause viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to pause.  
+
+##### Example Usage:
+`uv_pause ffview`
+
+========
+
+### uv_resume
+Resumes the automatic retrieval of images from the Rest Server.  
+If the viewer does not exist, the command will issue an error message.
+
+This command can also be issued using the `resume` button, which is displayed at the bottom of the viewer window when the viewer is in the `paused` state.
+
+##### Syntax:
+`uv_resume viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to use.    
+
+##### Example Usage:
+`uv_resume ffview`
+
+========
+
+### uv_update
+Updates the viewer immediately, bypassing the  [`uv_freq`](#uv_freq) interval.  
+If the viewer does not exist, the command will issue an error message.
+
+This command will not interrupt the update timer interval.  See [`uv_freq`](#uv_freq).
+
+##### Syntax:
+`uv_update viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.      
+
+##### Example Usage:
+`uv_update ffview`
+
+========
+
+### uv_load_new
+If the viewer exists, if it is in a `paused` state, and if there is a new image, the specified viewer will display it.  
+Otherwise, the command will issue an error message.
+
+** Not yet implemented:**  This command can also be issued using the `load_new` button, located at the bottom of the viewer window.
 
 ##### Syntax:
 `uv_load_new viewer_id`  
@@ -451,104 +526,21 @@ _viewer\_id_
 ##### Example Usage:
 `uv_load_new ffview`
 
-##### Remarks:
-* This command also has a button associated with it, which is displayed underneath the viewer.  
-* If there is no new image to retrieve, or the viewer is currently in a resumed state, calling this command will issue an error message.
-
 ========
 
-### uv_pause
-Pauses the automatic retrieval of images from the Rest Server.
-
-##### Syntax:
-`uv_pause viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
-
-##### Example Usage:
-`uv_pause ffview`
-
-##### Remarks:
-* This command also has a button associated with it, which is displayed underneath the viewer.  
-
-========
-
-### uv_resume
-Resumes the automatic retrieval of images from the Rest Server.
-
-##### Syntax:
-`uv_resume viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
-
-##### Example Usage:
-`uv_resume ffview`
-
-##### Remarks:
-* This command also has a button associated with it, which is displayed underneath the viewer.
-
-========
-
-### uv_start
-Begins the update viewer cycle for a viewer.  This command is an alias for `uv_resume`.
-
-##### Syntax:
-`uv_start viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to begin.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
-
-##### Example Usage:
-`uv_start ffview`
-
-========
-
-### uv_update
-Updates the viewer immediately, bypassing the uv_freq interval.
-
-##### Syntax:
-`uv_update viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
-
-##### Example Usage:
-`uv_update ffview`
-
-##### Remarks:
-* Using this command will not interrupt the timer interval.  See `uv_freq`.
-
-========
-
-### data_display commands
+## data_display commands
 Graphical and other displays of data (histograms, scatterplots, _etc._).
 
 ========
 ### graph
 
-**This command should be renamed to "hist" or "histogram".**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** This command should be renamed to "hist" or "histogram".**
 
 Make a histogram of pixel value frequency (for pixel values between `min` and `max`) within a specified region. 
 Pixel values outside the `min/max` range are displayed in underflow and overflow bins.
-`graph` is implemented as a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+`graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+  
+If the viewer does not exist, this command will issue an error message.
 
 ##### Syntax:
 `graph viewer_id region nbins min max`  
@@ -556,13 +548,11 @@ Pixel values outside the `min/max` range are displayed in underflow and overflow
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
 
 _region_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the image region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The image region of interest.  
 
 _nbins_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
@@ -584,6 +574,9 @@ _max_
 
 Display the (x,y) coordinates of the cursor as it moves in the the image.  
 Display the name of the amplifier segment the cursor is in.
+If the viewer does not exist, the command will issue an error message.  
+If the box does not exist, the command will issue an error message.
+
 Planned enhancements: 
 * Display (if appropriate) the data/overscan region.
 * Display the CCD number (within the raft).
@@ -594,14 +587,11 @@ Planned enhancements:
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the viewer does not exist, this command will issue an error message.    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** Unless changed by the `default_viewer` command, the default viewer is named "ffview".  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.  
 
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If the box does not exist, this command will issue an error message.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which box to use.
 
 ##### Example Usage:
 `read_mouse ffview box1`
