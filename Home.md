@@ -24,7 +24,7 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [delete_viewer](#delete_viewer)
   + [default_viewer](#default_viewer)
   + [load_image](#load_image)
-+ [Area Selection](#area-selection)  
++ [Region Selection](#region-selection)  
   + [Circles](#circles)
   + [Rectangles](#rectangles)
   + [Selection Through Firefly](#selection-through-firefly)
@@ -61,7 +61,7 @@ All terminal commands use the following syntax:
 
 * Parameters are separated by one or more spaces. 
 * Parameters may not contain spaces, except as described below.  Parameters may contain numbers or letters, and are not case sensitive (*e.g.*, "Box" is equivalent to "box").
-* If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle area selection](Home#rectangles) for example usage).
+* If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle region selection](Home#rectangles) for example usage).
 * During command entry, the user may tab through a parameter entry field, and the default value will be used.
  * Unless changed by the `default_viewer` command, the default viewer is `ffview`.
  * Unless changed by the `default_box` command, the default box is `ffbox`.
@@ -280,8 +280,8 @@ _image\_URI_
 
 --------
 
-# Area Selection
-Several operations depend on a region to do their calculations, as such, there are two ways to specify an area, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
+# Region Selection
+Several operations depend on a region to do their calculations, as such, there are two ways to specify a region, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
 
 ### Circles
 !!! NOT YET IMPLEMENTED !!!
@@ -309,10 +309,10 @@ Instead of manually typing in the coordinates, we allow for a region to be selec
 
 Steps:
   1. Open the extended toolbar in the viewer.
-  2. Enable the area selection tool in the extended toolbar.
+  2. Enable the region selection tool in the extended toolbar.
   3. Select the region directly on the image, and resize (if necessary).
   4. Click the 'Select Region' button in the viewer toolbar.
-  5. You can reference the region by using the keyword `selected` as the region parameter on the command line.  
+  5. Specify the region on the command line by using the keyword `selected` as the region parameter.  
 
 _Example Usage:_  `average_pixel box1 ffview selected`  
 
@@ -339,8 +339,8 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.     
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
 
 ##### Example Usage:
 `average_pixel box1 ffview (rect 1000 100 50 1000)`
@@ -365,7 +365,7 @@ _threshold_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** For now the value of this parameter is ignored.  
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region to analyze.  
 
 ##### Example Usage:
@@ -395,8 +395,8 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
 
 ##### Example Usage:
 `noise box1 ffview (rect 1000 100 50 1000)`
@@ -552,7 +552,7 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The image region of interest.  
 
 _nbins_  
