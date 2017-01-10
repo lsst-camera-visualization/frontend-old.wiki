@@ -316,10 +316,9 @@ Steps:
 
 _Example Usage:_  `average_pixel box1 ffview selected`  
 
---------
+========
 
 # Analysis Functions
-We provide several analysis functions.
 
 ### average_pixel
 Calculates the average pixel value for the region.  
