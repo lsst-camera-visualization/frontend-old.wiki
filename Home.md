@@ -16,21 +16,21 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [default_box](#default_box)
   + [hide_box](#hide_box)
   + [show_box](#show_box)
-+ [Viewers and image display](#viewers-and-image-display)
-  + [boundary commands](#boundary-commands)  
-    + [hide_boundary](#hide_boundary)  
-    + [show_boundary](#show_boundary)  
++ [Viewers and image display](#viewers-and-image-display)  
   + [create_viewer](#create_viewer)
   + [delete_viewer](#delete_viewer)
   + [default_viewer](#default_viewer)
   + [load_image](#load_image)
-+  [update_viewer commands](#update_viewer-commands)
++ [update_viewer commands](#update_viewer-commands)
     + [uv_freq](#uv_freq)
     + [uv_start](#uv_start)
     + [uv_pause](#uv_pause)
     + [uv_resume](#uv_resume)
     + [uv_update](#uv_update)
     + [uv_load_new](#uv_load_new)
++ [boundary commands](#boundary-commands)  
+  + [hide_boundary](#hide_boundary)  
+  + [show_boundary](#show_boundary)
 + [Region Selection](#region-selection)  
   + [Circles](#circles)
   + [Rectangles](#rectangles)
@@ -171,47 +171,6 @@ _box\_id_
 ========
 
 # Viewers and Image Display
-
-========
-
-### boundary commands
-
-=========
-
-### show_boundary
-
-Show the amplifiers boundaries of the CCD currently displaying.  See also, `hide_boundary`.  
-If the viewer does not exist, the command will issue an error message.
-
-##### Syntax:
-`show_boundary viewer_id`
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
-
-##### Example Usage:
-
-`show_boundary ffview`
-
-========
-
-### hide_boundary
-
-Hide the amplifiers boundaries of the CCD currently displaying.  
-If the viewer does not exist, this command will issue an error message.  
-
-##### Syntax:
-`hide_boundary viewer_id`
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.  
-
-##### Example Usage:
-`hide_boundary ffview`
 
 =========
 
@@ -399,6 +358,45 @@ _viewer\_id_
 
 ##### Example Usage:
 `uv_load_new ffview`
+
+========
+
+## boundary commands  
+
+### show_boundary
+
+Show the amplifiers boundaries of the CCD currently displaying.  See also, `hide_boundary`.  
+If the viewer does not exist, the command will issue an error message.
+
+##### Syntax:
+`show_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
+
+##### Example Usage:
+
+`show_boundary ffview`
+
+========
+
+### hide_boundary
+
+Hide the amplifiers boundaries of the CCD currently displaying.  
+If the viewer does not exist, this command will issue an error message.  
+
+##### Syntax:
+`hide_boundary viewer_id`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.  
+
+##### Example Usage:
+`hide_boundary ffview`
 
 ========
 
