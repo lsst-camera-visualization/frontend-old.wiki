@@ -28,7 +28,7 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [Circles](#circles)
   + [Rectangles](#rectangles)
   + [Selection Through Firefly](#selection-through-firefly)
-+ [Utility Functions](#utility-functions)  
++ [Analysis Functions](#analysis-functions)  
   + [average_pixel](#average_pixel)  
   + [hot_pixel](#hot_pixel)  
   + [noise](#noise)
@@ -318,8 +318,8 @@ _Example Usage:_  `average_pixel box1 ffview selected`
 
 --------
 
-# Utility Functions
-For analysis purposes, we provide several utility functions.
+# Analysis Functions
+We provide several analysis functions.
 
 ### average_pixel
 Calculates the average pixel value for the region.  
@@ -344,32 +344,6 @@ _region_
 
 ##### Example Usage:
 `average_pixel box1 ffview (rect 1000 100 50 1000)`
-
-========
-
-### noise
-Display the pixel noise (square root of the second moment) for the region.  
-If the viewer does not exist, the command will issue an error message.  
-If the box does not exist, the command will issue an error message.  
-
-##### Syntax:
-`noise box_id viewer_id region`
-
-##### Parameters:
-_box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
-
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
-
-_region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
-
-##### Example Usage:
-`noise box1 ffview (rect 1000 100 50 1000)`
 
 ========
 
@@ -400,6 +374,32 @@ _region_
 ##### Remarks:
 * At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
 * The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is acceptable when there are thousands of hot pixels.
+
+========
+
+### noise
+Display the pixel noise (square root of the second moment) for the region.  
+If the viewer does not exist, the command will issue an error message.  
+If the box does not exist, the command will issue an error message.  
+
+##### Syntax:
+`noise box_id viewer_id region`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
+
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#area-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the region of interest.  
+
+##### Example Usage:
+`noise box1 ffview (rect 1000 100 50 1000)`
 
 ========
 
