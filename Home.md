@@ -79,7 +79,7 @@ If one selects an image region using the Firefly toolbar, a secondary toolbar ap
 ===========
 
 # Information Boxes
-We will use boxes as the main method to display information from the various commands to the user. Following are all of the box manipulation commands.
+Boxes display the results from most commands.  Some commands (*e.g.*, [`hot_pixel`](#hot_pixel)) display their results directly in the image viewer.
 
 ### clear_box
 Clears all information from a box.  
