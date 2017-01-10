@@ -176,11 +176,7 @@ _box\_id_
 
 ### boundary commands
 
-The following commands can be used to display hardware boundaries.  
-+ [hide_boundary](Home#hide_boundary)  
-+ [show_boundary](Home#show_boundary)  
-
-----------
+=========
 
 ### show_boundary
 
@@ -199,7 +195,7 @@ _viewer\_id_
 
 `show_boundary ffview`
 
---------
+========
 
 ### hide_boundary
 
@@ -217,7 +213,7 @@ _viewer\_id_
 ##### Example Usage:
 `hide_boundary ffview`
 
-========
+=========
 
 ### create_viewer
 Creates a new viewer for displaying images.  
