@@ -31,14 +31,14 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
 + [Utility Functions](#utility-functions)  
   + [average_pixel](#average_pixel)  
   + [hot_pixel](#hot_pixel)  
-  + [noise](#noise)  
-  + [update_viewer commands](#update_viewer-commands)
+  + [noise](#noise)
++  [update_viewer commands](#update_viewer-commands)
     + [uv_freq](#uv_freq)
-    + [uv_load_new](#uv_load_new)
+    + [uv_start](#uv_start)
     + [uv_pause](#uv_pause)
     + [uv_resume](#uv_resume)
-    + [uv_start](#uv_start)
     + [uv_update](#uv_update)
+    + [uv_load_new](#uv_load_new)
 + [data_display commands](#data_display-commands) 
     + [graph](#graph) 
     + [read_mouse](#read_mouse)
@@ -403,7 +403,8 @@ _region_
 
 ========
 
-## update_viewer (uv) commands
+## update_viewer-commands
+
 The following commands can be used to control the automatic retrieval of images from the Rest Server.  
 + [uv_freq](#uv_freq)
 + [uv_start](#uv_start)
@@ -412,7 +413,7 @@ The following commands can be used to control the automatic retrieval of images 
 + [uv_update](#uv_update)
 + [uv_load_new](#uv_load_new)
 
---------
+========
 
 ### uv_freq
 Changes the frequency of checking for new images from the Rest Server.  
