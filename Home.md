@@ -193,7 +193,7 @@ If the viewer does not exist, the command will issue an error message.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
 
 ##### Example Usage:
 
@@ -212,7 +212,7 @@ If the viewer does not exist, this command will issue an error message.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.  
 
 ##### Example Usage:
 `hide_boundary ffview`
@@ -331,11 +331,11 @@ If the box does not exist, the command will issue an error message.
 ##### Parameters:
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates in which box to display the result.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
 
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.     
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.     
 
 _region_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
@@ -356,11 +356,11 @@ If the viewer does not exist, the command will issue an error message.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to analyze.      
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
 
 _threshold_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates the threshold for the pixel to be considered 'hot'.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The threshold for the pixel to be considered 'hot'.  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** For now the value of this parameter is ignored.  
 
 _region_  
@@ -424,7 +424,7 @@ If the viewer does not exist, the command will issue an error message.
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer use.      
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.      
 
 _time\_in\_millis_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
@@ -483,7 +483,7 @@ This command can also be issued using the `resume` button, which is displayed at
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Indicates which viewer to use.    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.    
 
 ##### Example Usage:
 `uv_resume ffview`
