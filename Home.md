@@ -24,6 +24,13 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [delete_viewer](#delete_viewer)
   + [default_viewer](#default_viewer)
   + [load_image](#load_image)
++  [update_viewer commands](#update_viewer-commands)
+    + [uv_freq](#uv_freq)
+    + [uv_start](#uv_start)
+    + [uv_pause](#uv_pause)
+    + [uv_resume](#uv_resume)
+    + [uv_update](#uv_update)
+    + [uv_load_new](#uv_load_new)
 + [Region Selection](#region-selection)  
   + [Circles](#circles)
   + [Rectangles](#rectangles)
@@ -32,13 +39,6 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [average_pixel](#average_pixel)  
   + [hot_pixel](#hot_pixel)  
   + [noise](#noise)
-+  [update_viewer commands](#update_viewer-commands)
-    + [uv_freq](#uv_freq)
-    + [uv_start](#uv_start)
-    + [uv_pause](#uv_pause)
-    + [uv_resume](#uv_resume)
-    + [uv_update](#uv_update)
-    + [uv_load_new](#uv_load_new)
 + [data_display commands](#data_display-commands) 
     + [graph](#graph) 
     + [read_mouse](#read_mouse)
@@ -278,128 +278,6 @@ _image\_URI_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** At this time, only URLs are accepted.  
 
---------
-
-# Region Selection
-Several operations depend on a region to do their calculations, as such, there are two ways to specify a region, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
-
-### Circles
-!!! NOT YET IMPLEMENTED !!!
-Circles will be specified with an origin coordinate and a radius, all in units of image pixels. The origin (0,0) is the lower left pixel of the image.
-
-##### Syntax:
-`circ originX originY radius`  
-
-_Example Usage:_ `average_pixel box1 ffview (circ 500 550 350)`
-
-========
-
-### Rectangles
-Rectangles will be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
-
-##### Syntax:
-`rect top left bottom right`  
-
-_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
-
-========
-
-### Selection Through Firefly
-Instead of manually typing in the coordinates, we allow for a region to be selected through the Firefly viewer.  
-
-Steps:
-  1. Open the extended toolbar in the viewer.
-  2. Enable the region selection tool in the extended toolbar.
-  3. Select the region directly on the image, and resize (if necessary).
-  4. Click the 'Select Region' button in the viewer toolbar.
-  5. Specify the region on the command line by using the keyword `selected` as the region parameter.  
-
-_Example Usage:_  `average_pixel box1 ffview selected`  
-
-========
-
-# Analysis Functions
-
-### average_pixel
-Calculates the average pixel value for the region.  
-If the viewer does not exist, the command will issue an error message.  
-If the box does not exist, the command will issue an error message.  
-
-##### Syntax:
-`average_pixel box_id viewer_id region`
-
-##### Parameters:
-_box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
-
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.     
-
-_region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
-
-##### Example Usage:
-`average_pixel box1 ffview (rect 1000 100 50 1000)`
-
-========
-
-### hot_pixel
-Marks the pixels above the specified threshold within the specified region.  
-If the viewer does not exist, the command will issue an error message.  
-
-##### Syntax:
-`hot_pixel viewer_id threshold region`
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
-
-_threshold_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The threshold for the pixel to be considered 'hot'.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** For now the value of this parameter is ignored.  
-
-_region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region to analyze.  
-
-##### Example Usage:
-`hot_pixel ffview 150 (rect 1000 100 50 1000)`
-
-##### Remarks:
-* At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
-* The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is acceptable when there are thousands of hot pixels.
-
-========
-
-### noise
-Display the pixel noise (square root of the second moment) for the region.  
-If the viewer does not exist, the command will issue an error message.  
-If the box does not exist, the command will issue an error message.  
-
-##### Syntax:
-`noise box_id viewer_id region`
-
-##### Parameters:
-_box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
-
-_viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
-
-_region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
-
-##### Example Usage:
-`noise box1 ffview (rect 1000 100 50 1000)`
-
 ========
 
 ## update_viewer-commands
@@ -525,6 +403,128 @@ _viewer\_id_
 
 ##### Example Usage:
 `uv_load_new ffview`
+
+========
+
+# Region Selection
+Several operations depend on a region to do their calculations, as such, there are two ways to specify a region, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
+
+### Circles
+!!! NOT YET IMPLEMENTED !!!
+Circles will be specified with an origin coordinate and a radius, all in units of image pixels. The origin (0,0) is the lower left pixel of the image.
+
+##### Syntax:
+`circ originX originY radius`  
+
+_Example Usage:_ `average_pixel box1 ffview (circ 500 550 350)`
+
+========
+
+### Rectangles
+Rectangles will be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
+
+##### Syntax:
+`rect top left bottom right`  
+
+_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
+
+========
+
+### Selection Through Firefly
+Instead of manually typing in the coordinates, we allow for a region to be selected through the Firefly viewer.  
+
+Steps:
+  1. Open the extended toolbar in the viewer.
+  2. Enable the region selection tool in the extended toolbar.
+  3. Select the region directly on the image, and resize (if necessary).
+  4. Click the 'Select Region' button in the viewer toolbar.
+  5. Specify the region on the command line by using the keyword `selected` as the region parameter.  
+
+_Example Usage:_  `average_pixel box1 ffview selected`  
+
+========
+
+# Analysis Functions
+
+### average_pixel
+Calculates the average pixel value for the region.  
+If the viewer does not exist, the command will issue an error message.  
+If the box does not exist, the command will issue an error message.  
+
+##### Syntax:
+`average_pixel box_id viewer_id region`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
+
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.     
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
+
+##### Example Usage:
+`average_pixel box1 ffview (rect 1000 100 50 1000)`
+
+========
+
+### hot_pixel
+Marks the pixels above the specified threshold within the specified region.  
+If the viewer does not exist, the command will issue an error message.  
+
+##### Syntax:
+`hot_pixel viewer_id threshold region`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
+
+_threshold_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The threshold for the pixel to be considered 'hot'.  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** For now the value of this parameter is ignored.  
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region to analyze.  
+
+##### Example Usage:
+`hot_pixel ffview 150 (rect 1000 100 50 1000)`
+
+##### Remarks:
+* At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
+* The viewer draws a DS9 "point" (actually a small circle) at each hot pixel location. Performance (but not visual clarity) is acceptable when there are thousands of hot pixels.
+
+========
+
+### noise
+Display the pixel noise (square root of the second moment) for the region.  
+If the viewer does not exist, the command will issue an error message.  
+If the box does not exist, the command will issue an error message.  
+
+##### Syntax:
+`noise box_id viewer_id region`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
+
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
+
+##### Example Usage:
+`noise box1 ffview (rect 1000 100 50 1000)`
 
 ========
 
