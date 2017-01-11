@@ -526,7 +526,7 @@ Graphical and other displays of data (histograms, scatterplots, _etc._).
 ========
 ### graph
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** This command should be renamed to "hist" or "histogram".**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** This command should be renamed to "graph_pixels".
 
 Make a histogram of pixel value frequency (for pixel values between `min` and `max`) within a specified region. 
 Pixel values outside the `min/max` range are displayed in underflow and overflow bins.
