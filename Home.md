@@ -5,7 +5,7 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
 --------
 
 # Table Of Contents
-
++ [Introduction](#introduction)
 + [User Input](#user-input)
   + [terminal window](#terminal_window)
   + [Firefly toolbar](#firefly_toolbar)
@@ -45,11 +45,28 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
 
 --------
 
+# Introduction 
+
+Launch the application by pointing your browser at the appropriate URL.  For the UIUC version go [here](http://lsst.cs.illinois.edu:8080/static/index.html).  Three boxes will open automatically:
+* An image viewer (named `fftools` by default).  A default Firefly image will automatically be displayed.
+* An output box (named `ffbox` by default).  Most command results will appear here.
+* A "terminal" (command line interface).
+
+--------
+
 # User Input
 There are two ways to enter visualization commands: 
-* Via the terminal window command line
+* Via the terminal command line
 * Via the Firefly tool bar.
 All commands that act on image regions can be entered either way.  Other commands are accessible only via the terminal.
+
+
+* During command entry, the user may tab through a parameter entry field, and the default value, if there is one, will be used.
+ * Unless changed by the `default_viewer` command, the default viewer is `ffview`.
+ * Unless changed by the `default_box` command, the default box is `ffbox`.
+ * Other default parameter values may be added, as appropriate (and documented with the command description below).
+
+For every command, if an invalid parameter is entered (*e.g.*, a nonexistent viewer or output box), an error message will be issued.
 
 --------
 
@@ -62,9 +79,6 @@ All terminal commands use the following syntax:
 * Parameters are separated by one or more spaces. 
 * Parameters may not contain spaces, except as described below.  Parameters may contain numbers or letters, and are not case sensitive (*e.g.*, "Box" is equivalent to "box").
 * If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle region selection](Home#rectangles) for example usage).
-* During command entry, the user may tab through a parameter entry field, and the default value will be used.
- * Unless changed by the `default_viewer` command, the default viewer is `ffview`.
- * Unless changed by the `default_box` command, the default box is `ffbox`.
 
 Terminal window settings ("anchor", "draggable", "always on top", and "Font size") are accessible by clicking the gear icon above the top-right corner of the terminal.  These settings are saved and will persist across sessions.
 
@@ -83,7 +97,6 @@ Boxes display the results from most commands.  Some commands (*e.g.*, [`hot_pixe
 
 ### clear_box
 Clears all information from a box.  
-If the box does not exist, the command will issue an error message.
 
 ##### Syntax:
 `clear_box box_id`
@@ -93,11 +106,13 @@ _box\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
 
+##### Example Usage:
+`clear_box box2`
+
 ========
 
 ### create_box
 Creates a new box for displaying information.  
-If a box with this name already exists, the command will issue an error message.
 
 ##### Syntax:
 `create_box box_id`
@@ -107,11 +122,13 @@ _box\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new box.  
 
+##### Example Usage:
+`create_box box2`
+
 ========
 
 ### delete_box  
 Deletes an existing information box.  
-If the box does not exist, the command will issue an error message.   
 This command can also be executed by clicking on the `X` icon above the box's top-right corner. 
 
 ##### Syntax:
@@ -122,11 +139,13 @@ _box\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to delete.  
 
+##### Example Usage:
+`delete_box box2`
+
 ========
 
 ### default_box 
 Sets an existing information box to be the default.  
-If the box does not exist, the command will return an error message.
 
 ##### Syntax:
 `default_box box_id`
@@ -135,6 +154,9 @@ If the box does not exist, the command will return an error message.
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to make the default.  
+
+##### Example Usage:
+`default_box box2`
 
 ========
 
@@ -152,12 +174,14 @@ _box\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to hide.
 
+##### Example Usage:
+`hide_box box2`
+
 ========
 
 ### show_box
 Maximizes a hidden box (*i.e.*, one that was minimized from [hide_box](Home#hide_box)), or pulls a box to the front of the window (if it's behind other elements).  
 If the box is not hidden, the command will do nothing.    
-If the box does not exist, the command will do issue an error message.
 This command can also be executed by clicking on the `maximize` icon above the box's top-right corner.
 
 ##### Syntax:
@@ -167,6 +191,9 @@ This command can also be executed by clicking on the `maximize` icon above the b
 _box\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to unhide.
+
+##### Example Usage:
+`show_box box2`
 
 ==========
 
@@ -182,13 +209,14 @@ Creates a new viewer for displaying images.
 _viewer\_id_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new viewer.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** If a viewer already exists with this name, this command will issue an error message.
+
+##### Example Usage:
+`create_viewer in2p3`
 
 ========
 
 ### delete_viewer
 Deletes an existing viewer.    
-If the viewer does not exist, this command will issue an error message.  
 
 ##### Syntax:
 `delete_viewer viewer_id`
@@ -198,11 +226,13 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to delete.  
 
+##### Example Usage:
+`delete_viewer in2p3`
+
 ========
 
 ### default_viewer
 Set the named viewer as the default.    
-If the viewer does not exist, this command will return an error message.  
 
 ##### Syntax:
 `default_viewer viewer_id`
@@ -212,12 +242,13 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the default viewer.
 
+##### Example Usage:
+`default_viewer in2p3`
+
 ========
 
 ### load_image
 displays an image in the specified viewer.    
-If the viewer does not exist, the command will issue an error message.    
-If the image does not exist, the command will issue an error message.  
 
 ##### Syntax:
 `load_image viewer_id Image_URI`
@@ -230,6 +261,9 @@ _viewer\_id_
 _image\_URI_  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** At this time, only URLs are accepted.  
+
+##### Example Usage:
+`load_image in2p3 http://junk.slac.edu/bogus.fits`
 
 ========
 
@@ -247,7 +281,6 @@ The following commands can be used to control the automatic retrieval of images 
 
 ### uv_freq
 Changes the frequency of checking for new images from the Rest Server.  
-If the viewer does not exist, the command will issue an error message.
 
 ##### Syntax:
 `uv_freq viewer_id time_in_millis`  
@@ -264,11 +297,13 @@ _time\_in\_millis_
 ##### Example Usage:
 `uv_freq 10000`
 
+##### Example Usage:
+`uv_freq in2p3 5000`
+
 ========
 
 ### uv_start
 Begins the update viewer cycle for a viewer.  This command is an alias for [uv_resume](#uv_resume).  
-If the viewer does not exist, the command will issue an error message.
 
 ##### Syntax:
 `uv_start viewer_id`  
@@ -279,13 +314,12 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to start.  
 
 ##### Example Usage:
-`uv_start ffview`
+`uv_start in2p3`
 
 ========
 
 ### uv_pause
 Pauses the automatic retrieval of images from the Rest Server.  
-If the viewer does not exist, the command will issue an error message.
 
 This command can also be issued using the `pause` button displayed at the bottom of the viewer window when the viewer is in the `resume` state.
 
@@ -298,13 +332,12 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to pause.  
 
 ##### Example Usage:
-`uv_pause ffview`
+`uv_pause in2p3`
 
 ========
 
 ### uv_resume
 Resumes the automatic retrieval of images from the Rest Server.  
-If the viewer does not exist, the command will issue an error message.
 
 This command can also be issued using the `resume` button, which is displayed at the bottom of the viewer window when the viewer is in the `paused` state.
 
@@ -317,13 +350,12 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.    
 
 ##### Example Usage:
-`uv_resume ffview`
+`uv_resume in2p3`
 
 ========
 
 ### uv_update
 Updates the viewer immediately, bypassing the  [`uv_freq`](#uv_freq) interval.  
-If the viewer does not exist, the command will issue an error message.
 
 This command will not interrupt the update timer interval.  See [`uv_freq`](#uv_freq).
 
@@ -336,7 +368,7 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.      
 
 ##### Example Usage:
-`uv_update ffview`
+`uv_update in2p3`
 
 ========
 
@@ -355,7 +387,7 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.  
 
 ##### Example Usage:
-`uv_load_new ffview`
+`uv_load_new in2p3`
 
 ========
 
@@ -364,7 +396,6 @@ _viewer\_id_
 ### show_boundary
 
 Show the amplifiers boundaries of the CCD currently displaying.  See also, `hide_boundary`.  
-If the viewer does not exist, the command will issue an error message.
 
 ##### Syntax:
 `show_boundary viewer_id`
@@ -376,14 +407,13 @@ _viewer\_id_
 
 ##### Example Usage:
 
-`show_boundary ffview`
+`show_boundary in2p3`
 
 ========
 
 ### hide_boundary
 
 Hide the amplifiers boundaries of the CCD currently displaying.  
-If the viewer does not exist, this command will issue an error message.  
 
 ##### Syntax:
 `hide_boundary viewer_id`
@@ -394,7 +424,7 @@ _viewer\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.  
 
 ##### Example Usage:
-`hide_boundary ffview`
+`hide_boundary in2p3`
 
 ========
 
@@ -408,7 +438,7 @@ Circles will be specified with an origin coordinate and a radius, all in units o
 ##### Syntax:
 `circ originX originY radius`  
 
-_Example Usage:_ `average_pixel box1 ffview (circ 500 550 350)`
+_Example Usage:_ `average_pixel box1 in2p3 (circ 500 550 350)`
 
 ========
 
@@ -418,7 +448,7 @@ Rectangles will be specified with the top, left, bottom, and right coordinates, 
 ##### Syntax:
 `rect top left bottom right`  
 
-_Example Usage:_ `average_pixel box1 ffview (rect 1000 100 50 1000)`
+_Example Usage:_ `average_pixel box1 in2p3 (rect 1000 100 50 1000)`
 
 ========
 
@@ -432,7 +462,7 @@ Steps:
   4. Click the 'Select Region' button in the viewer toolbar.
   5. Specify the region on the command line by using the keyword `selected` as the region parameter.  
 
-_Example Usage:_  `average_pixel box1 ffview selected`  
+_Example Usage:_  `average_pixel box1 in2p3 selected`  
 
 ========
 
@@ -440,8 +470,6 @@ _Example Usage:_  `average_pixel box1 ffview selected`
 
 ### average_pixel
 Calculates the average pixel value for the region.  
-If the viewer does not exist, the command will issue an error message.  
-If the box does not exist, the command will issue an error message.  
 
 ##### Syntax:
 `average_pixel box_id viewer_id region`
@@ -460,13 +488,12 @@ _region_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
 
 ##### Example Usage:
-`average_pixel box1 ffview (rect 1000 100 50 1000)`
+`average_pixel box1 in2p3 (rect 1000 100 50 1000)`
 
 ========
 
 ### hot_pixel
 Marks the pixels above the specified threshold within the specified region.  
-If the viewer does not exist, the command will issue an error message.  
 
 ##### Syntax:
 `hot_pixel viewer_id threshold region`
@@ -486,7 +513,7 @@ _region_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region to analyze.  
 
 ##### Example Usage:
-`hot_pixel ffview 150 (rect 1000 100 50 1000)`
+`hot_pixel in2p3 150 (rect 1000 100 50 1000)`
 
 ##### Remarks:
 * At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
@@ -496,8 +523,6 @@ _region_
 
 ### noise
 Display the pixel noise (square root of the second moment) for the region.  
-If the viewer does not exist, the command will issue an error message.  
-If the box does not exist, the command will issue an error message.  
 
 ##### Syntax:
 `noise box_id viewer_id region`
@@ -516,7 +541,7 @@ _region_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
 
 ##### Example Usage:
-`noise box1 ffview (rect 1000 100 50 1000)`
+`noise box1 in2p3 (rect 1000 100 50 1000)`
 
 ========
 
@@ -531,8 +556,6 @@ Graphical and other displays of data (histograms, scatterplots, _etc._).
 Make a histogram of pixel value frequency (for pixel values between `min` and `max`) within a specified region. 
 Pixel values outside the `min/max` range are displayed in underflow and overflow bins.
 `graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
-  
-If the viewer does not exist, this command will issue an error message.
 
 ##### Syntax:
 `graph viewer_id region nbins min max`  
@@ -559,15 +582,13 @@ _max_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The maximum pixel value to be included in the plot.  
 
 ##### Example Usage:
-`graph ffview (rect 100 100 200 250) 50 0 65535`
+`graph in2p3 (rect 100 100 200 250) 50 0 65535`
 
 ========
 ### read_mouse
 
 Display the (x,y) coordinates of the cursor as it moves in the the image.  
 Display the name of the amplifier segment the cursor is in.
-If the viewer does not exist, the command will issue an error message.  
-If the box does not exist, the command will issue an error message.
 
 Planned enhancements: 
 * Display (if appropriate) the data/overscan region.
@@ -586,4 +607,4 @@ _box\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which box to use.
 
 ##### Example Usage:
-`read_mouse ffview box1`
+`read_mouse in2p3 box1`
