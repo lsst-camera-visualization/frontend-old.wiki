@@ -631,14 +631,16 @@ _nrowsperbin_
 `graph_rows ffview (rect 100 100 200 250) 10`
 
 ========
-### read_mouse
+### read_mouse  
 
-Display the (x,y) coordinates of the cursor as it moves in the the image.  
-Display the name of the amplifier segment the cursor is in.
+Display, in the specified box, the (x,y) coordinates of the cursor as it moves in the specified image.  
+Also display the name of the amplifier segment the cursor is in, including whether it is a data or overscan region.  
+The three overscan names are "prescan", "postscan", and "overscan"  
+Example region names: "Amp06postscan", "Amp15data".  
+**Note:** `read_mouse` automatically invokes `show_boundary`.
 
-Planned enhancements: 
-* Display (if appropriate) the data/overscan region.
-* Display the CCD number (within the raft).
+Planned enhancement: 
+* Display the CCD number (for raft-scale images).
 
 ##### Syntax:
 `read_mouse viewer_id box_id`  
@@ -653,4 +655,4 @@ _box\_id_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which box to use.
 
 ##### Example Usage:
-`read_mouse in2p3 box1`
+`read_mouse viewer3 box1`
