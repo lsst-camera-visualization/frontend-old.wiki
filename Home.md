@@ -40,7 +40,9 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [hot_pixel](#hot_pixel)  
   + [noise](#noise)
 + [data_display commands](#data_display-commands) 
-    + [graph](#graph) 
+    + [graph_pixels](#graph_pixels) 
+    + [graph_noise](#graph_noise) 
+    + [graph_rows](#graph_rows) 
     + [read_mouse](#read_mouse)
 
 --------
@@ -549,16 +551,14 @@ _region_
 Graphical and other displays of data (histograms, scatterplots, _etc._).
 
 ========
-### graph
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** This command should be renamed to "graph_pixels".
+### graph_pixels
 
 Make a histogram of pixel value frequency (for pixel values between `min` and `max`) within a specified region. 
 Pixel values outside the `min/max` range are displayed in underflow and overflow bins.
 `graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:
-`graph viewer_id region nbins min max`  
+`graph_pixels viewer_id region nbins min max`  
 
 ##### Parameters:
 _viewer\_id_  
@@ -582,7 +582,53 @@ _max_
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The maximum pixel value to be included in the plot.  
 
 ##### Example Usage:
-`graph in2p3 (rect 100 100 200 250) 50 0 65535`
+`graph_pixels viewer2 (rect 100 100 200 250) 50 0 65535`
+
+========
+### graph_noise
+
+Make a histogram of pixel noise (square root of the second moment) in the 24 (three per amplifier) overscan regions of a CCD.
+`graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+
+##### Syntax:
+`graph_noise viewer_id`  
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** At this time, the command assumes a one-CCD image.  For raft-scale images, more parameters will be needed..
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
+
+##### Example Usage:
+`graph_noise ffview`
+
+========
+### graph_rows
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** `graph_columns` is not yet implemented".
+
+Make a histogram of the average pixel value for each row in a specified region. 
+`graph_rows` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+
+##### Syntax:
+`graph_rows viewer_id region nrowsperbin min max`
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
+
+_region_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The image region of interest.  
+
+_nrowsperbin_  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The number of image rows per histogram bins.  
+
+##### Example Usage:
+`graph_rows ffview (rect 100 100 200 250) 10`
 
 ========
 ### read_mouse
