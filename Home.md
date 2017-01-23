@@ -43,6 +43,7 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
     + [graph_pixels](#graph_pixels) 
     + [graph_noise](#graph_noise) 
     + [graph_rows](#graph_rows) 
+    + [graph_columns](#graph_columns) 
     + [read_mouse](#read_mouse)
 
 --------
@@ -101,15 +102,15 @@ Boxes display the results from most commands.  Some commands (*e.g.*, [`hot_pixe
 Clears all information from a box.  
 
 ##### Syntax:
-`clear_box box_id`
+&nbsp;&nbsp;`clear_box box_id`
 
 ##### Parameters:
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to clear.  
+&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the box to clear.  
 
 ##### Example Usage:
-`clear_box box2`
+&nbsp;&nbsp;`clear_box box2`
 
 ========
 
@@ -117,12 +118,12 @@ _box\_id_
 Creates a new box for displaying information.  
 
 ##### Syntax:
-`create_box box_id`
+&nbsp;&nbsp;`create_box box_id`
 
 ##### Parameters:
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new box.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the new box.  
 
 ##### Example Usage:
 `create_box box2`
@@ -134,15 +135,15 @@ Deletes an existing information box.
 This command can also be executed by clicking on the `X` icon above the box's top-right corner. 
 
 ##### Syntax:
-`delete_box box_id`
+&nbsp;&nbsp;`delete_box box_id`
 
 ##### Parameters:
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to delete.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the box to delete.  
 
 ##### Example Usage:
-`delete_box box2`
+&nbsp;&nbsp;`delete_box box2`
 
 ========
 
@@ -150,15 +151,15 @@ _box\_id_
 Sets an existing information box to be the default.  
 
 ##### Syntax:
-`default_box box_id`
+&nbsp;&nbsp;`default_box box_id`
 
 ##### Parameters:
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to make the default.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the box to make the default.  
 
 ##### Example Usage:
-`default_box box2`
+&nbsp;&nbsp;`default_box box2`
 
 ========
 
@@ -169,15 +170,15 @@ If the box is already hidden, the command will do nothing.
 This command can also be executed by clicking on the `minimize` icon above the box's top-right corner.
 
 ##### Syntax:
-`hide_box box_id`
+&nbsp;&nbsp;`hide_box box_id`
 
 ##### Parameters:
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to hide.
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the box to hide.
 
 ##### Example Usage:
-`hide_box box2`
+&nbsp;&nbsp;`hide_box box2`
 
 ========
 
@@ -187,15 +188,15 @@ If the box is not hidden, the command will do nothing.
 This command can also be executed by clicking on the `maximize` icon above the box's top-right corner.
 
 ##### Syntax:
-`show_box box_id`
+&nbsp;&nbsp;`show_box box_id`
 
 ##### Parameters:
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the box to unhide.
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the box to unhide.
 
 ##### Example Usage:
-`show_box box2`
+&nbsp;&nbsp;`show_box box2`
 
 ==========
 
@@ -209,11 +210,11 @@ Creates a new viewer for displaying images.
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the new viewer.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the new viewer.  
 
 ##### Example Usage:
-`create_viewer in2p3`
+`create_viewer viewer2`
 
 ========
 
@@ -221,15 +222,15 @@ _viewer\_id_
 Deletes an existing viewer.    
 
 ##### Syntax:
-`delete_viewer viewer_id`
+&nbsp;&nbsp;`delete_viewer viewer_id`
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to delete.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the viewer to delete.  
 
 ##### Example Usage:
-`delete_viewer in2p3`
+&nbsp;&nbsp;`delete_viewer viewer1`
 
 ========
 
@@ -237,15 +238,15 @@ _viewer\_id_
 Set the named viewer as the default.    
 
 ##### Syntax:
-`default_viewer viewer_id`
+&nbsp;&nbsp;`default_viewer viewer_id`
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the default viewer.
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the default viewer.
 
 ##### Example Usage:
-`default_viewer in2p3`
+&nbsp;&nbsp;`default_viewer viewer2`
 
 ========
 
@@ -257,15 +258,15 @@ displays an image in the specified viewer.
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The name of the viewer to to use.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the viewer to to use.  
 
 _image\_URI_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** At this time, only URLs are accepted.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** At this time, only URLs are accepted.  
 
 ##### Example Usage:
-`load_image in2p3 http://junk.slac.edu/bogus.fits`
+&nbsp;&nbsp;`load_image viewer2 http://junk.slac.edu/bogus.fits`
 
 ========
 
@@ -285,22 +286,19 @@ The following commands can be used to control the automatic retrieval of images 
 Changes the frequency of checking for new images from the Rest Server.  
 
 ##### Syntax:
-`uv_freq viewer_id time_in_millis`  
+&nbsp;&nbsp;`uv_freq viewer_id time_in_ms`  
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.      
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to use.      
 
-_time\_in\_millis_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The interval (in milliseconds) between checking for new images.
-
-##### Example Usage:
-`uv_freq 10000`
+_time\_in\_ms_  
+&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;**Description:** The interval (in milliseconds) between checking for new images.
 
 ##### Example Usage:
-`uv_freq in2p3 5000`
+&nbsp;&nbsp;`uv_freq viewer1 5000`
 
 ========
 
@@ -308,15 +306,15 @@ _time\_in\_millis_
 Begins the update viewer cycle for a viewer.  This command is an alias for [uv_resume](#uv_resume).  
 
 ##### Syntax:
-`uv_start viewer_id`  
+&nbsp;&nbsp;`uv_start viewer_id`  
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to start.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to start.  
 
 ##### Example Usage:
-`uv_start in2p3`
+&nbsp;&nbsp;`uv_start viewer1`
 
 ========
 
@@ -326,15 +324,15 @@ Pauses the automatic retrieval of images from the Rest Server.
 This command can also be issued using the `pause` button displayed at the bottom of the viewer window when the viewer is in the `resume` state.
 
 ##### Syntax:
-`uv_pause viewer_id`  
+&nbsp;&nbsp;`uv_pause viewer_id`  
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to pause.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to pause.  
 
 ##### Example Usage:
-`uv_pause in2p3`
+&nbsp;&nbsp;`uv_pause viewer2`
 
 ========
 
@@ -344,15 +342,15 @@ Resumes the automatic retrieval of images from the Rest Server.
 This command can also be issued using the `resume` button, which is displayed at the bottom of the viewer window when the viewer is in the `paused` state.
 
 ##### Syntax:
-`uv_resume viewer_id`  
+&nbsp;&nbsp;`uv_resume viewer_id`  
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.    
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to use.    
 
 ##### Example Usage:
-`uv_resume in2p3`
+&nbsp;&nbsp;`uv_resume viewer2`
 
 ========
 
@@ -362,15 +360,15 @@ Updates the viewer immediately, bypassing the  [`uv_freq`](#uv_freq) interval.
 This command will not interrupt the update timer interval.  See [`uv_freq`](#uv_freq).
 
 ##### Syntax:
-`uv_update viewer_id`  
+&nbsp;&nbsp;`uv_update viewer_id`  
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.      
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to use.      
 
 ##### Example Usage:
-`uv_update in2p3`
+&nbsp;&nbsp;`uv_update viewer1`
 
 ========
 
@@ -381,15 +379,15 @@ Otherwise, the command will issue an error message.
 ** Not yet implemented:**  This command can also be issued using the `load_new` button, located at the bottom of the viewer window.
 
 ##### Syntax:
-`uv_load_new viewer_id`  
+&nbsp;&nbsp;`uv_load_new viewer_id`  
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to use.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to use.  
 
 ##### Example Usage:
-`uv_load_new in2p3`
+&nbsp;&nbsp;`uv_load_new viewer1`
 
 ========
 
@@ -400,16 +398,16 @@ _viewer\_id_
 Show the amplifiers boundaries of the CCD currently displaying.  See also, `hide_boundary`.  
 
 ##### Syntax:
-`show_boundary viewer_id`
+&nbsp;&nbsp;`show_boundary viewer_id`
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.    
 
 ##### Example Usage:
 
-`show_boundary in2p3`
+&nbsp;&nbsp;`show_boundary viewer2`
 
 ========
 
@@ -422,11 +420,11 @@ Hide the amplifiers boundaries of the CCD currently displaying.
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.  
 
 ##### Example Usage:
-`hide_boundary in2p3`
+&nbsp;&nbsp;`hide_boundary viewer2`
 
 ========
 
@@ -438,9 +436,10 @@ Several operations depend on a region to do their calculations, as such, there a
 Circles will be specified with an origin coordinate and a radius, all in units of image pixels. The origin (0,0) is the lower left pixel of the image.
 
 ##### Syntax:
-`circ originX originY radius`  
+&nbsp;&nbsp;`circ originX originY radius`  
 
-_Example Usage:_ `average_pixel box1 in2p3 (circ 500 550 350)`
+##### Example Usage:
+&nbsp;&nbsp;`average_pixel box1 viewer2 (circ 500 550 350)`
 
 ========
 
@@ -448,9 +447,10 @@ _Example Usage:_ `average_pixel box1 in2p3 (circ 500 550 350)`
 Rectangles will be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
 
 ##### Syntax:
-`rect top left bottom right`  
+&nbsp;&nbsp;`rect top left bottom right`  
 
-_Example Usage:_ `average_pixel box1 in2p3 (rect 1000 100 50 1000)`
+##### Example Usage:
+&nbsp;&nbsp;_ `average_pixel box1 viewer1 (rect 1000 100 50 1000)`
 
 ========
 
@@ -460,11 +460,12 @@ Instead of manually typing in the coordinates, we allow for a region to be selec
 Steps:
   1. Open the extended toolbar in the viewer.
   2. Enable the region selection tool in the extended toolbar.
-  3. Select the region directly on the image, and resize (if necessary).
+  3. Select the region directly on the image, resizing as necessary.
   4. Click the 'Select Region' button in the viewer toolbar.
   5. Specify the region on the command line by using the keyword `selected` as the region parameter.  
 
-_Example Usage:_  `average_pixel box1 in2p3 selected`  
+##### Example Usage:
+&nbsp;&nbsp;`average_pixel box1 ffview selected`  
 
 ========
 
@@ -474,23 +475,23 @@ _Example Usage:_  `average_pixel box1 in2p3 selected`
 Calculates the average pixel value for the region.  
 
 ##### Syntax:
-`average_pixel box_id viewer_id region`
+&nbsp;&nbsp;`average_pixel box_id viewer_id region`
 
 ##### Parameters:
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Where to display the result.  
 
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.     
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.     
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
+&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;**Description:** The region of interest.  
 
 ##### Example Usage:
-`average_pixel box1 in2p3 (rect 1000 100 50 1000)`
+&nbsp;&nbsp;`average_pixel box1 viewer2 (rect 1000 100 50 1000)`
 
 ========
 
@@ -502,20 +503,19 @@ Marks the pixels above the specified threshold within the specified region.
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.      
 
 _threshold_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The threshold for the pixel to be considered 'hot'.  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** For now the value of this parameter is ignored.  
+&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;**Description:** The threshold for the pixel to be considered 'hot'.
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region to analyze.  
+&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;**Description:** The region to analyze.  
 
 ##### Example Usage:
-`hot_pixel in2p3 150 (rect 1000 100 50 1000)`
+&nbsp;&nbsp;`hot_pixel viewer1 150 (rect 1000 100 50 1000)`
 
 ##### Remarks:
 * At this time, only 500 pixel locations are displayed. Displaying thousands of hot pixels made debugging difficult.  
@@ -527,23 +527,23 @@ _region_
 Display the pixel noise (square root of the second moment) for the region.  
 
 ##### Syntax:
-`noise box_id viewer_id region`
+&nbsp;&nbsp;`noise box_id viewer_id region`
 
 ##### Parameters:
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Where to display the result.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Where to display the result.  
 
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.      
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.      
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The region of interest.  
+&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;**Description:** The region of interest.  
 
 ##### Example Usage:
-`noise box1 in2p3 (rect 1000 100 50 1000)`
+&nbsp;&nbsp;`noise box1 viewer2 (rect 1000 100 50 1000)`
 
 ========
 
@@ -558,31 +558,31 @@ Pixel values outside the `min/max` range are displayed in underflow and overflow
 `graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:
-`graph_pixels viewer_id region nbins min max`  
+&nbsp;&nbsp;`graph_pixels viewer_id region nbins min max`  
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.    
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The image region of interest.  
+&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;**Description:** The image region of interest.  
 
 _nbins_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The number of histogram bins.  
+&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;**Description:** The number of histogram bins.  
 
 _min_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The minimum pixel value to be included in the plot.  
+&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;**Description:** The minimum pixel value to be included in the plot.  
 
 _max_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The maximum pixel value to be included in the plot.  
+&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;**Description:** The maximum pixel value to be included in the plot.  
 
 ##### Example Usage:
-`graph_pixels viewer2 (rect 100 100 200 250) 50 0 65535`
+&nbsp;&nbsp;`graph_pixels viewer2 (rect 100 100 200 250) 50 0 65535`
 
 ========
 ### graph_noise
@@ -591,44 +591,47 @@ Make a histogram of pixel noise (square root of the second moment) in the 24 (th
 `graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:
-`graph_noise viewer_id`  
+&nbsp;&nbsp;`graph_noise viewer_id`  
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** At this time, the command assumes a one-CCD image.  For raft-scale images, more parameters will be needed..
+&nbsp;&nbsp;**Remark:** At this time, the command assumes a one-CCD image.  For raft-scale images, more parameters will be needed..
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.    
 
 ##### Example Usage:
-`graph_noise ffview`
+&nbsp;&nbsp;`graph_noise ffview`
 
 ========
 ### graph_rows
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Remark:** `graph_columns` is not yet implemented".
+### graph_columns
 
-Make a histogram of the average pixel value for each row in a specified region. 
-`graph_rows` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+&nbsp;&nbsp;**Remark:** `graph_columns` is not yet implemented.
 
-##### Syntax:
-`graph_rows viewer_id region nrowsperbin min max`
+Make a histogram of the average pixel value for each row or column in a specified region. 
+`graph_rows` and `graph_columns` are implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+
+##### Syntax:  
+&nbsp;&nbsp;`graph_rows    viewer_id region nrowsperbin min max`  
+&nbsp;&nbsp;`graph_columns viewer_id region ncolsperbin min max`
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.    
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.    
 
 _region_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The image region of interest.  
+&nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
+&nbsp;&nbsp;**Description:** The image region of interest.  
 
-_nrowsperbin_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** The number of image rows per histogram bins.  
+_nrowsperbin_  _ncolsperbin_ 
+&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;**Description:** The number of image rows of columns per histogram bins.  
 
 ##### Example Usage:
-`graph_rows ffview (rect 100 100 200 250) 10`
+&nbsp;&nbsp;`graph_rows ffview (rect 100 100 200 250) 10`
 
 ========
 ### read_mouse  
