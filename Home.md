@@ -35,6 +35,7 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [Circles](#circles)
   + [Rectangles](#rectangles)
   + [Selection Through Firefly](#selection-through-firefly)
+  + [Hardware Region Name](#hardware-region-name)
 + [Analysis Functions](#analysis-functions)  
   + [average_pixel](#average_pixel)  
   + [hot_pixel](#hot_pixel)  
@@ -469,6 +470,18 @@ Steps:
 
 ========
 
+### Hardware Region Name
+&nbsp;&nbsp;**NOTE:** Not yet implemented.
+
+Instead of manually typing in coordinates, the user can specify a hardware region by either of two methods:
+  1. Use `read_mouse` to display the name of the hardware region where the cursor is located.  This name can then be selected by typing "S".  Any command that takes a region parameter can then use the selected hardware region by entering "selected" as the region parameter.
+  2. If you already know the name of the desired region, type it on the command line.
+
+##### Example Usage:
+&nbsp;&nbsp;`average_pixel box1 ffview Amp01prescan`  
+
+========
+
 # Analysis Functions
 
 ### average_pixel
@@ -640,7 +653,8 @@ Display, in the specified box, the (x,y) coordinates of the cursor as it moves i
 Also display the name of the amplifier segment the cursor is in, including whether it is a data or overscan region.  
 The three overscan names are "prescan", "postscan", and "overscan"  
 Example region names: "Amp06postscan", "Amp15data".  
-**Note:** `read_mouse` automatically invokes `show_boundary`.
+**Note:** `read_mouse` automatically invokes `show_boundary`.  
+**Note:** These names can be used as region parameters in command entry.  See [Hardware Region Name](#hardware-region-name) for more detail.
 
 Planned enhancement: 
 * Display the CCD number (for raft-scale images).
