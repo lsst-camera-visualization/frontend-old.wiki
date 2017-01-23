@@ -646,16 +646,16 @@ Planned enhancement:
 * Display the CCD number (for raft-scale images).
 
 ##### Syntax:
-`read_mouse viewer_id box_id`  
+&nbsp;&nbsp;`read_mouse viewer_id box_id`  
 
 ##### Parameters:
 _viewer\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which viewer to analyze.  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to analyze.  
 
 _box\_id_  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Description:** Which box to use.
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which box to use.
 
 ##### Example Usage:
-`read_mouse viewer3 box1`
+&nbsp;&nbsp;`read_mouse viewer3 box1`
