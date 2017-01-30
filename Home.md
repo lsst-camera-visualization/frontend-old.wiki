@@ -66,8 +66,10 @@ All commands that act on image regions can be entered either way.  Other command
 
 
 * During command entry, the user may tab through a parameter entry field, and the default value, if there is one, will be used.
- * Unless changed by the `default_viewer` command, the default viewer is `ffview`.
- * Unless changed by the `default_box` command, the default box is `ffbox`.
+ * If there is only one viewer or box, tabbing will automatically select it.
+ * If there is more than one viewer or box, tabbing will select the default.<br>
+. Unless changed by the `default_viewer` command, the default viewer is `ffview`.<br>
+. Unless changed by the `default_box` command, the default box is `ffbox`.
  * Other default parameter values may be added, as appropriate (and documented with the command description below).
 
 For every command, if an invalid parameter is entered (*e.g.*, a nonexistent viewer or output box), an error message will be issued.
@@ -648,12 +650,13 @@ _nrowsperbin_  _ncolsperbin_
 &nbsp;&nbsp;`graph_rows ffview (rect 100 100 200 250) 10`
 
 ========
-### read_mouse  
+### read_mouse
 
 Display, in the specified box, the (x,y) coordinates of the cursor as it moves in the specified image.  
 Also display the name of the amplifier segment the cursor is in, including whether it is a data or overscan region.  
-The three overscan names are "prescan", "postscan", and "overscan"  
-Example region names: "Amp06postscan", "Amp15data".  
+The three overscan names are "prescan", "postscan", and "overscan"
+Example region names: "Amp06postscan", "Amp15data".<br><br>
+`read_mouse` may be terminated by clearing the box in which it is being displayed.<br><br>
 **Note:** `read_mouse` automatically invokes `show_boundary`.  
 **Note:** These names can be used as region parameters in command entry.  See [Hardware Region Name](#hardware-region-name) for more detail.
 
