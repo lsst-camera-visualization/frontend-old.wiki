@@ -474,10 +474,11 @@ Steps:
 &nbsp;&nbsp;**NOTE:** Not yet implemented.
 
 Instead of manually typing in coordinates, the user can specify a hardware region by either of two methods:
-  1. Use `read_mouse` to display the name of the hardware region where the cursor is located.  This name can then be selected by typing "S".  Any command that takes a region parameter can then use the selected hardware region by entering "selected" as the region parameter.
+  1. Use `read_mouse` to display the name of the hardware region where the cursor is located.  The region can then be selected by clicking in its display.  Any command that takes a region parameter can then use the selected hardware region by entering "sel" as the region parameter.
   2. If you already know the name of the desired region, type it on the command line.
 
 ##### Example Usage:
+&nbsp;&nbsp;`graph_pixel   box1 ffview sel`  
 &nbsp;&nbsp;`average_pixel box1 ffview Amp01prescan`  
 
 ========
