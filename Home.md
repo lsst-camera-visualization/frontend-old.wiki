@@ -603,13 +603,13 @@ _max_
 ========
 ### graph_noise
 
-Make a histogram of pixel noise (square root of the second moment) in the 24 (three per amplifier) overscan regions of a CCD.
+Make a histogram of pixel noise (square root of the second moment) in the 48 (three per amplifier) overscan regions of a CCD.
 `graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:
 &nbsp;&nbsp;`graph_noise viewer_id`  
 
-&nbsp;&nbsp;**Remark:** At this time, the command assumes a one-CCD image.  For raft-scale images, more parameters will be needed..
+&nbsp;&nbsp;**Remark:** At this time, the command assumes a one-CCD image.  For raft-scale images, more parameters will be needed.
 
 ##### Parameters:
 _viewer\_id_  
