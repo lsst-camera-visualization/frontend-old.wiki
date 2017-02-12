@@ -41,10 +41,9 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [hot_pixel](#hot_pixel)  
   + [noise](#noise)
 + [data_display commands](#data_display-commands) 
-    + [graph_pixels](#graph_pixels) 
+    + [graph_pixel](#graph_pixel) 
     + [graph_noise](#graph_noise) 
-    + [graph_rows](#graph_rows) 
-    + [graph_columns](#graph_columns) 
+    + [graph_proj](#graph_proj) 
     + [read_mouse](#read_mouse)
 
 --------
@@ -567,7 +566,7 @@ _region_
 Graphical and other displays of data (histograms, scatterplots, _etc._).
 
 ========
-### graph_pixels
+### graph_pixel
 
 Make a histogram of pixel value frequency (for pixel values between `min` and `max`) within a specified region. 
 Pixel values outside the `min/max` range are displayed in underflow and overflow bins.
@@ -620,18 +619,15 @@ _viewer\_id_
 &nbsp;&nbsp;`graph_noise ffview`
 
 ========
-### graph_rows
+### graph_proj
 
-### graph_columns
+&nbsp;&nbsp;**Remark:** This will become `graph_rows` and  `graph_columns`.
 
-&nbsp;&nbsp;**Remark:** `graph_columns` is not yet implemented.
-
-Make a histogram of the average pixel value for each row or column in a specified region. 
-`graph_rows` and `graph_columns` are implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+Make a histogram of the average pixel value for each row in a specified region. 
+`graph_proj` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:  
-&nbsp;&nbsp;`graph_rows    viewer_id region nrowsperbin min max`  
-&nbsp;&nbsp;`graph_columns viewer_id region ncolsperbin min max`
+&nbsp;&nbsp;`graph_proj viewer_id region nrowsperbin min max`  
 
 ##### Parameters:
 _viewer\_id_  
@@ -642,12 +638,12 @@ _region_
 &nbsp;&nbsp;**Type:** [Region](Home#region-selection)  
 &nbsp;&nbsp;**Description:** The image region of interest.  
 
-_nrowsperbin_  _ncolsperbin_ 
+_nrowsperbin_ 
 &nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;**Description:** The number of image rows of columns per histogram bins.  
+&nbsp;&nbsp;**Description:** The number of image rows per histogram bins.  
 
 ##### Example Usage:
-&nbsp;&nbsp;`graph_rows ffview (rect 100 100 200 250) 10`
+&nbsp;&nbsp;`graph_proj ffview (rect 100 100 200 250) 10`
 
 ========
 ### read_mouse
