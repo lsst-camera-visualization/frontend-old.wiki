@@ -573,7 +573,7 @@ Pixel values outside the `min/max` range are displayed in underflow and overflow
 `graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:
-&nbsp;&nbsp;`graph_pixels viewer_id region nbins min max`  
+&nbsp;&nbsp;`graph_pixel viewer_id region nbins min max`  
 
 ##### Parameters:
 _viewer\_id_  
@@ -597,7 +597,7 @@ _max_
 &nbsp;&nbsp;**Description:** The maximum pixel value to be included in the plot.  
 
 ##### Example Usage:
-&nbsp;&nbsp;`graph_pixels viewer2 (rect 100 100 200 250) 50 0 65535`
+&nbsp;&nbsp;`graph_pixel viewer2 (rect 100 100 200 250) 50 0 65535`
 
 ========
 ### graph_noise
