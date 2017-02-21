@@ -51,7 +51,7 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
 # Introduction 
 
 Launch the application by pointing your browser at the appropriate URL.  For the UIUC version go [here](http://lsst.cs.illinois.edu:8080/static/index.html).  Three boxes will open automatically:
-* An image viewer (named `fftools` by default).  A default Firefly image will automatically be displayed.
+* An image viewer (named `ffview` by default).  A default Firefly image will automatically be displayed.
 * An output box (named `ffbox` by default).  Most command results will appear here.
 * A "terminal" (command line interface).
 
@@ -93,7 +93,7 @@ Terminal window settings ("anchor", "draggable", "always on top", and "Font size
 
 This procedure makes use of the Firefly secondary toolbar.  This toolbar can be activated two ways:
 * One selects an image region using the region selection tool on the Firefly toolbar.
-* If read_mouse has been activated, one can select a specific hardware region by `Option-clicking` in it.
+* If [read_mouse](#read_mouse) has been activated, one can select a specific hardware region by `Option-clicking` in it.
 The secondary Firefly toolbar contains some Firefly commands (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of visualization commands.  
 * Choosing a command produces a parameter entry window.  The command that will be passed to the back end is identical to one entered on the command line.  
 
