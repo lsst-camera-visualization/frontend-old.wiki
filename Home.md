@@ -91,9 +91,11 @@ Terminal window settings ("anchor", "draggable", "always on top", and "Font size
 
 ### firefly_toolbar
 
-If one selects an image region using the Firefly toolbar, a secondary toolbar appears.  It contains some Firefly commands (*e.g.*, zoom to selection) and a "Choose command ..." button. Clicking this button pops up a list of visualization commands.  
-* Choosing a command produces a parameter entry window.  The executed command is identical to one entered on the command line.  
-* If the user chooses `selected` from the command list, the selected region is passed to the terminal window, where one can specify the desired region on the command line by entering `selected` as the region parameter.
+This procedure makes use of the Firefly secondary toolbar.  This toolbar can be activated two ways:
+* One selects an image region using the region selection tool on the Firefly toolbar.
+* If read_mouse has been activated, one can select a specific hardware region by `Option-clicking` in it.
+The secondary Firefly toolbar contains some Firefly commands (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of visualization commands.  
+* Choosing a command produces a parameter entry window.  The command that will be passed to the back end is identical to one entered on the command line.  
 
 ===========
 
@@ -434,7 +436,7 @@ _viewer\_id_
 Several operations depend on a region to do their calculations, as such, there are two ways to specify a region, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
 
 ### Circles
-!!! NOT YET IMPLEMENTED !!!
+&nbsp;&nbsp;**NOT YET IMPLEMENTED**
 Circles will be specified with an origin coordinate and a radius, all in units of image pixels. The origin (0,0) is the lower left pixel of the image.
 
 ##### Syntax:
@@ -457,7 +459,7 @@ Rectangles will be specified with the top, left, bottom, and right coordinates, 
 ========
 
 ### Selection Through Firefly
-Instead of manually typing in the coordinates, we allow for a region to be selected through the Firefly viewer.  
+Instead of manually typing in the coordinates, a region can be selected through the Firefly viewer.  
 
 Steps:
   1. Open the extended toolbar in the viewer.
@@ -472,10 +474,9 @@ Steps:
 ========
 
 ### Hardware Region Name
-&nbsp;&nbsp;**NOTE:** Not yet implemented.
 
 Instead of manually typing in coordinates, the user can specify a hardware region by either of two methods:
-  1. Use `read_mouse` to display the names of the hardware regions in the display.  The name of the desired region can then be selected by `control-clicking` in it.  Any command that takes a region parameter can then use the selected hardware region by entering "sel" as the region parameter.
+  1. Use `read_mouse` to display the names of the hardware regions in the display.  The desired region can then be selected by `shift-clicking` in it.  Any command that takes a region parameter can then use the selected hardware region by entering "sel" as the region parameter.
   2. If you already know the name of the desired region, type it on the command line.
 
 ##### Example Usage:
