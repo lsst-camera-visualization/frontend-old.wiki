@@ -653,28 +653,20 @@ _nrowsperbin_
 ========
 ### read_mouse
 
-Display, in the specified box, the (x,y) coordinates of the cursor as it moves in the specified image.  
-Also display the name of the amplifier segment the cursor is in, including whether it is a data or overscan region.  
-The three overscan names are "prescan", "postscan", and "overscan"
-Example region names: "Amp06postscan", "Amp15data".<br><br>
-`read_mouse` may be terminated by clearing the box in which it is being displayed.<br><br>
+Display, in the specified viewer window (below the image), the (x,y) coordinates of the cursor and the name of the hardware region the cursor is in as it moves within the image.  
 **Note:** `read_mouse` automatically invokes `show_boundary`.  
-**Note:** These names can be used as region parameters in command entry.  See [Hardware Region Name](#hardware-region-name) for more detail.
+**Note:** Region names can be used as region parameters in command entry.  See [Hardware Region Name](#hardware-region-name) for more detail.
 
 Planned enhancement: 
 * Display the CCD number (for raft-scale images).
 
 ##### Syntax:
-&nbsp;&nbsp;`read_mouse viewer_id box_id`  
+&nbsp;&nbsp;`read_mouse viewer_id`  
 
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;**Description:** Which viewer to analyze.  
 
-_box\_id_  
-&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;**Description:** Which box to use.
-
 ##### Example Usage:
-&nbsp;&nbsp;`read_mouse viewer3 box1`
+&nbsp;&nbsp;`read_mouse viewer3`
