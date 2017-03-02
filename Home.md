@@ -478,14 +478,14 @@ Steps:
 Instead of manually typing in coordinates, the user can specify a hardware region by either of two methods:
   1. Use `read_mouse` to display the names of the hardware regions in the display.<br>
 Each amplifier has four hardware regions: "Amp _yx_ data" (no embedded spaces), "Amp _yx_ prescan", "Amp _yx_ postscan", and "Amp _yx_ overscan", where "_yx_" is the amplifier location on the CCD: `00` through `17`.<br>
-`shift-clicking` in any of these regions will select it.  `shift-double-clicking` in any of them will select all four (_i.e._, the entire amplifier as a single region.<br>
+`shift-clicking` in any of these regions will select it.  `shift-double-clicking` in any of them will select all four (_i.e._, the entire amplifier as a single region).<br>
 Any command that takes a region parameter can then use the selected hardware region by entering "sel" as the region parameter.  The currently selected region is shown in the viewer below the image display.
   2. If you already know the name of the desired region, type it on the command line.
 
 ##### Example Usage:
-&nbsp;&nbsp;`graph_pixel   box1 ffview sel`  
 &nbsp;&nbsp;`average_pixel box1 ffview Amp01prescan`  
 &nbsp;&nbsp;`average_pixel box1 ffview Amp12`  
+&nbsp;&nbsp;`graph_pixel   box1 ffview sel`  
 
 ========
 
