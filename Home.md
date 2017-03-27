@@ -50,7 +50,10 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
 
 # Introduction 
 
-Launch the application by pointing your browser at the appropriate URL.  For the UIUC version go [here](http://lsst.cs.illinois.edu:8080/static/index.html).  Three boxes will open automatically:
+Launch the application by pointing your browser at the appropriate URL.  For the UIUC installation go [here](http://lsst.cs.illinois.edu:8080/static/index.html).  Three boxes will open automatically:
+
+![** Picture not found. **](https://github.com/lsst-camera-visualization/frontend/Images/Startup.jpg)
+
 * An image viewer (named `ffview` by default).  A default Firefly image will automatically be displayed.
 * An output box (named `ffbox` by default).  Most command results will appear here.
 * A "terminal" (command line interface).
