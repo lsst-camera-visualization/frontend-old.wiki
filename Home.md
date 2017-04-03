@@ -590,7 +590,7 @@ Graphical and other displays of data (histograms, scatterplots, _etc._).
 
 Make a histogram of pixel value frequency (for pixel values between `min` and `max`) within a specified region. 
 Pixel values outside the `min/max` range are displayed in underflow and overflow bins.
-`graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+`graph` is implemented using a FireFly function, so the histogram appears in a FireFly popup window, not a user-created box.
 
 ##### Syntax:
 &nbsp;&nbsp;`graph_pixel viewer_id region nbins min max [log]`  
@@ -647,7 +647,7 @@ _viewer\_id_
 
 &nbsp;&nbsp;**Remark:** This will become `graph_rows` and  `graph_columns`.
 
-Make a histogram of the average pixel value for each row in a specified region. 
+Make a histogram of the average pixel value for each set of rows in a specified region. 
 `graph_proj` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:  
@@ -664,10 +664,18 @@ _region_
 
 _nrowsperbin_ 
 &nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;**Description:** The number of image rows per histogram bins.  
+&nbsp;&nbsp;**Description:** The number of pixel rows per histogram bins.  
+
+_min_ 
+&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;**Description:** The first row to analyze.  
+
+_max_ 
+&nbsp;&nbsp;**Type:** Number  
+&nbsp;&nbsp;**Description:** The last row to analyze.  
 
 ##### Example Usage:
-&nbsp;&nbsp;`graph_proj ffview (rect 100 100 200 250) 10`
+&nbsp;&nbsp;`graph_proj ffview (rect 100 100 200 250) 2 200 300`
 
 ========
 ### read_mouse
