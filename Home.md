@@ -95,12 +95,12 @@ Terminal window settings ("anchor", "draggable", "always on top", and "Font size
 ### firefly_toolbar
 
 The Firefly toolbar is activated by clicking on the toolbar selection icon in the upper right of the viewer window.  
-![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar_activation.jpeg
+&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar_activation.jpeg
 )
 ![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar.jpeg
 )<br>
 The tool of interest here is the region selection tool (See [Rectangles](Home#rectangles)).  If one draws a region, the Firefly extended toolbar is activated.  
-![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_secondary_toolbar.jpeg
+&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_secondary_toolbar.jpeg
 )<br>
 The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of visualization commands that will operate on the selected region.  A parameter entry window will also appear.  The command that will be passed to the back end is identical to one entered on the command line.  
 
