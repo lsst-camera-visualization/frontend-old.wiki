@@ -99,10 +99,10 @@ The Firefly toolbar is activated by clicking on the toolbar selection icon in th
 )
 ![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar.jpeg
 )<br>
-The tool of interest here is the region selection tool (See [Rectangles](Home#rectangles)).  If one draws a region, the Firefly secondary toolbar is activated.  
+The tool of interest here is the region selection tool (See [Rectangles](Home#rectangles)).  If one draws a region, the Firefly extended toolbar is activated.  
 ![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_secondary_toolbar.jpeg
 )<br>
-It contains some Firefly commands (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of visualization commands that will operate on the selected region.  A parameter entry window will appear.  The command that will be passed to the back end is identical to one entered on the command line.  
+The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of visualization commands that will operate on the selected region.  A parameter entry window will also appear.  The command that will be passed to the back end is identical to one entered on the command line.  
 
 ===========
 
@@ -477,8 +477,10 @@ Steps:
   2. Select the region selection tool in the extended toolbar.
   3. Draw the region directly on the image, resizing as necessary.<br>
 You may now use that region either by: <br>
-&nbsp;&nbsp;° Clicking on `Choose Command ...` in the Firefly secondary toolbar, or<br>
+&nbsp;&nbsp;° Clicking on `Choose Command ...` in the Firefly extended toolbar, or<br>
 &nbsp;&nbsp;° Clicking the `Execute command over selected region` button at the bottom of the viewer window<br>
+&nbsp;&nbsp;&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Execute_command.jpeg
+)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;and using the command line, specifying the region with the keyword `sel`.  
 
 ##### Example command line usage:
