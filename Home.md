@@ -22,18 +22,19 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [default_viewer](#default_viewer)
   + [load_image](#load_image)
 + [update_viewer commands](#update_viewer-commands)
-    + [uv_freq](#uv_freq)
-    + [uv_start](#uv_start)
-    + [uv_pause](#uv_pause)
-    + [uv_resume](#uv_resume)
-    + [uv_update](#uv_update)
-    + [uv_load_new](#uv_load_new)
+  + [uv_freq](#uv_freq)
+  + [uv_start](#uv_start)
+  + [uv_pause](#uv_pause)
+  + [uv_resume](#uv_resume)
+  + [uv_update](#uv_update)
+  + [uv_load_new](#uv_load_new)
 + [boundary commands](#boundary-commands)  
   + [hide_boundary](#hide_boundary)  
   + [show_boundary](#show_boundary)
 + [Region Selection](#region-selection)  
   + [Circles](#circles)
   + [Rectangles](#rectangles)
+  + [Selection by Coordinates](#selection-by-coordinates)
   + [Selection Through Firefly](#selection-through-firefly)
   + [Hardware Region Name](#hardware-region-name)
 + [Analysis Functions](#analysis-functions)  
@@ -67,13 +68,11 @@ There are two ways to enter visualization commands:
 * Via the Firefly tool bar.
 All commands that act on image regions can be entered either way.  Other commands are accessible only via the terminal.
 
-
-* During command entry, the user may tab through a parameter entry field, and the default value, if there is one, will be used.
- * If there is only one viewer or box, tabbing will automatically select it.
- * If there is more than one viewer or box, tabbing will select the default.<br>
-. Unless changed by the `default_viewer` command, the default viewer is `ffview`.<br>
-. Unless changed by the `default_box` command, the default box is `ffbox`.
- * Other default parameter values may be added, as appropriate (and documented with the command description below).
+* During command entry, the user may tab through a parameter entry field, and the default value, if there is one, will be used.<br>
+Unless changed by the `default_viewer` command, the default viewer is `ffview`.<br>
+Unless changed by the `default_box` command, the default box is `ffbox`.<br>
+ ° If there is only one viewer or box, tabbing will automatically select it.<br>
+ ° Other, command specific, default parameter values may be added as appropriate (and documented with the command description below).
 
 For every command, if an invalid parameter is entered (*e.g.*, a nonexistent viewer or output box), an error message will be issued.
 
@@ -95,11 +94,7 @@ Terminal window settings ("anchor", "draggable", "always on top", and "Font size
 
 ### firefly_toolbar
 
-This procedure makes use of the Firefly secondary toolbar.  This toolbar can be activated two ways:
-* One selects an image region using the region selection tool on the Firefly toolbar.
-* If [read_mouse](#read_mouse) has been activated, one can select a specific hardware region by `Option-clicking` in it.
-The secondary Firefly toolbar contains some Firefly commands (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of visualization commands.  
-* Choosing a command produces a parameter entry window.  The command that will be passed to the back end is identical to one entered on the command line.  
+The Firefly toolbar is activated by clicking on the toolbar selection icon in the upper right of the viewer window.  The tool of interest here is the region selection tool (See [rectangle region selection](Home#rectangles)).  If one draws a region, the Firefly secondary toolbar is activated.  It contains some Firefly commands (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of visualization commands that will operate on the selected region.  A parameter entry window will appear.  The command that will be passed to the back end is identical to one entered on the command line.  
 
 ===========
 
@@ -452,13 +447,17 @@ Circles will be specified with an origin coordinate and a radius, all in units o
 ========
 
 ### Rectangles
-Rectangles will be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
+
+### Selection by Coordinates
+
+Rectangles can be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
 
 ##### Syntax:
 &nbsp;&nbsp;`rect top left bottom right`  
 
 ##### Example Usage:
-&nbsp;&nbsp;_ `average_pixel box1 viewer1 (rect 1000 100 50 1000)`
+&nbsp;&nbsp;`average_pixel box1 viewer1 (rect 1000 100 50 1000)`
+&nbsp;&nbsp;The parentheses are required, because this is a single, multicomponent command parameter.
 
 ========
 
@@ -466,18 +465,20 @@ Rectangles will be specified with the top, left, bottom, and right coordinates, 
 Instead of manually typing in the coordinates, a region can be selected through the Firefly viewer.  
 
 Steps:
-  1. Open the extended toolbar in the viewer.
-  2. Enable the region selection tool in the extended toolbar.
-  3. Select the region directly on the image, resizing as necessary.
-  4. Click the 'Select Region' button in the viewer toolbar.
-  5. Specify the region on the command line by using the keyword `selected` as the region parameter.  
+  1. Open the extended toolbar in the viewer.  See [Firefly Toolbar](Home#firefly_toolbar).
+  2. Select the region selection tool in the extended toolbar.
+  3. Draw the region directly on the image, resizing as necessary.<br>
+You may now use that region either by: <br>
+&nbsp;&nbsp;° Clicking on `Choose Command ...` in the Firefly secondary toolbar, or<br>
+&nbsp;&nbsp;° Clicking the `Execute command over selected region` button at the bottom of the viewer window<br>
+&nbsp;&nbsp;&nbsp;&nbsp;and using the command line, specifying the region with the keyword `sel`.  
 
-##### Example Usage:
-&nbsp;&nbsp;`average_pixel box1 ffview selected`  
+##### Example command line usage:
+&nbsp;&nbsp;`average_pixel box1 ffview sel`  
 
 ========
 
-### Hardware Region Name
+### Selection by Hardware Region Name
 
 Instead of manually typing in coordinates, the user can specify a hardware region by either of two methods:
   1. Use `read_mouse` to display the names of the hardware regions in the display.<br>
@@ -582,7 +583,7 @@ Pixel values outside the `min/max` range are displayed in underflow and overflow
 `graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:
-&nbsp;&nbsp;`graph_pixel viewer_id region nbins min max`  
+&nbsp;&nbsp;`graph_pixel viewer_id region nbins min max [log]`  
 
 ##### Parameters:
 _viewer\_id_  
@@ -605,8 +606,12 @@ _max_
 &nbsp;&nbsp;**Type:** Number  
 &nbsp;&nbsp;**Description:** The maximum pixel value to be included in the plot.  
 
+_log_ (optional)  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Choose logarithmic display of the vertical axis. If it is omitted, the display is linear.
+
 ##### Example Usage:
-&nbsp;&nbsp;`graph_pixel viewer2 (rect 100 100 200 250) 50 0 65535`
+&nbsp;&nbsp;`graph_pixel viewer2 (rect 100 100 200 250) 50 0 65535 log`
 
 ========
 ### graph_noise
