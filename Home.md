@@ -211,19 +211,35 @@ _box\_id_
 
 # Viewers and Image Display
 
+Every viewer window has two areas.  The upper 85\%, or so, is used to display the image, while the lowest 15\% displays some viewer status and parameters:<br>
+&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Viewer_status_area.jpeg)
+
+The left half displays (from top to bottom):
+* The cursor (_x_,_y_) position, in pixels.  (0,0) is the lower left corner of the image.<br>
+  To be added: Display of the pixel value at the cursor position.
+* The name of the hardware region the cursor is in.
+* The name of the currently selected region, if one has been selected.<br>
+  This is the region that can be specified using the `sel` keyword in terminal commands.
+* Instructions for selecting hardware regions.
+
 ## create_viewer
 Creates a new viewer for displaying images.  
 
 ##### Syntax:
-`create_viewer viewer_id`
+`create_viewer viewer_id [image_URL]`
 
 ##### Parameters:
 _viewer\_id_  
 &nbsp;&nbsp;**Type:** String  
 &nbsp;&nbsp;**Description:** The name of the new viewer.  
 
+_image\_URL_  (optional)
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The location of an image to be displayed.  
+&nbsp;&nbsp;**Remark:** If this parameter is omitted, a default image will be displayed.  
+
 ##### Example Usage:
-`create_viewer viewer2`
+`create_viewer viewer2 http://slac.stanford.edu/image_directory/image.jpg`
 
 ========
 
