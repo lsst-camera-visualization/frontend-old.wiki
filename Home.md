@@ -649,8 +649,8 @@ _viewer\_id_
 
 &nbsp;&nbsp;**Remark:** This will become `graph_rows` and  `graph_columns`.
 
-Make a histogram of the average pixel value for each set of rows in a specified region. 
-`graph_proj` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
+Make a histogram of the average pixel value for each set of `nrowsperbin` rows in a specified region. 
+`graph_proj` is implemented using a FireFly function, so the histogram appears in a popup FireFly window, not a user-created box.
 
 ##### Syntax:  
 &nbsp;&nbsp;`graph_proj viewer_id region nrowsperbin`  
