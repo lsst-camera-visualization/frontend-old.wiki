@@ -462,10 +462,11 @@ Circles will be specified with an origin coordinate and a radius, all in units o
 Rectangles can be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
 
 ##### Syntax:
-&nbsp;&nbsp;`rect top left bottom right`  
+&nbsp;&nbsp;`rect x1 y1 x2 y2`<br>
+&nbsp;&nbsp;It is not required that `x1 < x2` or `y1 < y2`.
 
 ##### Example Usage:
-&nbsp;&nbsp;`average_pixel box1 viewer1 (rect 1000 100 50 1000)`
+&nbsp;&nbsp;`average_pixel box1 viewer1 (rect 1000 100 50 1000)`<br>
 &nbsp;&nbsp;The parentheses are required, because this is a single, multicomponent command parameter.
 
 ========
