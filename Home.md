@@ -217,9 +217,9 @@ Every viewer window has two areas.  The upper 85\%, or so, is used to display th
 The left half displays (from top to bottom):
 * The cursor (_x_,_y_) position, in pixels.  The lower left corner of the image is at (0,0).<br>
   **To be added:** Display of the pixel value at the cursor position.
-* The name of the hardware region the cursor is in.  _E.g._, `amp15prescan`<br>
-  **To be added:** Raft-scale region names: _E.g._, `ccd23amp15data`
-* The name of the currently selected region, if one has been selected.<br>
+* The name of the hardware region the cursor is in.  Here, `amp12data`.<br>
+  **To be added:** Raft-scale region names: _E.g._, `ccd23amp12data`
+* The name of the currently selected region, if one has been selected.  Here, `amp17overscan`.<br>
   This is the region that can be specified using the `sel` keyword in terminal commands.
 * Instructions for selecting hardware regions.<br>
   `Shift-clic`k selects the current hardware region.<br>
