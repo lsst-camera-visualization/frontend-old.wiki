@@ -12,31 +12,31 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
 + [Information Boxes](#information-boxes)  
   + [clear_box](#clear_box)
   + [create_box](#create_box)
-  + [delete_box](#delete_box)
   + [default_box](#default_box)
+  + [delete_box](#delete_box)
   + [hide_box](#hide_box)
   + [show_box](#show_box)
 + [Viewers and image display](#viewers-and-image-display)  
   + [create_viewer](#create_viewer)
-  + [delete_viewer](#delete_viewer)
   + [default_viewer](#default_viewer)
+  + [delete_viewer](#delete_viewer)
   + [load_image](#load_image)
 + [update_viewer commands](#update_viewer-commands)
   + [uv_freq](#uv_freq)
-  + [uv_start](#uv_start)
+  + [uv_load_new](#uv_load_new)
   + [uv_pause](#uv_pause)
   + [uv_resume](#uv_resume)
+  + [uv_start](#uv_start)
   + [uv_update](#uv_update)
-  + [uv_load_new](#uv_load_new)
 + [boundary commands](#boundary-commands)  
   + [hide_boundary](#hide_boundary)  
   + [show_boundary](#show_boundary)
 + [Region Selection](#region-selection)  
   + [Circles](#circles)
   + [Rectangles](#rectangles)
-  + [Selection by Coordinates](#selection-by-coordinates)
-  + [Selection Through Firefly](#selection-through-firefly)
-  + [Hardware Region Name](#hardware-region-name)
+    + [Selection by Coordinates](#selection-by-coordinates)
+    + [Selection Through Firefly](#selection-through-firefly)
+    + [Hardware Region Name](#hardware-region-name)
 + [Analysis Functions](#analysis-functions)  
   + [average_pixel](#average_pixel)  
   + [hot_pixel](#hot_pixel)  
@@ -51,10 +51,8 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
 
 # Introduction 
 
-Launch the application by pointing your browser at the appropriate URL.  For the UIUC installation go [here](http://lsst.cs.illinois.edu:8080/static/index.html).  Three boxes will open automatically:
-
-![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Startup.jpg
-)
+Launch the application by pointing your browser at the appropriate URL.  For the UIUC installation go [here](http://lsst.cs.illinois.edu:8080/static/index.html).  Three boxes will open automatically:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Startup.jpg)
 
 * An image viewer (named `ffview` by default).  A default Firefly image will automatically be displayed.
 * An output box (named `ffbox` by default).  Most command results will appear here.
@@ -71,8 +69,8 @@ All commands that act on image regions can be entered either way.  Other command
 * During command entry, the user may tab through a parameter entry field, and the default value, if there is one, will be used.<br>
 Unless changed by the `default_viewer` command, the default viewer is `ffview`.<br>
 Unless changed by the `default_box` command, the default box is `ffbox`.<br>
- ° If there is only one viewer or box, tabbing will automatically select it.<br>
- ° Other, command specific, default parameter values may be added as appropriate (and documented with the command description below).
+  + If there is only one viewer or box, tabbing will automatically select it.<br>
+  + Other, command specific, default parameter values may be added as appropriate (and documented with the command description below).
 
 For every command, if an invalid parameter is entered (*e.g.*, a nonexistent viewer or output box), an error message will be issued.
 
@@ -100,9 +98,11 @@ The Firefly toolbar is activated by clicking on the toolbar selection icon in th
 ![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar.jpeg
 )<br>
 The tool of interest here is the region selection tool (See [Rectangles](Home#rectangles)).  If one draws a region, the Firefly extended toolbar is activated.  
-&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_secondary_toolbar.jpeg
-)<br>
-The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of visualization commands that will operate on the selected region.  A parameter entry window will also appear.  The command that will be passed to the back end is identical to one entered on the command line.  
+&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_secondary_toolbar.jpeg)<br>
+The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of the visualization commands that can operate on the selected region.  A parameter entry window will also appear.<br>
+&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Parameter_entry_window.jpeg)
+
+The command that will be passed to the back end is identical to one entered on the command line.  
 
 ===========
 
@@ -141,6 +141,22 @@ _box\_id_
 
 ========
 
+### default_box 
+Sets an existing information box to be the default.  
+
+##### Syntax:
+&nbsp;&nbsp;`default_box box_id`
+
+##### Parameters:
+_box\_id_  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** The name of the box to make the default.  
+
+##### Example Usage:
+&nbsp;&nbsp;`default_box box2`
+
+========
+
 ### delete_box  
 Deletes an existing information box.  
 This command can also be executed by clicking on the `X` icon above the box's top-right corner. 
@@ -155,22 +171,6 @@ _box\_id_
 
 ##### Example Usage:
 &nbsp;&nbsp;`delete_box box2`
-
-========
-
-### default_box 
-Sets an existing information box to be the default.  
-
-##### Syntax:
-&nbsp;&nbsp;`default_box box_id`
-
-##### Parameters:
-_box\_id_  
-&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;**Description:** The name of the box to make the default.  
-
-##### Example Usage:
-&nbsp;&nbsp;`default_box box2`
 
 ========
 
@@ -456,7 +456,7 @@ Circles will be specified with an origin coordinate and a radius, all in units o
 
 ### Rectangles
 
-### Selection by Coordinates
+#### Selection by Coordinates
 
 Rectangles can be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
 
@@ -469,7 +469,7 @@ Rectangles can be specified with the top, left, bottom, and right coordinates, i
 
 ========
 
-### Selection Through Firefly
+#### Selection Through Firefly
 Instead of manually typing in the coordinates, a region can be selected through the Firefly viewer.  
 
 Steps:
@@ -488,7 +488,7 @@ You may now use that region either by: <br>
 
 ========
 
-### Selection by Hardware Region Name
+#### Selection by Hardware Region Name
 
 Instead of manually typing in coordinates, the user can specify a hardware region by either of two methods:
   1. Use `read_mouse` to display the names of the hardware regions in the display.<br>
