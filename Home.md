@@ -36,7 +36,7 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [Rectangles](#rectangles)
     + [Selection by Coordinates](#selection-by-coordinates)
     + [Selection Through Firefly](#selection-through-firefly)
-    + [Hardware Region Name](#hardware-region-name)
+    + [Selection by Hardware Region Name](#selection-by-hardware-region-name)
 + [Analysis Functions](#analysis-functions)  
   + [average_pixel](#average_pixel)  
   + [hot_pixel](#hot_pixel)  
@@ -45,7 +45,6 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
     + [graph_pixel](#graph_pixel) 
     + [graph_noise](#graph_noise) 
     + [graph_proj](#graph_proj) 
-    + [read_mouse](#read_mouse)
 
 --------
 
@@ -85,10 +84,10 @@ All terminal commands use the following syntax:
 * Parameters are separated by one or more spaces. 
 * Parameters may not contain spaces, except as described below.  Parameters may contain numbers or letters, and are not case sensitive (*e.g.*, "Box" is equivalent to "box").
 * If a parameter requires more than one piece of data, wrap the parameter in parentheses, and separate each datum by a space (See [rectangle region selection](Home#rectangles) for example usage).
+* While typing commands, a context-sensitive template will appear at the top of the terminal, in order to help the user with proper command syntax.
+* Previous commands can be recalled via the up-arrow and edited, if desired.
 
 Terminal window settings ("anchor", "draggable", "always on top", and "Font size") are accessible by clicking the gear icon above the top-right corner of the terminal.  These settings are saved and will persist across sessions.
-
-Previous commands can be recalled via the up-arrow and edited, if desired.
 
 --------
 
@@ -111,7 +110,7 @@ The command that will be passed to the back end is identical to one entered on t
 # Information Boxes
 Boxes display the results from most commands.  Some commands (*e.g.*, [`hot_pixel`](#hot_pixel)) display their results directly in the image viewer.
 
-### clear_box
+## clear_box
 Clears all information from a box.  
 
 ##### Syntax:
@@ -127,7 +126,7 @@ _box\_id_
 
 ========
 
-### create_box
+## create_box
 Creates a new box for displaying information.  
 
 ##### Syntax:
@@ -143,7 +142,7 @@ _box\_id_
 
 ========
 
-### default_box 
+## default_box 
 Sets an existing information box to be the default.  
 
 ##### Syntax:
@@ -159,7 +158,7 @@ _box\_id_
 
 ========
 
-### delete_box  
+## delete_box  
 Deletes an existing information box.  
 This command can also be executed by clicking on the `X` icon above the box's top-right corner. 
 
@@ -176,7 +175,7 @@ _box\_id_
 
 ========
 
-### hide_box
+## hide_box
 
 Minimizes (hides) an existing box.  
 If the box is already hidden, the command will do nothing.    
@@ -195,7 +194,7 @@ _box\_id_
 
 ========
 
-### show_box
+## show_box
 Maximizes a hidden box (*i.e.*, one that was minimized from [hide_box](Home#hide_box)), or pulls a box to the front of the window (if it's behind other elements).  
 If the box is not hidden, the command will do nothing.    
 This command can also be executed by clicking on the `maximize` icon above the box's top-right corner.
@@ -215,7 +214,7 @@ _box\_id_
 
 # Viewers and Image Display
 
-### create_viewer
+## create_viewer
 Creates a new viewer for displaying images.  
 
 ##### Syntax:
@@ -231,7 +230,7 @@ _viewer\_id_
 
 ========
 
-### delete_viewer
+## delete_viewer
 Deletes an existing viewer.    
 
 ##### Syntax:
@@ -247,7 +246,7 @@ _viewer\_id_
 
 ========
 
-### default_viewer
+## default_viewer
 Set the named viewer as the default.    
 
 ##### Syntax:
@@ -263,7 +262,7 @@ _viewer\_id_
 
 ========
 
-### load_image
+## load_image
 displays an image in the specified viewer.    
 
 ##### Syntax:
@@ -283,19 +282,19 @@ _image\_URI_
 
 ========
 
-## update_viewer-commands
+# update_viewer-commands
 
 The following commands can be used to control the automatic retrieval of images from the Rest Server.  
 + [uv_freq](#uv_freq)
-+ [uv_start](#uv_start)
++ [uv_load_new](#uv_load_new)
 + [uv_pause](#uv_pause)
 + [uv_resume](#uv_resume)
++ [uv_start](#uv_start)
 + [uv_update](#uv_update)
-+ [uv_load_new](#uv_load_new)
 
 ========
 
-### uv_freq
+## uv_freq
 Changes the frequency of checking for new images from the Rest Server.  
 
 ##### Syntax:
@@ -315,77 +314,7 @@ _time\_in\_ms_
 
 ========
 
-### uv_start
-Begins the update viewer cycle for a viewer.  This command is an alias for [uv_resume](#uv_resume).  
-
-##### Syntax:
-&nbsp;&nbsp;`uv_start viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;**Description:** Which viewer to start.  
-
-##### Example Usage:
-&nbsp;&nbsp;`uv_start viewer1`
-
-========
-
-### uv_pause
-Pauses the automatic retrieval of images from the Rest Server.  
-
-This command can also be issued using the `pause` button displayed at the bottom of the viewer window when the viewer is in the `resume` state.
-
-##### Syntax:
-&nbsp;&nbsp;`uv_pause viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;**Description:** Which viewer to pause.  
-
-##### Example Usage:
-&nbsp;&nbsp;`uv_pause viewer2`
-
-========
-
-### uv_resume
-Resumes the automatic retrieval of images from the Rest Server.  
-
-This command can also be issued using the `resume` button, which is displayed at the bottom of the viewer window when the viewer is in the `paused` state.
-
-##### Syntax:
-&nbsp;&nbsp;`uv_resume viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;**Description:** Which viewer to use.    
-
-##### Example Usage:
-&nbsp;&nbsp;`uv_resume viewer2`
-
-========
-
-### uv_update
-Updates the viewer immediately, bypassing the  [`uv_freq`](#uv_freq) interval.  
-
-This command will not interrupt the update timer interval.  See [`uv_freq`](#uv_freq).
-
-##### Syntax:
-&nbsp;&nbsp;`uv_update viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;**Description:** Which viewer to use.      
-
-##### Example Usage:
-&nbsp;&nbsp;`uv_update viewer1`
-
-========
-
-### uv_load_new
+## uv_load_new
 If the viewer exists, if it is in a `paused` state, and if there is a new image, the specified viewer will display it.  
 Otherwise, the command will issue an error message.
 
@@ -404,11 +333,81 @@ _viewer\_id_
 
 ========
 
-## boundary commands  
+## uv_pause
+Pauses the automatic retrieval of images from the Rest Server.  
 
-### show_boundary
+This command can also be issued using the `pause` button displayed at the bottom of the viewer window when the viewer is in the `resume` state.
 
-Show the amplifiers boundaries of the CCD currently displaying.  See also, `hide_boundary`.  
+##### Syntax:
+&nbsp;&nbsp;`uv_pause viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to pause.  
+
+##### Example Usage:
+&nbsp;&nbsp;`uv_pause viewer2`
+
+========
+
+## uv_resume
+Resumes the automatic retrieval of images from the Rest Server.  
+
+This command can also be issued using the `resume` button, which is displayed at the bottom of the viewer window when the viewer is in the `paused` state.
+
+##### Syntax:
+&nbsp;&nbsp;`uv_resume viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to use.    
+
+##### Example Usage:
+&nbsp;&nbsp;`uv_resume viewer2`
+
+========
+
+## uv_start
+Begins the update viewer cycle for a viewer.  This command is an alias for [uv_resume](#uv_resume).  
+
+##### Syntax:
+&nbsp;&nbsp;`uv_start viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to start.  
+
+##### Example Usage:
+&nbsp;&nbsp;`uv_start viewer1`
+
+========
+
+## uv_update
+Updates the viewer immediately, bypassing the  [`uv_freq`](#uv_freq) interval.  
+
+This command will not interrupt the update timer interval.  See [`uv_freq`](#uv_freq).
+
+##### Syntax:
+&nbsp;&nbsp;`uv_update viewer_id`  
+
+##### Parameters:
+_viewer\_id_  
+&nbsp;&nbsp;**Type:** String  
+&nbsp;&nbsp;**Description:** Which viewer to use.      
+
+##### Example Usage:
+&nbsp;&nbsp;`uv_update viewer1`
+
+========
+
+# boundary commands  
+
+## show_boundary
+
+Show the hardware region boundaries of the CCD currently displaying.  
 
 ##### Syntax:
 &nbsp;&nbsp;`show_boundary viewer_id`
@@ -424,9 +423,9 @@ _viewer\_id_
 
 ========
 
-### hide_boundary
+## hide_boundary
 
-Hide the amplifiers boundaries of the CCD currently displaying.  
+Hide the hardware region boundaries of the CCD currently displaying.  
 
 ##### Syntax:
 `hide_boundary viewer_id`
@@ -444,7 +443,7 @@ _viewer\_id_
 # Region Selection
 Several operations depend on a region to do their calculations, as such, there are two ways to specify a region, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
 
-### Circles
+## Circles
 &nbsp;&nbsp;**NOT YET IMPLEMENTED**
 Circles will be specified with an origin coordinate and a radius, all in units of image pixels. The origin (0,0) is the lower left pixel of the image.
 
@@ -456,9 +455,9 @@ Circles will be specified with an origin coordinate and a radius, all in units o
 
 ========
 
-### Rectangles
+## Rectangles
 
-#### Selection by Coordinates
+### Selection by Coordinates
 
 Rectangles can be specified with the top, left, bottom, and right coordinates, in units of image pixels. The origin (0,0) is the lower left pixel of the image.  
 
@@ -471,33 +470,33 @@ Rectangles can be specified with the top, left, bottom, and right coordinates, i
 
 ========
 
-#### Selection Through Firefly
+### Selection Through Firefly
 Instead of manually typing in the coordinates, a region can be selected through the Firefly viewer.  
 
 Steps:
-  1. Open the extended toolbar in the viewer.  See [Firefly Toolbar](Home#firefly_toolbar).
-  2. Select the region selection tool in the extended toolbar.
-  3. Draw the region directly on the image, resizing as necessary.<br>
-You may now use that region either by: <br>
-&nbsp;&nbsp;° Clicking on `Choose Command ...` in the Firefly extended toolbar, or<br>
-&nbsp;&nbsp;° Clicking the `Execute command over selected region` button at the bottom of the viewer window<br>
-&nbsp;&nbsp;&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Execute_command.jpeg
-)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;and using the command line, specifying the region with the keyword `sel`.  
+1. Open the extended toolbar in the viewer.  See [Firefly Toolbar](Home#firefly_toolbar).
+2. Select the region selection tool in the extended toolbar.
+3. Draw the region directly on the image, resizing as necessary.<br>
+
+You may now use that region either by:
++ Clicking on `Choose Command ...` in the Firefly extended toolbar, or<br>
++ Clicking the `Execute command over selected region` button at the bottom of the viewer window<br>
+and using the command line, specifying the region with the keyword `sel`.  
+![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Execute_command.jpeg)
 
 ##### Example command line usage:
 &nbsp;&nbsp;`average_pixel box1 ffview sel`  
 
 ========
 
-#### Selection by Hardware Region Name
+### Selection by Hardware Region Name
 
 Instead of manually typing in coordinates, the user can specify a hardware region by either of two methods:
-  1. Use `read_mouse` to display the names of the hardware regions in the display.<br>
-Each amplifier has four hardware regions: "Amp _yx_ data" (no embedded spaces), "Amp _yx_ prescan", "Amp _yx_ postscan", and "Amp _yx_ overscan", where "_yx_" is the amplifier location on the CCD: `00` through `17`.<br>
-`shift-clicking` in any of these regions will select it.  `shift-double-clicking` in any of them will select all four (_i.e._, the entire amplifier as a single region).<br>
-Any command that takes a region parameter can then use the selected hardware region by entering "sel" as the region parameter.  The currently selected region is shown in the viewer below the image display.
-  2. If you already know the name of the desired region, type it on the command line.
+* As the cursor moves within a displayed image, the name of the hardware region is displayed in the viewer window below the image display.<br>
+  + Each amplifier has four hardware regions: "Amp _yx_ data" (no embedded spaces), "Amp _yx_ prescan", "Amp _yx_ postscan", and "Amp _yx_ overscan", where "_yx_" is the amplifier location on the CCD: `00` through `17`.<br>
+  + `shift-clicking` in any of these regions will select it.  `shift-double-clicking` in any of them will select all four (_i.e._, the entire amplifier as a single region).<br>
+  + Any command that takes a region parameter can then use the selected hardware region by entering "sel" as the region parameter.  The currently selected region is shown in the viewer window below the image display.
+* If you already know the name of the desired region, type it on the command line.
 
 ##### Example Usage:
 &nbsp;&nbsp;`average_pixel box1 ffview Amp01prescan`  
@@ -508,7 +507,7 @@ Any command that takes a region parameter can then use the selected hardware reg
 
 # Analysis Functions
 
-### average_pixel
+## average_pixel
 Calculates the average pixel value for the region.  
 
 ##### Syntax:
@@ -532,7 +531,7 @@ _region_
 
 ========
 
-### hot_pixel
+## hot_pixel
 Marks the pixels above the specified threshold within the specified region.  
 
 ##### Syntax:
@@ -560,7 +559,7 @@ _region_
 
 ========
 
-### noise
+## noise
 Display the pixel noise (square root of the second moment) for the region.  
 
 ##### Syntax:
@@ -584,11 +583,11 @@ _region_
 
 ========
 
-## data_display commands
+# data_display commands
 Graphical and other displays of data (histograms, scatterplots, _etc._).
 
 ========
-### graph_pixel
+## graph_pixel
 
 Make a histogram of pixel value frequency (for pixel values between `min` and `max`) within a specified region. 
 Pixel values outside the `min/max` range are displayed in underflow and overflow bins.
@@ -626,7 +625,7 @@ _log_ (optional)
 &nbsp;&nbsp;`graph_pixel viewer2 (rect 100 100 200 250) 50 0 65535 log`
 
 ========
-### graph_noise
+## graph_noise
 
 Make a histogram of pixel noise (square root of the second moment) in the 48 (three per amplifier) overscan regions of a CCD.
 `graph` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
@@ -645,7 +644,7 @@ _viewer\_id_
 &nbsp;&nbsp;`graph_noise ffview`
 
 ========
-### graph_proj
+## graph_proj
 
 &nbsp;&nbsp;**Remark:** This will become `graph_rows` and  `graph_columns`.
 
@@ -678,24 +677,3 @@ _max_
 
 ##### Example Usage:
 &nbsp;&nbsp;`graph_proj ffview (rect 100 100 200 250) 2 200 300`
-
-========
-### read_mouse
-
-Display, in the specified viewer window (below the image), the (x,y) coordinates of the cursor and the name of the hardware region the cursor is in as it moves within the image.  
-**Note:** `read_mouse` automatically invokes `show_boundary`.  
-**Note:** Region names can be used as region parameters in command entry.  See [Hardware Region Name](#hardware-region-name) for more detail.
-
-Planned enhancement: 
-* Display the CCD number (for raft-scale images).
-
-##### Syntax:
-&nbsp;&nbsp;`read_mouse viewer_id`  
-
-##### Parameters:
-_viewer\_id_  
-&nbsp;&nbsp;**Type:** String  
-&nbsp;&nbsp;**Description:** Which viewer to analyze.  
-
-##### Example Usage:
-&nbsp;&nbsp;`read_mouse viewer3`
