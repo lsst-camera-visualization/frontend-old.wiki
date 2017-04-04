@@ -471,8 +471,14 @@ _viewer\_id_
 # Region Selection
 Several operations depend on a region to do their calculations, as such, there are two ways to specify a region, as a circle or a rectangle. In both cases, since each requires more than one piece of information, you must wrap the region data in parentheses (See example usage of each).
 
+When a command is issued that takes a region parameter, the boundary of the region is displayed on the image.  The boundary display cannot be manipulated directly.  However, the command can be recalled and the region parameters can be edited on the command line.
+
+===========
+
 ## Circles
+
 &nbsp;&nbsp;**NOT YET IMPLEMENTED**
+
 Circles will be specified with an origin coordinate and a radius, all in units of image pixels. The origin (0,0) is the lower left pixel of the image.
 
 ##### Syntax:
