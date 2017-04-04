@@ -60,18 +60,17 @@ Launch the application by pointing your browser at the appropriate URL.  For the
 --------
 
 # User Input
+
 There are two ways to enter visualization commands: 
-* Via the terminal command line
+* Via the terminal window (command line).<br>
+  During command entry, the user may tab through a parameter entry field, and the default value, if there is one, will be used.  In any case, if there is only one viewer or box, tabbing will automatically select it.
+  * Unless changed by the `default_viewer` command, the default viewer is `ffview`.
+  * Unless changed by the `default_box` command, the default box is `ffbox`.
+  * Command specific default parameter values may be added as appropriate (and documented with the command description).
 * Via the Firefly tool bar.
-All commands that act on image regions can be entered either way.  Other commands are accessible only via the terminal.
 
-* During command entry, the user may tab through a parameter entry field, and the default value, if there is one, will be used.<br>
-Unless changed by the `default_viewer` command, the default viewer is `ffview`.<br>
-Unless changed by the `default_box` command, the default box is `ffbox`.<br>
-  + If there is only one viewer or box, tabbing will automatically select it.<br>
-  + Other, command specific, default parameter values may be added as appropriate (and documented with the command description below).
-
-For every command, if an invalid parameter is entered (*e.g.*, a nonexistent viewer or output box), an error message will be issued.
+All commands that act on image regions can be entered either way.  Other commands are accessible only via the terminal.<br>
+For every command, if an invalid parameter is entered (*e.g.*, a nonexistent image viewer or output box), an error message will be issued.
 
 --------
 
@@ -94,10 +93,8 @@ Terminal window settings ("anchor", "draggable", "always on top", and "Font size
 ### firefly_toolbar
 
 The Firefly toolbar is activated by clicking on the toolbar selection icon in the upper right of the viewer window.  
-&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar_activation.jpeg
-)
-![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar.jpeg
-)<br>
+&nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar_activation.jpeg)
+![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar.jpeg)<br>
 The tool of interest here is the region selection tool (See [Rectangles](Home#rectangles)).  If one draws a region, the Firefly extended toolbar is activated.  
 &nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_secondary_toolbar.jpeg)<br>
 The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command` button. Clicking this button pops up a list of the visualization commands that can operate on the selected region, with  parameter entry boxes:<br>
