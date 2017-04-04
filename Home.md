@@ -652,7 +652,7 @@ Make a histogram of the average pixel value for each set of rows in a specified 
 `graph_proj` is implemented using a FireFly function, so the histogram appears in a FireFly window, not a user-created box.
 
 ##### Syntax:  
-&nbsp;&nbsp;`graph_proj viewer_id region nrowsperbin min max`  
+&nbsp;&nbsp;`graph_proj viewer_id region nrowsperbin`  
 
 ##### Parameters:
 _viewer\_id_  
@@ -665,15 +665,9 @@ _region_
 
 _nrowsperbin_ 
 &nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;**Description:** The number of pixel rows per histogram bins.  
-
-_min_ 
-&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;**Description:** The first row to analyze.  
-
-_max_ 
-&nbsp;&nbsp;**Type:** Number  
-&nbsp;&nbsp;**Description:** The last row to analyze.  
+&nbsp;&nbsp;**Description:** The number of pixel rows per histogram bin.  
 
 ##### Example Usage:
-&nbsp;&nbsp;`graph_proj ffview (rect 100 100 200 250) 2 200 300`
+&nbsp;&nbsp;`graph_proj ffview amp03prescan 5`<br>
+&nbsp;&nbsp;`graph_proj ffview (rect 100 100 200 250) 2`<br>
+&nbsp;&nbsp;**Note:** This will generate 76 bins, because there are 151 rows (250 - 100 + 1).
