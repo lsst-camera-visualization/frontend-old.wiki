@@ -88,6 +88,8 @@ All terminal commands use the following syntax:
 
 Terminal window settings ("anchor", "draggable", "always on top", and "Font size") are accessible by clicking the gear icon above the top-right corner of the terminal.  These settings are saved and will persist across sessions.
 
+Previous commands can be recalled via the up-arrow and edited, if desired.
+
 --------
 
 ### firefly_toolbar
@@ -99,7 +101,7 @@ The Firefly toolbar is activated by clicking on the toolbar selection icon in th
 )<br>
 The tool of interest here is the region selection tool (See [Rectangles](Home#rectangles)).  If one draws a region, the Firefly extended toolbar is activated.  
 &nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_secondary_toolbar.jpeg)<br>
-The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command ...` button. Clicking this button pops up a list of the visualization commands that can operate on the selected region.  A parameter entry window will also appear.<br>
+The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command` button. Clicking this button pops up a list of the visualization commands that can operate on the selected region, with  parameter entry boxes:<br>
 &nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Parameter_entry_window.jpeg)
 
 The command that will be passed to the back end is identical to one entered on the command line.  
