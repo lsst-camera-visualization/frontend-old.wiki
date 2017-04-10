@@ -230,7 +230,8 @@ The right half displays the settings and status of the [update_viewer commands](
 * If image updating is active, there is a `Pause` button.  If updating is paused, it becomes `Resume`'<br>
   **To be added:** The image update interval (in milliseconds).
 * If there are no images newer than the one being displayed, show `There are no new images.`<br>
-  If a new image has arrived, show `Load new image.`  This lets the user temporarily override the update interval.
+  If a new image has arrived, show `There is a new image available.`  This lets the user temporarily override the update interval.<br>
+  **To be changed:** If a new image is available, display `Load new image` and make the text a clickable button.
 
 ===========
 
@@ -343,7 +344,7 @@ _time\_in\_ms_
 ===========
 
 ## uv_load_new
-If the viewer exists, if it is in a `paused` state, and if there is a new image, the viewer will display it.  
+If the viewer exists, and if there is a new image, the viewer will display it.  
 Otherwise, the command will issue an error message.
 
 ** Not yet implemented:**  This command can also be issued using the `load_new` button, which appears at the bottom of the viewer window when a new image is available.
@@ -357,7 +358,7 @@ _viewer\_id_
 &nbsp;&nbsp;**Description:** Which viewer to use.  
 
 ##### Example Usage:
-&nbsp;&nbsp;`uv_load_new viewer\_1`
+&nbsp;&nbsp;`uv_load_new viewer1`
 
 ===========
 
@@ -414,9 +415,10 @@ _viewer\_id_
 ===========
 
 ## uv_update
-Updates the viewer immediately, bypassing the  [`uv_freq`](#uv_freq) interval.  
-
-**A bug (?):** This command will not interrupt the update timer interval.  See [`uv_freq`](#uv_freq).
+Queries the image repository, displaying "There is a new image available" status if a new image has arrived.
+This is the same query that is performed when the timer elapses, except that the image display is not updated.
+Use `uv_load_new` to load the image, if desired.<br>
+**Note:** The repository is only queried by timer or manually (not continually), to reduce FE-BE traffic.
 
 ##### Syntax:
 &nbsp;&nbsp;`uv_update viewer_id`  
