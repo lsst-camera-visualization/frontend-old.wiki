@@ -35,7 +35,7 @@ Help for developers is [here](https://github.com/lsst-camera-visualization/front
   + [Circles](#circles)
   + [Rectangles](#rectangles)
     + [Selection by Coordinates](#selection-by-coordinates)
-    + [Selection Through Firefly](#selection-through-firefly)
+    + [Drawing with Firefly](#drawing-with-firefly)
     + [Selection by Hardware Region Name](#selection-by-hardware-region-name)
 + [Analysis Functions](#analysis-functions)  
   + [average_pixel](#average_pixel)  
@@ -95,9 +95,9 @@ Terminal window settings ("anchor", "draggable", "always on top", and "Font size
 The Firefly toolbar is activated by clicking on the toolbar selection icon in the upper right of the viewer window.  
 &nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar_activation.jpeg)
 ![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_toolbar.jpeg)<br>
-The tool of interest here is the region selection tool (See [Rectangles](Home#rectangles)).  If one draws a region, the Firefly extended toolbar is activated.  
+The tool of interest here is the region drawing tool (See [Rectangles](Home#rectangles)).  If one draws a region, the Firefly extended toolbar is activated.  
 &nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/FF_secondary_toolbar.jpeg)<br>
-The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command` button. Clicking this button pops up a list of the visualization commands that can operate on the selected region, with  parameter entry boxes:<br>
+The extended toolbar contains some Firefly tools (*e.g.*, zoom to selection) and a `Choose command` button. Clicking this button pops up a list of the visualization commands that can operate on the drawn region, with  parameter entry boxes:<br>
 &nbsp;&nbsp;![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Parameter_entry_window.jpeg)
 
 The command that will be passed to the back end is identical to one entered on the command line.  
@@ -224,7 +224,7 @@ The left half displays (from top to bottom):
 * Instructions for selecting hardware regions.<br>
   `Shift-clic`k selects the current hardware region.<br>
   `shift-double-click` selects an entire amplifier (all four of its hardware regions) as a single region.
-* A clickable button (`Execute command over selected region`) to use a region drawn with Firefly (see [Firefly toolbar](#firefly_toolbar)).
+* A clickable button (`Execute command over selected region`) that pops up a list of visualization commands similar to the one produced by the `Choose command ...` button (see [Firefly toolbar](#firefly_toolbar)), except that it operates on "selected", not "drawn", regions.  See [Drawing with Firefly](#drawing-with-firefly) for the reason for this separation of functionality.
 
 The right half displays the settings and status of the [update_viewer commands](#update_viewer-commands).
 * If image updating is active, there is a `Pause` button.  If updating is paused, it becomes `Resume`'<br>
@@ -505,22 +505,17 @@ Rectangles can be specified with the top, left, bottom, and right coordinates, i
 &nbsp;&nbsp;`average_pixel box1 viewer1 (rect 1000 100 50 1000)`<br>
 &nbsp;&nbsp;The parentheses are required, because this is a single, multicomponent command parameter.
 
-### Selection Through Firefly
-Instead of manually typing in the coordinates, a region can be selected through the Firefly viewer.  
+### Drawing with Firefly
+Instead of manually typing in the coordinates, a region can be drawn through the Firefly viewer.  
 
 Steps:
 1. Open the extended toolbar in the viewer.  See [Firefly Toolbar](Home#firefly_toolbar).
 2. Select the region selection tool in the extended toolbar.
 3. Draw the region directly on the image, resizing as necessary.<br>
 
-You may now use that region either by:
-+ Clicking on `Choose Command ...` in the Firefly extended toolbar, or<br>
-+ Clicking the `Execute command over selected region` button at the bottom of the viewer window<br>
-and using the command line, specifying the region with the keyword `sel`.  
-![Image not found](https://github.com/lsst-camera-visualization/frontend/blob/development/images/Execute_command.jpeg)
+You may now use that region by clicking on `Choose Command ...` in the Firefly extended toolbar.
 
-##### Example command line usage:
-&nbsp;&nbsp;`average_pixel box1 ffview sel`  
+**Note:**  Because Firefly does not expose the parameters of a drawn region to the user, we cannot use functionality that refers to "selected" regions to operate on "drawn" regions.
 
 ### Selection by Hardware Region Name
 
